@@ -48,7 +48,7 @@ REQUIRED = ["company", "role", "category", "country", "locations", "careers_page
             "duration", "status", "expected_open", "last_round", "international", "summary",
             "eligibility", "source", "source_note", "last_checked"]
 SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked
-URL_FIELDS = ("careers_page", "source", "apply_link")
+URL_FIELDS = ("careers_page", "source", "apply_link", "interest_link")
 LIST_FIELDS = ("country", "locations")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 
@@ -76,6 +76,7 @@ class Listing:
     last_checked: str
     sponsorship: str = "unknown"  # kept in the data, not shown: students already here don't need it for internships
     apply_link: str = ""
+    interest_link: str = ""  # official "register your interest" form for the next round, shown until it opens
     closes: str = ""
     posted: str = ""  # "YYYY-MM-DD" the live ad went up; shown as its age
     last_round_dates: str = ""
@@ -193,6 +194,8 @@ class Listing:
         careers = f"[Careers page]({self.careers_page})"
         if self.effective_status == "open":
             return f"**[Apply here]({self.apply_link})**<br>{careers}"
+        if self.interest_link:
+            return f"**[Register interest]({self.interest_link})**<br>{careers}"
         return careers
 
     def to_row(self) -> str:
