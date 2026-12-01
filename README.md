@@ -36,7 +36,7 @@ I'm an international student studying computer science at Deakin University in M
 ## Listings
 
 <!-- LISTINGS:START -->
-**29 programs**: 0 open now, 29 not open yet. 5 were open to international students last round, and 9 more had conditions.
+**30 programs**: 0 open now, 30 not open yet. 5 were open to international students last round, and 10 more had conditions.
 
 | Category | Programs |
 |---|---|
@@ -44,7 +44,7 @@ I'm an international student studying computer science at Deakin University in M
 | [Quant & Trading](#quant--trading) | 1 |
 | [Banking & Finance](#banking--finance) | 7 |
 | [Accounting & Consulting](#accounting--consulting) | 11 |
-| [Engineering](#engineering) | 7 |
+| [Engineering](#engineering) | 8 |
 
 ### Software & IT
 
@@ -99,6 +99,7 @@ I'm an international student studying computer science at Deakin University in M
 | <a name="program-ghd"></a>**GHD** | Summer Internship Program<br><sub>Penultimate year</sub> | NZ<br>Auckland | 3 months | Not open yet<br>Expected: Not announced | <details><summary><b>❓ Not stated</b></summary><br>The 2026/27 ad didn't say whether international students could apply.<br><sub>2026/27 round · <a href="https://builtin.com/job/ghd-summer-internship-program-2026-27-new-zealand/9492127">Source</a></sub></details> | [Careers page](https://www.ghd.com/en/careers) |
 | <a name="program-rio-tinto"></a>**Rio Tinto** | Intern Program<br><sub>2nd to penultimate year</sub> | AU<br>Not stated | 12 weeks | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>Work rights vary by role. Each job ad says which visas are accepted.<br><b>Also needs:</b> You must be returning to university after the internship.<br><sub>2026/27 round · <a href="https://www.riotinto.com/en/careers/graduates-interns">Source</a></sub></details> | [Careers page](https://www.riotinto.com/en/careers/graduates-interns) |
 | <a name="program-rocket-lab"></a>**Rocket Lab** | Engineering Intern (e.g. Ground Systems, Supplier Quality)<br><sub>Current students (year not stated)</sub> | NZ<br>Auckland | Not stated | <details><summary>Not open yet<br>Expected: Not announced</summary><br>Last round: applications closed 28 Aug 2026</details> | <details><summary><b>⚠️ Depends</b></summary><br>You might not be eligible unless you're a citizen of Australia, NZ, Japan, Switzerland, the EU or a NATO country.<br><b>Also needs:</b> A cover letter, and studying engineering or a related degree.<br><sub>2026/27 round · <a href="https://job-boards.greenhouse.io/rocketlab/jobs/7819101003">Source</a></sub></details> | [Careers page](https://www.rocketlabcorp.com/careers/) |
+| <a name="program-wsp-new-zealand"></a>**WSP New Zealand** | Summer Internship<br><sub>Penultimate year</sub> | NZ<br>Auckland, Christchurch, Hamilton, Wellington, Regional offices | Mid-Nov to mid-Feb | Not open yet<br>Expected: Mar–Jul 2027 (Early Access Pathway) | <details><summary><b>⚠️ Depends</b></summary><br>You needed full-time work rights over the summer.<br><b>Also needs:</b> Studying a relevant bachelor's or master's degree, and free to work full-time mid-Nov to mid-Feb.<br><sub>2026/27 round · <a href="https://www.wsp.com/en-nz/careers/summer-interns">Source</a></sub></details> | [Careers page](https://www.wsp.com/en-nz/careers/summer-interns) |
 <!-- LISTINGS:END -->
 
 ## Coming soon
@@ -106,7 +107,7 @@ I'm an international student studying computer science at Deakin University in M
 <!-- COMING:START -->
 **Waiting for new ads.** There's nothing current to check for these yet. They'll be added when their 2027/28 ads come out:
 
-Akuna Capital · Amazon · Bain · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · Microsoft · REA Group · RSM · SafetyCulture · Trade Me · WSP
+Akuna Capital · Amazon · Bain · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · Microsoft · REA Group · RSM · SafetyCulture · Trade Me
 
 **Adding soon.** We're checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

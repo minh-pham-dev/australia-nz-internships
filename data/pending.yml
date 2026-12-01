@@ -201,13 +201,6 @@ pending:
   coming_soon: waiting
   needs_human_check: 'careers.jacobs.com/early-careers returns 404; only old (2021–2025) per-role ads with varying work rights.
     Rechecked 1 Dec 2026: nothing new found.'
-- company: WSP
-  category: engineering
-  coming_soon: waiting
-  needs_human_check: 'No official program page found; past ads set work rights per role. WSP said 2026 applications open mid-year
-    via an expression of interest. Rechecked 1 Dec 2026: FOUND official NZ page wsp.com/en-nz/careers/summer-interns. Eligibility
-    FAQ: "have full-time work rights over the summer"; penultimate year; mid-Nov to mid-Feb; apply via Early Access Pathway
-    (mid-March to July). Draft row ready (NZ only), waiting for his OK.'
 - company: Fisher & Paykel Healthcare
   category: engineering
   coming_soon: waiting

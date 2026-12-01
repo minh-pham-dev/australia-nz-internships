@@ -716,3 +716,27 @@ listings:
 
     last_checked: "2026-12-01"
     notes: "Page still says applications are 'now open' but the deadline given is 15 June 2026. A few interns also get a $20,000 scholarship. Can lead to a business analyst offer."
+
+  - company: WSP New Zealand
+    role: Summer Internship
+    category: engineering
+    country: [NZ]
+    locations: [Auckland, Christchurch, Hamilton, Wellington, Regional offices]
+    careers_page: https://www.wsp.com/en-nz/careers/summer-interns
+    study_year: Penultimate year
+    duration: "Mid-Nov to mid-Feb"
+
+    status: not_open
+    expected_open: "Mar–Jul 2027 (Early Access Pathway)"
+
+    last_round: "2026/27"
+    international: conditional
+    summary: "You needed full-time work rights over the summer."
+    other_requirements: "Studying a relevant bachelor's or master's degree, and free to work full-time mid-Nov to mid-Feb."
+    sponsorship: unknown
+    eligibility: "You will be available to work full-time from mid-November to mid-February and have full-time work rights over the summer."
+    source: https://www.wsp.com/en-nz/careers/summer-interns
+    source_note: "WSP NZ careers site (FAQs)"
+
+    last_checked: "2026-12-01"
+    notes: "Applications go through WSP's Early Access Pathway, which 'typically opens mid-March to July'. Only roles not filled through it are advertised. Needs CV and transcripts."
