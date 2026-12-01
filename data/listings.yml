@@ -740,3 +740,55 @@ listings:
 
     last_checked: "2026-12-01"
     notes: "Applications go through WSP's Early Access Pathway, which 'typically opens mid-March to July'. Only roles not filled through it are advertised. Needs CV and transcripts."
+
+  - company: Optiver
+    role: Software Developer Internship
+    category: quant
+    country: [AU]
+    locations: [Sydney]
+    careers_page: https://optiver.com/working-at-optiver/career-opportunities/
+    study_year: Penultimate year
+    duration: "10 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2025/26"
+    last_round_dates: "10-week program, started Dec 2025"
+    international: conditional
+    summary: "You needed to be an Australian or NZ citizen or Australian PR, or show full working rights."
+    other_requirements: "Studying Computer Science, Software/Electrical/Mechatronic Engineering or a similar technical degree."
+    sponsorship: unknown
+    eligibility: "An Australian or New Zealand Citizen, Australian Permanent Resident or able to provide evidence of full working rights."
+    source: https://nz.prosple.com/graduate-employers/optiver/jobs-internships/software-developer-internship-1
+    source_note: "copy on Prosple (2025/26 ad)"
+
+    last_checked: "2026-12-01"
+    notes: "Optiver's own site couldn't be opened on 1 Dec 2026. The 2026/27 ad copies are blocked or removed, so this uses the 2025/26 ad. Prosple's own work-rights tag lists 'International Student/Graduate Visa', but Optiver's ad text says 'full working rights'. Flights and accommodation covered."
+
+  - company: Microsoft
+    role: Software Engineering Intern (e.g. Azure Core, Clipchamp)
+    category: software
+    country: [AU]
+    locations: [Sydney, Melbourne, Brisbane]
+    careers_page: https://careers.microsoft.com/v2/global/en/students
+    study_year: At least 1 semester left after
+    study_year_detail: "graduating Aug 2027 – Jul 2028"
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+    last_opened: "the ad was up by 24 Aug 2026 and was expected to stay open until early Sep 2026"
+
+    last_round: "2026/27"
+    last_round_dates: "12 weeks full-time in the office, late Nov 2026 – Feb 2027"
+    international: unknown
+    summary: "The 2026/27 ads didn't say whether international students could apply."
+    other_requirements: "A Bachelor's or Master's in CS, Software Engineering or similar, and a year of object-oriented programming."
+    sponsorship: unknown
+    eligibility: "(No citizenship, residency or work-rights wording in the 2026/27 ads. They asked for students 'who will graduate between August 2027 and July 2028' with 'at least 1 semester/term remaining following the completion of the internship'.)"
+    source: https://jobs.anitab.org/companies/microsoft-2/jobs/90957764-software-engineering-intern-azure-core
+    source_note: "copy on AnitaB.org's job board (Azure Core ad)"
+
+    last_checked: "2026-12-01"
+    notes: "The Clipchamp ad (careers.outforundergrad.org/companies/microsoft-2/jobs/90957765) has the same program text. Microsoft's careers site moved to apply.careers.microsoft.com in late 2026."

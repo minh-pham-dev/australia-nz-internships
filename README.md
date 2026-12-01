@@ -36,12 +36,12 @@ I'm an international student studying computer science at Deakin University in M
 ## Listings
 
 <!-- LISTINGS:START -->
-**30 programs**: 0 open now, 30 not open yet. 5 were open to international students last round, and 10 more had conditions.
+**32 programs**: 0 open now, 32 not open yet. 5 were open to international students last round, and 11 more had conditions.
 
 | Category | Programs |
 |---|---|
-| [Software & IT](#software--it) | 3 |
-| [Quant & Trading](#quant--trading) | 1 |
+| [Software & IT](#software--it) | 4 |
+| [Quant & Trading](#quant--trading) | 2 |
 | [Banking & Finance](#banking--finance) | 7 |
 | [Accounting & Consulting](#accounting--consulting) | 11 |
 | [Engineering](#engineering) | 8 |
@@ -53,12 +53,14 @@ I'm an international student studying computer science at Deakin University in M
 | <a name="program-airwallex"></a>**Airwallex** | Software Engineering Intern Program<br><sub>Penultimate or final year</sub> | AU<br>Melbourne, Sydney | 12 weeks | <details><summary>Not open yet<br>Expected: Not announced</summary><br>Last round: applications closed 10 Apr 2026</details> | <details><summary><b>✅ Yes</b></summary><br>International students could apply, with a current VEVO letter.<br><sub>2026/27 round · <a href="https://builtin.com/job/2026-27-software-engineering-intern-program/8659546">Source</a></sub></details> | [Careers page](https://careers.airwallex.com/) |
 | <a name="program-atlassian"></a>**Atlassian** | Software Engineer Intern<br><sub>Penultimate year</sub> | AU<br>Sydney, Remote | 12 weeks | Not open yet<br>Expected: Feb–Jun 2027 | <details><summary><b>❌ No</b></summary><br>Only Australian or New Zealand citizens and Australian permanent residents could apply.<br><b>Also needs:</b> Full-time enrolment in Software Engineering, Computer Science or a related technical degree.<br><sub>2026/27 round · <a href="https://jobs.accel.com/companies/atlassian/jobs/67873085-software-engineer-intern-2026-summer-australia">Source</a></sub></details> | [Careers page](https://www.atlassian.com/company/careers/earlycareers) |
 | <a name="program-canva"></a>**Canva** | Software Engineer Intern (Frontend / Backend)<br><sub>Penultimate year</sub> | AU / NZ<br>Sydney, Remote | 12 weeks | <details><summary>Not open yet<br>Expected: Not announced</summary><br>Last round: the ad was already up by mid-May 2026</details> | <details><summary><b>⚠️ Depends</b></summary><br>You needed full work rights in Australia or New Zealand. Canva didn't sponsor visas.<br><sub>2026/27 round · <a href="https://jobs.blackbird.vc/companies/canva/jobs/73009844-software-engineer-intern-frontend-backend-2026-27">Source</a></sub></details> | **[Register interest](https://form.typeform.com/to/LwKvXYvQ)**<br>[Careers page](https://www.lifeatcanva.com/en/early-careers/) |
+| <a name="program-microsoft"></a>**Microsoft** | Software Engineering Intern (e.g. Azure Core, Clipchamp)<br><sub>At least 1 semester left after</sub> | AU<br>Sydney, Melbourne, Brisbane | 12 weeks | <details><summary>Not open yet<br>Expected: Not announced</summary><br>Last round: the ad was up by 24 Aug 2026 and was expected to stay open until early Sep 2026</details> | <details><summary><b>❓ Not stated</b></summary><br>The 2026/27 ads didn't say whether international students could apply.<br><b>Also needs:</b> A Bachelor's or Master's in CS, Software Engineering or similar, and a year of object-oriented programming.<br><sub>2026/27 round · <a href="https://jobs.anitab.org/companies/microsoft-2/jobs/90957764-software-engineering-intern-azure-core">Source</a></sub></details> | [Careers page](https://careers.microsoft.com/v2/global/en/students) |
 
 ### Quant & Trading
 
 | Company | Role | Location | Duration | Applications (2027/28) | International students? | Links |
 |---|---|---|---|---|---|---|
 | <a name="program-imc-trading"></a>**IMC Trading** | Software Engineer Intern<br><sub>Penultimate year</sub> | AU<br>Sydney | Not stated | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You needed the right to work in Australia or New Zealand.<br><sub>2026/27 round · <a href="https://builtin.com/job/software-engineer-intern-2026-27/8371596">Source</a></sub></details> | [Careers page](https://www.imc.com/ap/careers/) |
+| <a name="program-optiver"></a>**Optiver** | Software Developer Internship<br><sub>Penultimate year</sub> | AU<br>Sydney | 10 weeks | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You needed to be an Australian or NZ citizen or Australian PR, or show full working rights.<br><b>Also needs:</b> Studying Computer Science, Software/Electrical/Mechatronic Engineering or a similar technical degree.<br><sub>2025/26 round · <a href="https://nz.prosple.com/graduate-employers/optiver/jobs-internships/software-developer-internship-1">Source</a></sub></details> | [Careers page](https://optiver.com/working-at-optiver/career-opportunities/) |
 
 ### Banking & Finance
 
@@ -107,11 +109,11 @@ I'm an international student studying computer science at Deakin University in M
 <!-- COMING:START -->
 **Waiting for new ads.** There's nothing current to check for these yet. They'll be added when their 2027/28 ads come out:
 
-Akuna Capital · Amazon · Bain · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · Microsoft · REA Group · RSM · SafetyCulture · Trade Me
+Akuna Capital · Amazon · Bain · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · REA Group · RSM · SafetyCulture · Trade Me · WSP Australia
 
 **Adding soon.** We're checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Optiver · Xero
+Xero
 <!-- COMING:END -->
 
 ## Important

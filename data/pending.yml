@@ -52,30 +52,6 @@ pending:
     now returns 404. Prosple copies of past rounds (2024/25, 2025/26) list NZ citizen, NZ PR and NZ temporary work visa,
     but that is Prosple''s own tag, not Xero''s words.'
   coming_soon: adding
-- company: Optiver
-  role: Software Developer Internship
-  category: quant
-  country:
-  - AU
-  locations:
-  - Sydney
-  intake: Summer 2027/28
-  international: conditional
-  sponsorship: unknown
-  eligibility: An Australian or New Zealand Citizen, Australian Permanent Resident or able to provide evidence of full working
-    rights.
-  verified: true
-  link: https://optiver.com/working-at-optiver/career-opportunities/
-  source: https://nz.prosple.com/graduate-employers/optiver/jobs-internships/software-developer-internship-1
-  last_checked: '2026-12-01'
-  status: upcoming
-  notes: 10-week program for penultimate-year students; flights and accommodation covered. Earlier note ('International Student/Graduate
-    Visa') came from Prosple's own work-rights tag, not Optiver's ad text.
-  needs_human_check: 'Rechecked 1 Dec 2026. optiver.com still can''t be opened from here. Optiver''s own ad text, copied on
-    Prosple NZ (Dec 2025 round, i.e. 2025/26), says citizens/PR ''or able to provide evidence of full working rights''.
-    The 2026/27 ad copies are blocked (au.prosple) or gone (AnitaB). Draft listing ready as ⚠️; waiting for his OK to
-    publish using the 2025/26 round.'
-  coming_soon: adding
 - company: Google
   role: Software Engineering Intern (Sydney)
   category: software
@@ -83,16 +59,6 @@ pending:
     (AnitaB.org board) returned 502. Search summaries say applications opened ~23 Mar 2026 and the ad said no immigration
     sponsorship / existing work authorisation needed (unverified). Recheck when the 2027 ad is posted. Rechecked 1 Dec 2026:
     Google Careers shows no intern ads in Australia. 2027 intern ads found are for other countries.'
-  coming_soon: waiting
-- company: Microsoft
-  role: Software Engineering / Applied Science Intern (Sydney, Melbourne, Brisbane)
-  category: software
-  needs_human_check: 'Only source found is a recruiter''s LinkedIn post (12 weeks, late Nov–Feb, apps open until early Sep
-    2026). No official page or ad copy with work-rights wording. Recheck when the 2027/28 ad is posted. Rechecked 1 Dec 2026:
-    readable copies of the 2026/27 ads found (posted 24 Aug 2026, now closed): Azure Core on jobs.anitab.org/companies/microsoft-2/jobs/90957764
-    and Clipchamp on careers.outforundergrad.org/companies/microsoft-2/jobs/90957765. 12 weeks full-time, late Nov 2026 –
-    Feb 2027, Sydney/Melbourne/Brisbane, graduating Aug 2027 – Jul 2028, at least 1 semester left after. No work-rights wording.
-    Could be published as ❓ Not stated.'
   coming_soon: waiting
 - company: Amazon
   role: Software Dev Engineer Intern (Sydney)
@@ -222,3 +188,8 @@ pending:
   needs_human_check: 'Fletcher Construction''s careers page only says summer interns are ''second and third-year students''
     — no length, dates or work rights. Rechecked 1 Dec 2026: only the 2025/26 Prosple copy (work rights there are Prosple
     tags, not Fletcher''s words).'
+- company: WSP Australia
+  category: engineering
+  coming_soon: waiting
+  needs_human_check: 'WSP NZ is listed separately. No WSP Australia program page found on 1 Dec 2026 (wsp.com/en-au/careers/students-and-graduates
+    returns 404); past AU ads set work rights per role. Recheck when 2027/28 ads appear.'
