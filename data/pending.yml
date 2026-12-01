@@ -47,7 +47,9 @@ pending:
   notes: 3-month full-time fixed-term contract for penultimate-year students.
   needs_human_check: 'Checked by hand 18 Nov 2026: careers.xero.com/early-careers describes a 3-month full-time fixed-term
     summer internship (engineering) for penultimate-year students, but states no work-rights rules anywhere on the page. Skipped
-    for now; could be added as ❓ Not stated.'
+    for now; could be added as ❓ Not stated. Rechecked 1 Dec 2026: same page, still no work-rights wording; xero.com/nz/graduate/internships
+    now returns 404. Prosple copies of past rounds (2024/25, 2025/26) list NZ citizen, NZ PR and NZ temporary work visa,
+    but that is Prosple''s own tag, not Xero''s words.'
   coming_soon: adding
 - company: Optiver
   role: Software Developer Internship
@@ -57,16 +59,21 @@ pending:
   locations:
   - Sydney
   intake: Summer 2027/28
-  international: 'yes'
+  international: conditional
   sponsorship: unknown
-  eligibility: Other Optiver Sydney listings include 'International Student/Graduate Visa' under Australian work rights.
-  verified: false
+  eligibility: An Australian or New Zealand Citizen, Australian Permanent Resident or able to provide evidence of full working
+    rights.
+  verified: true
   link: https://optiver.com/working-at-optiver/career-opportunities/
-  last_checked: '2026-11-18'
+  source: https://nz.prosple.com/graduate-employers/optiver/jobs-internships/software-developer-internship-1
+  last_checked: '2026-12-01'
   status: upcoming
-  notes: Not yet checked on Optiver's own ad. 10-week program; flights and accommodation covered.
-  needs_human_check: Skipped for now (18 Nov 2026). optiver.com blocks the automated browser; needs a manual check of a Sydney
-    internship ad.
+  notes: 10-week program for penultimate-year students; flights and accommodation covered. Earlier note ('International Student/Graduate
+    Visa') came from Prosple's own work-rights tag, not Optiver's ad text.
+  needs_human_check: 'Rechecked 1 Dec 2026. optiver.com still can''t be opened from here. Optiver''s own ad text, copied on
+    Prosple NZ (Dec 2025 round, i.e. 2025/26), says citizens/PR ''or able to provide evidence of full working rights''.
+    The 2026/27 ad copies are blocked (au.prosple) or gone (AnitaB). Draft listing ready as ⚠️; waiting for his OK to
+    publish using the 2025/26 round.'
   coming_soon: adding
 - company: Google
   role: Software Engineering Intern (Sydney)
