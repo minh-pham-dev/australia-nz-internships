@@ -3,7 +3,7 @@ name: internship-check
 description: Recheck every current listing and every "Coming soon" company in the AU/NZ internships list against its source page, then show the proposed updates for approval before changing anything. Run with /internship-check, /internship-check <company> for one company, or /internship-check hidden for the hidden companies.
 disable-model-invocation: true
 argument-hint: "[company | hidden]"
-allowed-tools: Read, Edit, Agent, WebFetch, AskUserQuestion, Bash(python3 scripts/generate_readme.py*), Bash(git diff*), Bash(git status*)
+allowed-tools: Read, Edit, Agent, WebFetch, AskUserQuestion, mcp__Claude_Browser, Bash(python3 scripts/generate_readme.py*), Bash(git diff*), Bash(git status*)
 ---
 
 # Internship check
@@ -42,7 +42,12 @@ List each company with the links to open:
 - Coming soon and Hidden: `link`. For a hidden company whose `link` is broken, also search the company's own
   careers site for a students or internships page.
 
-Tell me in one line how many of each you will check.
+Then split the list in two:
+- **Browser list:** companies in the table in step 2b, plus any whose notes say the site blocks automated checks
+  or needs JavaScript. You check these yourself in the built-in browser (step 2b).
+- **Subagent list:** everyone else.
+
+Tell me in one line how many of each group (Current / Coming soon / Hidden) you will check, and how many are on the browser list.
 
 ### 2. Check the pages (subagents, read-only)
 
@@ -61,9 +66,43 @@ Give each subagent its companies, the links, the current values, and these instr
 > - **Proof:** the exact sentence and URL for every change you report.
 > Only report what the page actually says. If you can't tell, say "unclear" and why. Never guess.
 
+### 2b. Check the browser list yourself (built-in browser)
+
+While the subagents run, open the browser list in the built-in browser (`mcp__Claude_Browser__*`). These sites block
+WebFetch or only show their jobs after JavaScript runs, so subagents come back with "blocked" or an empty page.
+Report the same fields as the subagents.
+
+| Company | Open this | Tip |
+|---|---|---|
+| Optiver | https://www.optiver.com/join-us/jobs/?location=sydney | Click "Load 6 more" until it's gone, then scan titles |
+| Google | https://www.google.com/about/careers/applications/jobs/results?q=intern&location=Australia | "No results" means no AU intern ad |
+| BNZ | https://nab.eightfold.ai/careers?query=intern&location=New%20Zealand | Also try `query=summer` |
+| REA Group | https://www.rea-group.com/careers/jobs/ | Short list of all open roles |
+| RSM | https://rsmaus.wd105.myworkdayjobs.com/RSMCareers | Workday (see below) |
+| BDO | https://bdoau.wd105.myworkdayjobs.com/en-GB/BDOEarlyCareers | Workday (see below) |
+| Jacobs | https://careers.jacobs.com/en_US/careers/SearchJobs/intern | Paged (`?jobRecordsPerPage=10&jobOffset=10`…); look for Australia / New Zealand |
+| Citadel Securities | https://www.citadelsecurities.com/careers/internships/ | The job-list URL filters are ignored; read the Internships page |
+| Aurecon | `careers_page` | Page body is built by JavaScript |
+| PwC NZ | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
+| BHP, McKinsey | `careers_page` / `source` | WebFetch gets 403 or times out |
+| Trade Me | (skip) | Blocks the browser too ("Access Denied"): put it under "Couldn't check" |
+
+- **Workday boards:** from the board page, run a read-only `fetch` POST to `/wday/cxs/<tenant>/<site>/jobs` with
+  `{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}`, page through with `offset`, and filter the titles
+  yourself. Workday's own search for "intern" also matches "internal" and "international".
+- Read pages with `get_page_text` or a read-only script. Decline non-essential cookies. Don't sign in, fill in forms or
+  register interest.
+- If the browser asks for a reason before opening a site, or refuses it, ask me or list it under "Couldn't check".
+- If a subagent reports a page as blocked, empty or timed out and it isn't in this table, try it in the browser too
+  before calling it "couldn't check". If it works, suggest adding it to this table.
+- If the built-in browser isn't available (e.g. running in a terminal), list the browser list under
+  "Couldn't check (needs the browser)".
+
 ### 3. Confirm the changes yourself
 
-For every change a subagent reports, open that URL yourself and confirm the proof sentence is there.
+For every change a subagent reports, open that URL yourself and confirm the proof sentence is there. Use the
+built-in browser when WebFetch can't read the page, and check quotes against the page's exact text: WebFetch
+summarises, so its quotes can be shortened or reworded.
 Drop anything you can't confirm and put it under "Couldn't confirm" instead.
 
 ### 4. Show the results
