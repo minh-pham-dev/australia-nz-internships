@@ -109,7 +109,7 @@ I'm an international student studying computer science at Deakin University in M
 <!-- COMING:START -->
 **Waiting for new ads.** There's nothing current to check for these yet. They'll be added when their 2027/28 ads come out:
 
-Akuna Capital · Amazon · Bain · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · REA Group · RSM · SafetyCulture · Trade Me · WSP Australia
+Akuna Capital · Amazon · Bain · BCG · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · REA Group · RSM · SafetyCulture · Trade Me · WSP Australia
 
 **Adding soon.** We're checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

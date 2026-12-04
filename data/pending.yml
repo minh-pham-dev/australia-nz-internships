@@ -78,15 +78,18 @@ pending:
   coming_soon: waiting
 - company: Telstra
   category: software
-  needs_human_check: Telstra's students page (telstra.com.au/careers/students-and-graduates, 18 Nov 2026) lists only the Graduate
+  needs_human_check: 'Telstra''s students page (telstra.com.au/careers/students-and-graduates, 18 Nov 2026) lists only the Graduate
     Program and a First Nations careers program; no general summer internship. Older Prosple ads (2019–2022) described a 12-week
-    Summer Vacation Program. Check whether it still exists.
+    Summer Vacation Program. Check whether it still exists. Rechecked 4 Dec 2026: students page unchanged. A Career Start
+    Edge Program page (telstra.com.au/careers/students-and-graduates/summer-internship-program) describes a paid program
+    that starts with a summer internship, but it only mentions the 2025 intake. Kept hidden until a current round appears.'
   coming_soon: hidden
 - company: Accenture
   category: consulting
-  needs_human_check: Accenture AU has no summer internship page. Its early-careers page mentions 'internships or fixed-term
-    placements'; the only live student role found (Junior Quality Engineer / Tester, Ballarat) is part-time and 'Australian
-    Citizens only'. Out of scope unless a summer program appears.
+  needs_human_check: 'Accenture AU has no summer internship page. Its early-careers page mentions ''internships or fixed-term
+    placements''; the only live student role found (Junior Quality Engineer / Tester, Ballarat) is part-time and ''Australian
+    Citizens only''. Out of scope unless a summer program appears. Rechecked 4 Dec 2026: accenture.com/au-en/careers/local/internships
+    lists only a four-day Technology Bootcamp and an online Virtual Internship; no summer internship.'
   coming_soon: hidden
 - company: BNZ
   category: finance
@@ -107,12 +110,15 @@ pending:
 - company: SEEK
   category: software
   coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). No SEEK-run internship program found.
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). No SEEK-run internship program found. Rechecked
+    4 Dec 2026: SEEK''s careers pages block automated checks; search shows only 2027 graduate programs (Melbourne), no internship.'
 - company: WiseTech Global
   category: software
   coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). Main student pathway is Earn & Learn (for school
-    leavers). A 'Technology Internship Program' is mentioned but no current details found.
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Main student pathway is Earn & Learn (for school
+    leavers). A ''Technology Internship Program'' is mentioned but no current details found. Rechecked 4 Dec 2026: students
+    page lists only Earn & Learn, a rotation program and WiseTech Academy; the internship program appears only in a 2023 news
+    item.'
 - company: Block (Afterpay)
   category: software
   coming_soon: waiting
@@ -121,12 +127,14 @@ pending:
 - company: Rokt
   category: software
   coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). No internship program found.
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). No internship program found. Rechecked 4 Dec
+    2026: rokt.com/internships shows only the Rokt Residency, an 18-week program in New York.'
 - company: Employment Hero
   category: software
   coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). Only an 'AI Activation Intern' role (Sydney, May
-    2026); no summer program found.
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Only an ''AI Activation Intern'' role (Sydney,
+    May 2026); no summer program found. Rechecked 4 Dec 2026: the AI Activation Intern ad now returns 404; only graduate roles
+    found.'
 - company: Trade Me
   category: software
   coming_soon: waiting
@@ -147,7 +155,8 @@ pending:
 - company: Jane Street
   category: quant
   coming_soon: hidden
-  needs_human_check: Its ANZ-listed internships are all in Hong Kong or Singapore, not Australia/NZ.
+  needs_human_check: 'Its ANZ-listed internships are all in Hong Kong or Singapore, not Australia/NZ. Rechecked 4 Dec 2026:
+    janestreet.com internships page lists New York, London and Hong Kong offices only.'
 - company: RSM
   category: consulting
   coming_soon: waiting
@@ -155,8 +164,12 @@ pending:
     on 18 Nov 2026. Older Prosple ads varied by role. Rechecked 1 Dec 2026: no ad found; old students page now 404.'
 - company: BCG
   category: consulting
-  coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). No Australian internship information found.
+  coming_soon: waiting
+  link: https://careers.bcg.com/global/en/locations/australia-and-new-zealand/first-nations-internship-scholarship-program
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Rechecked 4 Dec 2026: BCG runs a First Nations
+    Internship & Scholarship Program in ANZ (penultimate-year undergraduates; must be of Aboriginal, Torres Strait Islands,
+    Māori or Pacific Island origin and an Australian citizen or PR, or an NZ citizen). Page says applications "will open
+    soon". Moved from hidden to waiting on 4 Dec 2026.'
 - company: Bain
   category: consulting
   coming_soon: waiting
@@ -176,12 +189,15 @@ pending:
 - company: Spark NZ
   category: business
   coming_soon: hidden
-  needs_human_check: No ANZ summer internship program found (18 Nov 2026). spark.co.nz careers page returns 404; no internship
-    program found.
+  needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). spark.co.nz careers page returns 404; no internship
+    program found. Rechecked 4 Dec 2026: careers page (spark.co.nz/online/about/people-careers) loads again; its job board
+    (careers.sparknz.co.nz) listed 19 jobs, none for students in the 15 shown.'
 - company: Woolworths Group
   category: business
   coming_soon: hidden
-  needs_human_check: No summer internship program found — only pharmacy intern-year and graduate roles.
+  needs_human_check: 'No summer internship program found — only pharmacy intern-year and graduate roles. Rechecked 4 Dec 2026:
+    the career pathways page says Woolworths NZ offers "a range of career pathway programs such as internships" but gives
+    no program details; only graduate, apprenticeship and pharmacy intern roles found.'
 - company: Fletcher Building
   category: business
   coming_soon: waiting
