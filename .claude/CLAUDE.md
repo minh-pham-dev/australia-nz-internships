@@ -1,0 +1,25 @@
+# Australia & NZ Internships
+
+A list of internship programs in Australia and New Zealand, across many industries, for domestic and international students. The README tables are generated from `data/listings.yml` by `scripts/generate_readme.py`.
+
+## Naming
+
+In `.claude/rules/naming.md` (loads automatically, from any folder).
+
+## Error handling
+
+- Validate every listing before writing anything. Collect all errors in a list; don't stop at the first one.
+- Each error message names the listing, the field, and what was expected (e.g. `Atlassian: 'status' is 'opened', expected one of [...]`).
+- If there are any errors, print them all and exit with code 1. Never write a half-updated README.
+- Don't silently fix or skip bad data; report it so a person corrects the YAML.
+
+## Review checklist
+
+Before committing a change to a listing:
+
+- [ ] The `source` link opens and shows the `eligibility` quote word for word.
+- [ ] `summary` matches the quote, adds nothing the ad doesn't say, and is under 120 characters.
+- [ ] `international` (yes / no / conditional / unknown) matches what the quote says.
+- [ ] `last_checked` is today's date.
+- [ ] `python3 scripts/generate_readme.py --check` passes.
+- [ ] No API keys, passwords or personal details in the commit.
