@@ -27,7 +27,10 @@ pending:
     Register interest on the internships page.
   needs_human_check: 'Official internships page gives no length, year of study, dates or work-rights rule; only a general
     careers FAQ about visas. Decide whether to publish with ''Not stated'' fields. Rechecked 1 Dec 2026: internships page
-    unchanged (register-interest buttons only, "Applications will reopen later this year").'
+    unchanged (register-interest buttons only, "Applications will reopen later this year"). Rechecked 4 Dec 2026: the
+    page now lists Supply Chain, Accounting & Finance, IT & Data, Technical Engineering and Sustainability internships, still
+    with no length, year of study or work rights; "mid-November to mid-February" is no longer on it. Decided 4 Dec 2026:
+    keep waiting for the 2027 ad rather than publish with ''Not stated'' fields.'
   coming_soon: waiting
 - company: Xero
   role: Summer Internship (Engineering)
@@ -50,15 +53,17 @@ pending:
     summer internship (engineering) for penultimate-year students, but states no work-rights rules anywhere on the page. Skipped
     for now; could be added as ❓ Not stated. Rechecked 1 Dec 2026: same page, still no work-rights wording; xero.com/nz/graduate/internships
     now returns 404. Prosple copies of past rounds (2024/25, 2025/26) list NZ citizen, NZ PR and NZ temporary work visa,
-    but that is Prosple''s own tag, not Xero''s words.'
-  coming_soon: adding
+    but that is Prosple''s own tag, not Xero''s words. Rechecked 4 Dec 2026: same page, no work-rights wording, no live ad.
+    Decided 4 Dec 2026: moved from adding to waiting; add it once a 2027/28 ad states work rights.'
+  coming_soon: waiting
 - company: Google
   role: Software Engineering Intern (Sydney)
   category: software
   needs_human_check: 'No readable source on 18 Nov 2026: Google''s careers site lists no AU intern ads and the 2026 ad copy
     (AnitaB.org board) returned 502. Search summaries say applications opened ~23 Mar 2026 and the ad said no immigration
     sponsorship / existing work authorisation needed (unverified). Recheck when the 2027 ad is posted. Rechecked 1 Dec 2026:
-    Google Careers shows no intern ads in Australia. 2027 intern ads found are for other countries.'
+    Google Careers shows no intern ads in Australia. 2027 intern ads found are for other countries. Rechecked 4 Dec 2026
+    in a browser: Google Careers search (intern, Australia) shows "No results".'
   coming_soon: waiting
 - company: Amazon
   role: Software Dev Engineer Intern (Sydney)
@@ -73,7 +78,9 @@ pending:
   category: software
   needs_human_check: 'Newest readable ad is 2025/26 (Blackbird copy): ''Have full Australian working rights'', penultimate
     or pre-penultimate year, 10 weeks, Sydney office. No 2026/27 ad found and SafetyCulture''s Lever board is gone. Decide
-    whether to publish using the older round. Rechecked 1 Dec 2026: no new ad found.'
+    whether to publish using the older round. Rechecked 1 Dec 2026: no new ad found. Rechecked 4 Dec 2026: no new ad;
+    careers.safetyculture.com doesn''t resolve and the Lever board returns 404. Decided 4 Dec 2026: don''t publish from the
+    2025/26 round; keep waiting (the program may have stopped).'
   source: https://jobs.blackbird.vc/companies/safetyculture-2-d0ff86a5-3d05-4aa1-a51f-a3a13f7b2cf7/jobs/47059375-software-engineering-internship-summer-2025-2026-expression-of-interest
   coming_soon: waiting
 - company: Telstra
@@ -95,7 +102,8 @@ pending:
   category: finance
   needs_human_check: 'bnz.co.nz/about-us/careers has no internship page; jobs are only via a general job search (nab.eightfold.ai).
     Old Prosple ads (2023) showed NZ-citizen-only financial markets internships. Recheck when 2027/28 ads appear. Rechecked
-    1 Dec 2026: careers site blocks automated checks; no 2027/28 ad found by search.'
+    1 Dec 2026: careers site blocks automated checks; no 2027/28 ad found by search. Rechecked 4 Dec 2026 in a browser:
+    nab.eightfold.ai shows 0 jobs for "intern" or "summer" in New Zealand.'
   coming_soon: waiting
 - company: Culture Amp
   category: software
@@ -106,7 +114,7 @@ pending:
   category: software
   coming_soon: waiting
   needs_human_check: 'No 2026/27 internship ad found; only older graduate ads. Rechecked 1 Dec 2026: no ad found; rea-group.com/careers/early-careers
-    returns 404.'
+    returns 404. Rechecked 4 Dec 2026 in a browser: rea-group.com/careers/jobs listed 9 roles, none for students.'
 - company: SEEK
   category: software
   coming_soon: hidden
@@ -151,7 +159,8 @@ pending:
   needs_human_check: 'Official EOI page and the 2026–27 ads now return 404. A GradConnection copy (now dead) listed PR/bridging
     work rights and ''accepts international: yes'' — conflicting. Recheck when the 2027–28 ads appear. Rechecked 1 Dec 2026:
     EOI page still 404. Built In copy of the EOI (builtin.com/job/expression-interest-intern-australia/7589715) has no work-rights
-    wording. GradConnection links now redirect to SEEK.'
+    wording. GradConnection links now redirect to SEEK. Rechecked 4 Dec 2026 in a browser: EOI page still 404; the Internships
+    page doesn''t mention Sydney or Australia.'
 - company: Jane Street
   category: quant
   coming_soon: hidden
@@ -161,7 +170,9 @@ pending:
   category: consulting
   coming_soon: waiting
   needs_human_check: 'rsm.global/australia student pages give no eligibility rules; RSM''s Workday board had 0 vacation ads
-    on 18 Nov 2026. Older Prosple ads varied by role. Rechecked 1 Dec 2026: no ad found; old students page now 404.'
+    on 18 Nov 2026. Older Prosple ads varied by role. Rechecked 1 Dec 2026: no ad found; old students page now 404. Rechecked
+    4 Dec 2026 in a browser: the Workday board (rsmaus.wd105.myworkdayjobs.com/RSMCareers) had 85 roles, none intern, vacation
+    or student.'
 - company: BCG
   category: consulting
   coming_soon: waiting
@@ -179,13 +190,17 @@ pending:
   category: engineering
   coming_soon: waiting
   needs_human_check: 'careers.jacobs.com/early-careers returns 404; only old (2021–2025) per-role ads with varying work rights.
-    Rechecked 1 Dec 2026: nothing new found.'
+    Rechecked 1 Dec 2026: nothing new found. Rechecked 4 Dec 2026 in a browser: the careers.jacobs.com intern search lists
+    about 60 ads, none in Australia or New Zealand.'
 - company: Fisher & Paykel Healthcare
   category: engineering
   coming_soon: waiting
+  link: https://careers.fphcare.com/content/Interns/
+  opens: July 2027
   needs_human_check: 'Official ''Internship Accounting 2026/2027'' ad (careers.fphcare.com) is closed with no content left;
     no program-wide rules found. Rechecked 1 Dec 2026: the 2026/2027 ads still say "advertising for this role has now closed"
-    with no text left.'
+    with no text left. Rechecked 4 Dec 2026: the interns page says "Internship applications for this summer have closed,
+    and will be opened again in July 2027." The 2026/27 programme ran 23 Nov 2026 – 26 Feb 2027. No work-rights wording.'
 - company: Spark NZ
   category: business
   coming_soon: hidden
