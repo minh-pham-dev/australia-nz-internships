@@ -53,6 +53,8 @@ LIST_FIELDS = ("country", "locations")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 
 INTERNATIONAL_ICON = {"yes": "✅ Yes", "no": "❌ No", "conditional": "⚠️ Depends", "unknown": "❓ Not stated"}
+# Icon + label for the Applications cell, so open rows are easy to spot in a wide table.
+STATUS_ICON = {"open": "🟢 **Open now**", "not_open": "⏳ Not open yet", "closed": "🔒 Closed"}
 
 
 @dataclass
@@ -164,13 +166,13 @@ class Listing:
         return f"Closes {d.day} {d:%b %Y}"
 
     def round_cell(self) -> str:
+        label = STATUS_ICON[self.effective_status]
         if self.effective_status == "open":
-            # Bold capitals so open programs stand out from the rest.
             closes = f"<br><sub>{self.closes_text()}</sub>" if self.closes else ""
-            return f"**OPEN NOW**<br>{self.age()}{closes}"
+            return f"{label}<br>{self.age()}{closes}"
         if self.effective_status == "closed":
-            return "Closed"
-        visible = f"Not open yet<br>Expected: {self.expected_open}"
+            return label
+        visible = f"{label}<br>Expected: {self.expected_open}"
         if not self.last_opened:
             return visible  # nothing more to say, so no click needed
         return f"<details><summary>{visible}</summary><br>Last round: {self.last_opened}</details>"
