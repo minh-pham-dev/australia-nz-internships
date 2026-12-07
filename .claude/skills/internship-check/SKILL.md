@@ -85,7 +85,9 @@ Report the same fields as the subagents.
 | Aurecon | `careers_page` | Page body is built by JavaScript |
 | PwC NZ | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
 | BHP, McKinsey | `careers_page` / `source` | WebFetch gets 403 or times out |
-| Trade Me | (skip) | Blocks the browser too ("Access Denied"): put it under "Couldn't check" |
+| SEEK | https://nz.seek.com/careers/graduate-programs | seek.com.au and SEEK's job list show a "confirm you are human" check; the nz.seek.com careers pages load |
+| Spark NZ | https://careers.sparknz.co.nz/careers/SearchJobs | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
+| Trade Me, Woolworths Group | (skip) | Block the browser too ("Access Denied"): put them under "Couldn't check" |
 
 - **Workday boards:** from the board page, run a read-only `fetch` POST to `/wday/cxs/<tenant>/<site>/jobs` with
   `{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}`, page through with `offset`, and filter the titles

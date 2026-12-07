@@ -4,7 +4,7 @@ Summer internships and vacation programs in Australia and New Zealand for all st
 
 <!-- UPDATED:START -->
 > [!NOTE]
-> **Last updated: 4 December 2026**<br>
+> **Last updated: 7 December 2026**<br>
 > New programs are added as their ads open.
 <!-- UPDATED:END -->
 
@@ -36,7 +36,7 @@ I'm an international student studying computer science at Deakin University in M
 ## Listings
 
 <!-- LISTINGS:START -->
-**32 programs**: 0 open now, 32 not open yet. 5 were open to international students last round, and 11 more had conditions.
+**33 programs**: 0 open now, 33 not open yet. 5 were open to international students last round, and 12 more had conditions.
 
 | Category | Programs |
 |---|---|
@@ -44,7 +44,7 @@ I'm an international student studying computer science at Deakin University in M
 | [Quant & Trading](#quant--trading) | 2 |
 | [Banking & Finance](#banking--finance) | 7 |
 | [Accounting & Consulting](#accounting--consulting) | 11 |
-| [Engineering](#engineering) | 8 |
+| [Engineering](#engineering) | 9 |
 
 ### Software & IT
 
@@ -80,7 +80,7 @@ I'm an international student studying computer science at Deakin University in M
 |---|---|---|---|---|---|---|
 | <a name="program-bdo"></a>**BDO** | Vacation Program<br><sub>From the end of 2nd year</sub> | AU<br>Multiple | Not stated | Not open yet<br>Expected: Runs 3 times a year (Jan–Feb, Jun–Jul, Nov–Dec) | <details><summary><b>✅ Yes</b></summary><br>International students who can keep working in Australia (e.g. on a 485) could apply. Some ads are citizens only.<br><sub>2026/27 round · <a href="https://www.bdo.com.au/en-au/about/early-careers">Source</a></sub></details> | [Careers page](https://www.bdo.com.au/en-au/about/early-careers) |
 | <a name="program-deloitte"></a>**Deloitte** | Vacationer Program<br><sub>Penultimate year</sub> | AU<br>Multiple | 4–8 weeks | Not open yet<br>Expected: Feb–Mar 2027 (second intake in July) | <details><summary><b>✅ Yes</b></summary><br>International students could apply to selected teams, at any office except Canberra.<br><sub>2026/27 round · <a href="https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html">Source</a></sub></details> | **[Register interest](https://talentsourcing.deloitteresources.com/austudent?pipelineid=48597)**<br>[Careers page](https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html) |
-| <a name="program-deloitte-new-zealand"></a>**Deloitte New Zealand** | Summer Internship Programme<br><sub>Penultimate year</sub> | NZ<br>Not stated | Mid-Nov to early Feb (3 weeks off at Christmas) | Not open yet<br>Expected: Not announced | <details><summary><b>❌ No</b></summary><br>Only NZ or Australian citizens and NZ residents could apply. Student and Post Study Work visas didn't qualify.<br><sub>2026/27 round · <a href="https://www.deloitte.com/nz/en/careers/students/frequently-asked-questions.html">Source</a></sub></details> | [Careers page](https://www.deloitte.com/nz/en/careers/students/summer-vacation-program-careers.html) |
+| <a name="program-deloitte-new-zealand"></a>**Deloitte New Zealand** | Summer Internship Programme<br><sub>Penultimate year</sub> | NZ<br>Not stated | Mid-Nov to early Feb (3 weeks off at Christmas) | Not open yet<br>Expected: Mar 2027 | <details><summary><b>❌ No</b></summary><br>Only NZ or Australian citizens and NZ residents could apply. Student and Post Study Work visas didn't qualify.<br><sub>2026/27 round · <a href="https://www.deloitte.com/nz/en/careers/students/frequently-asked-questions.html">Source</a></sub></details> | [Careers page](https://www.deloitte.com/nz/en/careers/students/summer-vacation-program-careers.html) |
 | <a name="program-ey"></a>**EY** | Vacationer Program<br><sub>Penultimate year</sub> | AU<br>Multiple | Not stated | Not open yet<br>Expected: Not announced | <details><summary><b>❌ No</b></summary><br>Only Australian or New Zealand citizens and Australian or New Zealand permanent residents could apply.<br><sub>2026/27 round · <a href="https://www.ey.com/en_au/careers/student-entry-level-programs">Source</a></sub></details> | [Careers page](https://www.ey.com/en_au/careers/student-entry-level-programs) |
 | <a name="program-ey-new-zealand"></a>**EY New Zealand** | Internship Programme<br><sub>Penultimate year</sub> | NZ<br>Not stated | Not stated | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>International students could apply if they'd have 3 years on a NZ Post Study Work visa.<br><b>Also needs:</b> For the visa: at least 30 weeks of full-time study at a level 7 degree at a New Zealand university.<br><sub>2026/27 round · <a href="https://www.ey.com/en_nz/careers/student-entry-level-programs">Source</a></sub></details> | [Careers page](https://www.ey.com/en_nz/careers/student-entry-level-programs) |
 | <a name="program-grant-thornton"></a>**Grant Thornton** | Vacation Program<br><sub>Final or penultimate year</sub> | AU<br>Multiple | 4–6 weeks | <details><summary>Not open yet<br>Expected: Not announced</summary><br>Last round: opened 20 Jul 2026, closed 14 Aug 2026</details> | <details><summary><b>⚠️ Depends</b></summary><br>Student (500) and graduate (485) visa holders could apply through an Expression of Interest. Places were limited.<br><sub>2026/27 round · <a href="https://www.grantthornton.com.au/careers/student-opportunities/faqs/">Source</a></sub></details> | [Careers page](https://www.grantthornton.com.au/careers/student-opportunities/vacationer-program/) |
@@ -101,6 +101,7 @@ I'm an international student studying computer science at Deakin University in M
 | <a name="program-ghd"></a>**GHD** | Summer Internship Program<br><sub>Penultimate year</sub> | NZ<br>Auckland | 3 months | Not open yet<br>Expected: Not announced | <details><summary><b>❓ Not stated</b></summary><br>The 2026/27 ad didn't say whether international students could apply.<br><sub>2026/27 round · <a href="https://builtin.com/job/ghd-summer-internship-program-2026-27-new-zealand/9492127">Source</a></sub></details> | [Careers page](https://www.ghd.com/en/careers) |
 | <a name="program-rio-tinto"></a>**Rio Tinto** | Intern Program<br><sub>2nd to penultimate year</sub> | AU<br>Not stated | 12 weeks | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>Work rights vary by role. Each job ad says which visas are accepted.<br><b>Also needs:</b> You must be returning to university after the internship.<br><sub>2026/27 round · <a href="https://www.riotinto.com/en/careers/graduates-interns">Source</a></sub></details> | [Careers page](https://www.riotinto.com/en/careers/graduates-interns) |
 | <a name="program-rocket-lab"></a>**Rocket Lab** | Engineering Intern (e.g. Ground Systems, Supplier Quality)<br><sub>Current students (year not stated)</sub> | NZ<br>Auckland | Not stated | Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You might not be eligible unless you're a citizen of Australia, NZ, Japan, Switzerland, the EU or a NATO country.<br><b>Also needs:</b> A cover letter, and studying engineering or a related degree.<br><sub>2026/27 round · <a href="https://job-boards.greenhouse.io/rocketlab/jobs/7821140003">Source</a></sub></details> | [Careers page](https://www.rocketlabcorp.com/careers/) |
+| <a name="program-wsp-australia"></a>**WSP Australia** | National Internship Program<br><sub>Penultimate year</sub> | AU<br>Multiple | Not stated | Not open yet<br>Expected: Mid-2027 | <details><summary><b>⚠️ Depends</b></summary><br>You need legal work rights in Australia for the whole internship.<br><b>Also needs:</b> Studying an undergraduate degree relevant to the role, with a strong academic record.<br><sub>2027/28 round · <a href="https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/97563">Source</a></sub></details> | **[Register interest](https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/97563)**<br>[Careers page](https://www.wsp.com/en-au/careers/early-career) |
 | <a name="program-wsp-new-zealand"></a>**WSP New Zealand** | Summer Internship<br><sub>Penultimate year</sub> | NZ<br>Auckland, Christchurch, Hamilton, Wellington, Regional offices | Mid-Nov to mid-Feb | Not open yet<br>Expected: Mar–Jul 2027 (Early Access Pathway) | <details><summary><b>⚠️ Depends</b></summary><br>You needed full-time work rights over the summer.<br><b>Also needs:</b> Studying a relevant bachelor's or master's degree, and free to work full-time mid-Nov to mid-Feb.<br><sub>2026/27 round · <a href="https://www.wsp.com/en-nz/careers/summer-interns">Source</a></sub></details> | [Careers page](https://www.wsp.com/en-nz/careers/summer-interns) |
 <!-- LISTINGS:END -->
 
@@ -109,7 +110,7 @@ I'm an international student studying computer science at Deakin University in M
 <!-- COMING:START -->
 **Waiting for new ads.** There's nothing current to check for these yet. They'll be added when their 2027/28 ads come out:
 
-Akuna Capital · Amazon · Bain · BCG · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · REA Group · RSM · SafetyCulture · Trade Me · WSP Australia · Xero
+Akuna Capital · Amazon · Bain · BCG · Block (Afterpay) · BNZ · Citadel Securities · Culture Amp · Fisher & Paykel Healthcare · Fletcher Building · Fonterra · Google · Jacobs · REA Group · RSM · SafetyCulture · Trade Me · Xero
 <!-- COMING:END -->
 
 ## Important
