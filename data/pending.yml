@@ -3,6 +3,11 @@
 #   coming_soon: waiting  -> last year's ad was taken down; nothing to check until the 2027/28 ad appears
 #   coming_soon: adding   -> still to be checked (or needs a human check); will be added soon
 #   coming_soon: hidden   -> not shown (e.g. no summer program advertised)
+#   link         Required for waiting and adding (they are listed in the README, and the name links here).
+#                The company's own page where the new AU/NZ intern ad will appear: its student or internship
+#                page, a job search with filters already set, or its own job board. Not a copy of an old ad.
+#   check_hint   Required with link. One short sentence on how to read that page, e.g.
+#                "search 'intern', location Australia; no results means no ad yet".
 # Move an entry into listings.yml (using that file's format) only after checking its source.
 
 pending:
@@ -21,6 +26,7 @@ pending:
     you. However, if your visa does not fit the criteria of the role you have applied for, we cannot legally employ you.
   verified: true
   link: https://careers.fonterra.com/careers/Internship-Opportunities
+  check_hint: 'Shows register-interest buttons until the new round opens; look for live intern roles with an apply button.'
   last_checked: '2026-11-18'
   status: upcoming
   notes: Wording from Fonterra's general careers FAQ, not the internship ad. Internships run mid-November to mid-February.
@@ -46,6 +52,7 @@ pending:
     Citizen'.
   verified: false
   link: https://careers.xero.com/early-careers/
+  check_hint: 'Early careers page; look for a Summer Internship (Engineering) ad with an apply button.'
   last_checked: '2026-11-18'
   status: upcoming
   notes: 3-month full-time fixed-term contract for penultimate-year students.
@@ -59,6 +66,8 @@ pending:
 - company: Google
   role: Software Engineering Intern (Sydney)
   category: software
+  link: 'https://www.google.com/about/careers/applications/jobs/results/?q=intern&location=Australia'
+  check_hint: 'Any result card means an ad is live; ''No results'' means no ad yet.'
   needs_human_check: 'No readable source on 18 Nov 2026: Google''s careers site lists no AU intern ads and the 2026 ad copy
     (AnitaB.org board) returned 502. Search summaries say applications opened ~23 Mar 2026 and the ad said no immigration
     sponsorship / existing work authorisation needed (unverified). Recheck when the 2027 ad is posted. Rechecked 1 Dec 2026:
@@ -68,6 +77,8 @@ pending:
 - company: Amazon
   role: Software Dev Engineer Intern (Sydney)
   category: software
+  link: 'https://www.amazon.jobs/en/search?base_query=intern&loc_query=Australia&country=AUS'
+  check_hint: 'Look for a Software Dev Engineer Intern ad in Sydney (category Student Programs); other intern roles don''t count.'
   needs_human_check: '2026 Sydney ad copies (AnitaB.org, Hatch) are missing the qualifications section, so we can''t say whether
     work rights were stated. amazon.jobs has a 2027 SDE intern ad, but it''s for Dublin. Ad said Dec 2026 – Feb 2027, full-time
     in office, at least one term left after the internship. Recheck when the 2027 Sydney ad is posted. Rechecked 1 Dec 2026:
@@ -76,6 +87,8 @@ pending:
 - company: SafetyCulture
   role: Software Engineering Internship (Sydney)
   category: software
+  link: 'https://mitti.com/jobs'
+  check_hint: 'SafetyCulture''s jobs now sit on Mitti''s board; filter location to Australia and scan titles for ''Intern''.'
   needs_human_check: 'Newest readable ad is 2025/26 (Blackbird copy): ''Have full Australian working rights'', penultimate
     or pre-penultimate year, 10 weeks, Sydney office. No 2026/27 ad found and SafetyCulture''s Lever board is gone. Decide
     whether to publish using the older round. Rechecked 1 Dec 2026: no new ad found. Rechecked 4 Dec 2026: no new ad;
@@ -87,6 +100,8 @@ pending:
   coming_soon: waiting
 - company: Telstra
   category: software
+  link: 'https://www.telstra.com.au/careers/students-and-graduates'
+  check_hint: 'Lists the Graduate Program and a First Nations program; look for a new Internship or Vacation program.'
   needs_human_check: 'Telstra''s students page (telstra.com.au/careers/students-and-graduates, 18 Nov 2026) lists only the Graduate
     Program and a First Nations careers program; no general summer internship. Older Prosple ads (2019–2022) described a 12-week
     Summer Vacation Program. Check whether it still exists. Rechecked 4 Dec 2026: students page unchanged. A Career Start
@@ -96,6 +111,8 @@ pending:
   coming_soon: hidden
 - company: Accenture
   category: consulting
+  link: 'https://www.accenture.com/au-en/careers/life-at-accenture/internships-students'
+  check_hint: 'Lists a Bootcamp and a Virtual Internship; look for a paid summer or vacation internship.'
   needs_human_check: 'Accenture AU has no summer internship page. Its early-careers page mentions ''internships or fixed-term
     placements''; the only live student role found (Junior Quality Engineer / Tester, Ballarat) is part-time and ''Australian
     Citizens only''. Out of scope unless a summer program appears. Rechecked 4 Dec 2026: accenture.com/au-en/careers/local/internships
@@ -104,6 +121,8 @@ pending:
   coming_soon: hidden
 - company: BNZ
   category: finance
+  link: 'https://nab.eightfold.ai/careers?microsite=bnz&query=intern'
+  check_hint: 'Read the job count; ''0 jobs'' means no intern ad yet. Try the query ''summer'' or ''graduate'' too.'
   needs_human_check: 'bnz.co.nz/about-us/careers has no internship page; jobs are only via a general job search (nab.eightfold.ai).
     Old Prosple ads (2023) showed NZ-citizen-only financial markets internships. Recheck when 2027/28 ads appear. Rechecked
     1 Dec 2026: careers site blocks automated checks; no 2027/28 ad found by search. Rechecked 4 Dec 2026 in a browser:
@@ -111,11 +130,15 @@ pending:
   coming_soon: waiting
 - company: Culture Amp
   category: software
+  link: 'https://job-boards.greenhouse.io/cultureamp?keyword=intern'
+  check_hint: 'Any result in Melbourne or Sydney means the ad is live; ''0 jobs'' means no ad yet.'
   coming_soon: waiting
   needs_human_check: 'Newest intern ad found is 2025/26 (Melbourne, 24 Nov 2025 – 20 Feb 2026). No 2026/27 ad. Rechecked 1
     Dec 2026: no ANZ intern ads on its Greenhouse board.'
 - company: REA Group
   category: software
+  link: 'https://www.rea-group.com/careers/jobs/'
+  check_hint: 'Type ''intern'' in ''Search keywords'' and press Search; any intern or student role means the ad is live.'
   coming_soon: waiting
   needs_human_check: 'No 2026/27 internship ad found; only older graduate ads. Rechecked 1 Dec 2026: no ad found; rea-group.com/careers/early-careers
     returns 404. Rechecked 4 Dec 2026 in a browser: rea-group.com/careers/jobs listed 9 roles, none for students.'
@@ -127,6 +150,8 @@ pending:
     Rechecked 7 Dec 2026 in a browser: careers pages on nz.seek.com/careers list only graduate programs, no internship; the job list blocks automated checks.'
 - company: WiseTech Global
   category: software
+  link: 'https://wisetechglobal.com/careers/students-and-graduates/'
+  check_hint: 'Lists only Earn & Learn (school leavers); look for a new Internship or Vacation program.'
   coming_soon: hidden
   needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Main student pathway is Earn & Learn (for school
     leavers). A ''Technology Internship Program'' is mentioned but no current details found. Rechecked 4 Dec 2026: students
@@ -135,17 +160,23 @@ pending:
     Rechecked 7 Dec 2026: students page lists Earn & Learn and the Rotation Program only; no internship.'
 - company: Block (Afterpay)
   category: software
+  link: 'https://block.xyz/careers/jobs'
+  check_hint: 'Filter team or location to Australia and scan titles for ''Intern''; none means no ad yet.'
   coming_soon: waiting
   needs_human_check: 'Newest official ad found (block.xyz) is Summer 2025/2026 Software Engineer Intern. No 2026/27 ad. Rechecked
     1 Dec 2026: no ANZ intern ads on its Greenhouse board.'
 - company: Rokt
   category: software
+  link: 'https://www.rokt.com/company/careers'
+  check_hint: 'Only the Rokt Residency (New York) was found; look for an Intern role in Sydney or any AU/NZ location.'
   coming_soon: hidden
   needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). No internship program found. Rechecked 4 Dec
     2026: rokt.com/internships shows only the Rokt Residency, an 18-week program in New York.
     Rechecked 7 Dec 2026: unchanged.'
 - company: Employment Hero
   category: software
+  link: 'https://employmenthero.com/careers/'
+  check_hint: 'Open ''Search open roles'' and look for roles titled Intern, Student or Vacation.'
   coming_soon: hidden
   needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Only an ''AI Activation Intern'' role (Sydney,
     May 2026); no summer program found. Rechecked 4 Dec 2026: the AI Activation Intern ad now returns 404; only graduate roles
@@ -153,16 +184,22 @@ pending:
     Rechecked 7 Dec 2026 in a browser: the ad still returns 404; the careers page shows no student or intern roles.'
 - company: Trade Me
   category: software
+  link: 'https://trademe.csod.com/ux/ats/careersite/1/home?c=trademe'
+  check_hint: 'Scan titles for ''intern'' or ''Summer of Tech''; none means no ad yet.'
   coming_soon: waiting
   needs_human_check: 'Recruits interns through Summer of Tech; no Trade Me program page found. Rechecked 1 Dec 2026: careers
     site blocks automated checks; nothing found by search.'
 - company: Akuna Capital
   category: quant
+  link: 'https://akunacapital.com/careers/?experience=Internships'
+  check_hint: 'Filter location to Sydney or Australia; a Sydney intern role means the ad is open (list loads with JavaScript).'
   coming_soon: waiting
   needs_human_check: 'No 2026/27 Sydney summer internship ad found; only a 2-week Trading Immersion Program (no work-rights
     wording). Older Sydney ads (2022) were citizens/PR only. Rechecked 1 Dec 2026: no ANZ intern ads on its Greenhouse board.'
 - company: Citadel Securities
   category: quant
+  link: 'https://www.citadelsecurities.com/careers/internships/'
+  check_hint: 'Click ''View Internship Roles'' and look for Sydney or Australia roles.'
   coming_soon: waiting
   needs_human_check: 'Official EOI page and the 2026–27 ads now return 404. A GradConnection copy (now dead) listed PR/bridging
     work rights and ''accepts international: yes'' — conflicting. Recheck when the 2027–28 ads appear. Rechecked 1 Dec 2026:
@@ -171,12 +208,16 @@ pending:
     page doesn''t mention Sydney or Australia.'
 - company: Jane Street
   category: quant
+  link: 'https://www.janestreet.com/join-jane-street/internships/'
+  check_hint: 'Names New York, London and Hong Kong offices; look for Sydney or any AU/NZ office added.'
   coming_soon: hidden
   needs_human_check: 'Its ANZ-listed internships are all in Hong Kong or Singapore, not Australia/NZ. Rechecked 4 Dec 2026:
     janestreet.com internships page lists New York, London and Hong Kong offices only.
     Rechecked 7 Dec 2026: unchanged.'
 - company: RSM
   category: consulting
+  link: 'https://rsmaus.wd105.myworkdayjobs.com/RSMCareers'
+  check_hint: 'Search ''intern'', ''vacation'' or ''student''; no results means no ad yet (list loads with JavaScript).'
   coming_soon: waiting
   needs_human_check: 'rsm.global/australia student pages give no eligibility rules; RSM''s Workday board had 0 vacation ads
     on 18 Nov 2026. Older Prosple ads varied by role. Rechecked 1 Dec 2026: no ad found; old students page now 404. Rechecked
@@ -186,17 +227,22 @@ pending:
   category: consulting
   coming_soon: waiting
   link: https://careers.bcg.com/global/en/locations/australia-and-new-zealand/first-nations-internship-scholarship-program
+  check_hint: 'Page says applications open soon; look for an Apply link for the First Nations Internship & Scholarship Program.'
   needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). Rechecked 4 Dec 2026: BCG runs a First Nations
     Internship & Scholarship Program in ANZ (penultimate-year undergraduates; must be of Aboriginal, Torres Strait Islands,
     Māori or Pacific Island origin and an Australian citizen or PR, or an NZ citizen). Page says applications "will open
     soon". Moved from hidden to waiting on 4 Dec 2026.'
 - company: Bain
   category: consulting
+  link: 'https://www.bain.com/careers/'
+  check_hint: 'Blocks automated checks (bot check); open it in a normal browser and look for an Australia internships page.'
   coming_soon: waiting
   needs_human_check: 'No readable official internship rules for Australia; third-party guides only. Rechecked 1 Dec 2026:
     bain.com blocks automated checks; nothing new found by search.'
 - company: Jacobs
   category: engineering
+  link: 'https://careers.jacobs.com/en_US/careers/SearchJobs/intern'
+  check_hint: 'List is global; set Country to Australia or New Zealand; no results means no ad yet.'
   coming_soon: waiting
   needs_human_check: 'careers.jacobs.com/early-careers returns 404; only old (2021–2025) per-role ads with varying work rights.
     Rechecked 1 Dec 2026: nothing new found. Rechecked 4 Dec 2026 in a browser: the careers.jacobs.com intern search lists
@@ -205,6 +251,7 @@ pending:
   category: engineering
   coming_soon: waiting
   link: https://careers.fphcare.com/content/Interns/
+  check_hint: 'Past ads say ''advertising for this role has now closed''; look for a new 2027/28 internship ad.'
   opens: July 2027
   needs_human_check: 'Official ''Internship Accounting 2026/2027'' ad (careers.fphcare.com) is closed with no content left;
     no program-wide rules found. Rechecked 1 Dec 2026: the 2026/2027 ads still say "advertising for this role has now closed"
@@ -212,6 +259,8 @@ pending:
     and will be opened again in July 2027." The 2026/27 programme ran 23 Nov 2026 – 26 Feb 2027. No work-rights wording.'
 - company: Spark NZ
   category: business
+  link: 'https://careers.sparknz.co.nz/careers/SearchJobs'
+  check_hint: 'Job board; scan titles for intern, student or graduate roles.'
   coming_soon: hidden
   needs_human_check: 'No ANZ summer internship program found (18 Nov 2026). spark.co.nz careers page returns 404; no internship
     program found. Rechecked 4 Dec 2026: careers page (spark.co.nz/online/about/people-careers) loads again; its job board
@@ -226,6 +275,8 @@ pending:
     Rechecked 7 Dec 2026: careers pages return Access Denied (also in a browser); search found only intern pharmacist ads.'
 - company: Fletcher Building
   category: business
+  link: 'https://www.fletcherconstruction.co.nz/work-with-us/vacancies'
+  check_hint: 'Fletcher Construction vacancies; the filters have no intern option, so scan titles for ''intern'' or ''summer''.'
   coming_soon: waiting
   needs_human_check: 'Fletcher Construction''s careers page only says summer interns are ''second and third-year students''
     — no length, dates or work rights. Rechecked 1 Dec 2026: only the 2025/26 Prosple copy (work rights there are Prosple

@@ -39,8 +39,14 @@ Read the field comments at the top of both files first, plus `data/CLAUDE.md`.
 
 List each company with the links to open:
 - Current: `careers_page`, `source`, `apply_link` and `interest_link` if set.
-- Coming soon and Hidden: `link`. For a hidden company whose `link` is broken, also search the company's own
-  careers site for a students or internships page.
+- Coming soon and Hidden: `link` and `check_hint`. `link` is the page where the new ad will appear, and
+  `check_hint` says how to read it. Waiting and adding entries must have both (the data check enforces it).
+  - A hidden entry with no `link` (SEEK and Woolworths Group block bots): list it under "No link, not checked" and
+    don't search for it.
+  - **Fallback search, one company at a time:** only if a saved `link` is broken (404) or has moved, run one web
+    search for that company's own students or internships page. If you find a replacement, add a "New `link`" row
+    to the proposed updates in step 4 (company, old → new URL, proof it is the right page). If you find nothing,
+    put the company under "Couldn't check". Never search for companies whose link works.
 
 Then split the list in two:
 - **Browser list:** companies in the table in step 2b, plus any whose notes say the site blocks automated checks
@@ -57,7 +63,7 @@ Tell me in one line which kind and why, as my CLAUDE.md asks.
 
 Give each subagent its companies, the links, the current values, and these instructions:
 
-> Open each link. Do not edit any files. For each company report:
+> Open each link (Coming soon and Hidden entries also have a `check_hint`: follow it to read the page). Do not edit any files. For each company report:
 > - **Page:** loads / moved (new URL) / broken
 > - **2027/28 round:** not open / open (live ad URL, date posted, closing date if shown) / closed
 > - **Expected opening:** any new date or wording the page gives
@@ -85,9 +91,9 @@ Report the same fields as the subagents.
 | Aurecon | `careers_page` | Page body is built by JavaScript |
 | PwC NZ | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
 | BHP, McKinsey | `careers_page` / `source` | WebFetch gets 403 or times out |
-| SEEK | https://nz.seek.com/careers/graduate-programs | seek.com.au and SEEK's job list show a "confirm you are human" check; the nz.seek.com careers pages load |
 | Spark NZ | https://careers.sparknz.co.nz/careers/SearchJobs | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
-| Trade Me, Woolworths Group | (skip) | Block the browser too ("Access Denied"): put them under "Couldn't check" |
+| Amazon, Culture Amp, Block (Afterpay), Trade Me, Akuna Capital, SafetyCulture (Mitti), Fletcher Building | the `link` in `pending.yml` | Job boards built with JavaScript: WebFetch sees no listings, so read them in the browser and follow the `check_hint` |
+| Bain, SEEK, Woolworths Group | (skip) | Block the browser too (bot check or "Access Denied"). Never try to get past the check: put them under "Couldn't check" |
 
 - **Workday boards:** from the board page, run a read-only `fetch` POST to `/wday/cxs/<tenant>/<site>/jobs` with
   `{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}`, page through with `offset`, and filter the titles

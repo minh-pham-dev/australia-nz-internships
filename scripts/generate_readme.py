@@ -49,6 +49,8 @@ REQUIRED = ["company", "role", "category", "country", "locations", "careers_page
             "eligibility", "source", "source_note", "last_checked"]
 SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked
 URL_FIELDS = ("careers_page", "source", "apply_link", "interest_link")
+COMING_SOON_STATES = {"waiting", "adding", "hidden"}
+SHOWN_STATES = {"waiting", "adding"}  # the states listed in the README's "Coming soon" section
 LIST_FIELDS = ("country", "locations")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 
@@ -276,11 +278,42 @@ def build_section(listings: list[Listing]) -> str:
     return "\n".join(lines).strip()
 
 
-def build_coming_soon() -> str:
-    """Two groups from pending.yml: waiting for new ads, and still being added."""
+def load_pending() -> list[dict]:
     raw = yaml.safe_load(PENDING_FILE.read_text(encoding="utf-8")) or {}
-    items = raw.get("pending") or []
-    names = lambda kind: " · ".join(sorted((d["company"] for d in items if d.get("coming_soon") == kind), key=str.lower))
+    return raw.get("pending") or []
+
+
+def validate_pending(items: list[dict]) -> list[str]:
+    """Check pending.yml. Every company shown in "Coming soon" needs a page to click and a hint for rechecking it."""
+    errors = []
+    for i, item in enumerate(items):
+        name = item.get("company") or f"pending entry #{i + 1}"
+        state = item.get("coming_soon")
+        if state not in COMING_SOON_STATES:
+            errors.append(f"{name}: 'coming_soon' is {state!r}, expected one of {sorted(COMING_SOON_STATES)}")
+            continue
+        link = item.get("link") or ""
+        if link and not link.startswith(("http://", "https://")):
+            errors.append(f"{name}: 'link' must start with http:// or https://, got {link!r}")
+        if state in SHOWN_STATES:
+            if not link:
+                errors.append(f"{name}: shown in Coming soon but has no 'link' (the page where its ad will appear)")
+            if not item.get("check_hint"):
+                errors.append(f"{name}: shown in Coming soon but has no 'check_hint' (how to read the link page)")
+    return errors
+
+
+def build_coming_soon(items: list[dict]) -> str:
+    """Two groups from pending.yml: waiting for new ads, and still being added.
+
+    A company's name links to its page when pending.yml has a 'link' for it.
+    """
+    def label(d: dict) -> str:
+        return f"[{d['company']}]({d['link']})" if d.get("link") else d["company"]
+
+    names = lambda kind: " · ".join(
+        label(d) for d in sorted((d for d in items if d.get("coming_soon") == kind), key=lambda d: d["company"].lower())
+    )
     lines = []
     if names("waiting"):
         lines += ["**Waiting for new ads.** There's nothing current to check for these yet. "
@@ -300,12 +333,13 @@ def replace_between(text: str, start: str, end: str, content: str) -> str:
 
 def main() -> int:
     listings = load_listings()
-    errors = [error for listing in listings for error in listing.errors]
+    pending = load_pending()
+    errors = [error for listing in listings for error in listing.errors] + validate_pending(pending)
     if errors:
         print("Data errors:\n  " + "\n  ".join(errors))
         return 1
     if "--check" in sys.argv:
-        print(f"OK: {len(listings)} listings are valid.")
+        print(f"OK: {len(listings)} listings and {len(pending)} pending entries are valid.")
         return 0
 
     readme = README_FILE.read_text(encoding="utf-8")
@@ -320,7 +354,7 @@ def main() -> int:
         "> New programs are added as their ads open."
     )
     readme = replace_between(readme, UPDATED_START, UPDATED_END, stamp)
-    readme = replace_between(readme, COMING_START, COMING_END, build_coming_soon())
+    readme = replace_between(readme, COMING_START, COMING_END, build_coming_soon(pending))
     README_FILE.write_text(readme, encoding="utf-8")
     print(f"README updated with {len(listings)} listings.")
     return 0
