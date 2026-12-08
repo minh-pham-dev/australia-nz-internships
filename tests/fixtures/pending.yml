@@ -1,0 +1,24 @@
+# Test data for tests/test_snapshot.py (not real companies).
+pending:
+- company: Zeta Co
+  category: software
+  coming_soon: waiting
+  link: https://example.com/zeta/jobs
+  check_hint: Search 'intern'.
+  needs_human_check: No ad yet.
+- company: alpha co
+  category: finance
+  coming_soon: waiting
+  link: https://example.com/alpha/jobs
+  check_hint: Search 'intern'.
+  needs_human_check: No ad yet.
+- company: Beta Co
+  category: quant
+  coming_soon: adding
+  link: https://example.com/beta/jobs
+  check_hint: Search 'intern'.
+  needs_human_check: Still checking.
+- company: Hidden Co
+  category: business
+  coming_soon: hidden
+  needs_human_check: No program found.

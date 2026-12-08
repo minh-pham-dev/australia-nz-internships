@@ -6,11 +6,18 @@ Run from the repo root:
 
 from __future__ import annotations
 
+import io
+import shutil
+import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, datetime, timezone
+from pathlib import Path
 from unittest.mock import patch
 
-from helpers import gen, make_listing
+import yaml
+
+from helpers import gen, make_listing, make_raw
 
 
 class RealDataTest(unittest.TestCase):
@@ -128,7 +135,7 @@ class PendingValidationTest(unittest.TestCase):
                 patch.object(gen, "load_pending", return_value=bad), \
                 patch.object(gen, "README_FILE") as readme, \
                 patch("builtins.print") as printed:
-            self.assertEqual(gen.main(), 1)
+            self.assertEqual(gen.main([]), 1)
         readme.write_text.assert_not_called()
         self.assertIn("missing 'company'", printed.call_args.args[0])
 
@@ -177,8 +184,9 @@ class PendingValidationTest(unittest.TestCase):
 
     def test_http_link_is_rejected(self):
         errors = self.errors(self.pending(link="http://example.com"))
-        self.assertIn("pending #1 (Test Co): 'link' is 'http://example.com', expected a link starting with https://",
-                      errors)
+        self.assertEqual(len(errors), 1)
+        self.assertTrue(errors[0].startswith(
+            "pending #1 (Test Co): 'link' is 'http://example.com', expected a link starting with https://"))
 
     def test_bad_values(self):
         errors = self.errors(self.pending(category="sales", international="maybe", country="NZ",
@@ -189,8 +197,15 @@ class PendingValidationTest(unittest.TestCase):
         self.assertEqual(len(errors), 5)
 
     def test_unquoted_yes_no_is_accepted(self):
-        # YAML reads an unquoted no as False.
-        self.assertEqual(self.errors(self.pending(international=False)), [])
+        # The strict loader keeps an unquoted no as the text "no" (plain YAML would give False).
+        item = yaml.load("international: no\nsponsorship: yes\n", Loader=gen.StrictLoader)
+        self.assertEqual(item, {"international": "no", "sponsorship": "yes"})
+        self.assertEqual(self.errors(self.pending(**item)), [])
+
+    def test_line_break_in_company(self):
+        errors = self.errors(self.pending(company="Test\nCo"))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("'company' has a line break", errors[0])
 
     def test_shown_entry_needs_link_and_hint(self):
         errors = self.errors(self.pending(coming_soon="adding"))
@@ -204,6 +219,265 @@ class PendingValidationTest(unittest.TestCase):
     def test_all_errors_are_collected(self):
         errors = self.errors(self.pending(company=None), self.pending(category="sales"))
         self.assertEqual([e.split(":")[0] for e in errors], ["pending #1 (?)", "pending #2 (Test Co)"])
+
+
+GOOD_README = "\n".join([
+    "# Title", "<!-- UPDATED:START -->", "old", "<!-- UPDATED:END -->",
+    "<!-- LISTINGS:START -->", "old", "<!-- LISTINGS:END -->",
+    "<!-- COMING:START -->", "old", "<!-- COMING:END -->", "Footer",
+])
+GOOD_LISTINGS = """\
+listings:
+  - company: Test Co
+    role: Software Intern
+    category: software
+    country: [AU]
+    locations: [Sydney]
+    careers_page: https://example.com/careers
+    study_year: Penultimate year
+    duration: "12 weeks"
+    status: not_open
+    expected_open: "Not announced"
+    last_round: "2026/27"
+    international: "no"
+    summary: "Only citizens could apply."
+    eligibility: "You must be a citizen."
+    source: https://example.com/ad
+    source_note: "Test Co careers site"
+    last_checked: "2026-12-01"
+"""
+GOOD_PENDING = """\
+pending:
+- company: Later Co
+  category: data
+  coming_soon: waiting
+  link: https://example.com/jobs
+  check_hint: Search 'intern'.
+  needs_human_check: No ad yet.
+"""
+
+
+class MainTest(unittest.TestCase):
+    """Items 5, 11, 12: main() lists every problem and exits 1 instead of crashing, and writes nothing."""
+
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.folder)
+        self.files = {"listings": self.folder / "listings.yml", "pending": self.folder / "pending.yml",
+                      "readme": self.folder / "README.md"}
+        for patcher in (patch.object(gen, "DATA_FILE", self.files["listings"]),
+                        patch.object(gen, "PENDING_FILE", self.files["pending"]),
+                        patch.object(gen, "README_FILE", self.files["readme"])):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def run_main(self, listings=GOOD_LISTINGS, pending=GOOD_PENDING, readme=GOOD_README, argv=()):
+        for key, text in (("listings", listings), ("pending", pending), ("readme", readme)):
+            if text is not None:
+                self.files[key].write_text(text, encoding="utf-8")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            code = gen.main(list(argv))
+        return code, output.getvalue()
+
+    def test_good_data_check_passes_and_writes_nothing(self):
+        code, output = self.run_main(argv=["--check"])
+        self.assertEqual((code, output.strip()), (0, "OK: 1 listings and 1 pending entries are valid."))
+        self.assertEqual(self.files["readme"].read_text(encoding="utf-8"), GOOD_README)
+
+    def test_good_data_rebuild_fills_every_marker(self):
+        with patch.object(gen, "today", return_value=date(2026, 12, 8)):
+            code, _ = self.run_main()
+        readme = self.files["readme"].read_text(encoding="utf-8")
+        self.assertEqual(code, 0)
+        self.assertNotIn("old", readme)
+        self.assertIn("**Test Co**", readme)
+        self.assertIn("[Later Co](https://example.com/jobs)", readme)
+        self.assertIn("Last updated: 1 December 2026", readme)
+        self.assertTrue(readme.startswith("# Title") and readme.endswith("Footer"))
+
+    def assert_fails_without_writing(self, expected_message, **files):
+        code, output = self.run_main(**files)
+        self.assertEqual(code, 1, output)
+        self.assertIn(expected_message, output)
+        if self.files["readme"].exists():
+            self.assertEqual(self.files["readme"].read_text(encoding="utf-8"), files.get("readme", GOOD_README))
+        return output
+
+    def test_broken_yaml(self):
+        self.assert_fails_without_writing("listings.yml: not valid YAML", listings="listings:\n  - company: [unclosed\n")
+
+    def test_file_not_utf8(self):
+        self.files["pending"].write_bytes(b"pending:\n- company: Caf\xe9\n")
+        self.assert_fails_without_writing("pending.yml: not saved as UTF-8 text", pending=None)
+
+    def test_readme_not_utf8(self):
+        self.files["readme"].write_bytes(GOOD_README.encode("utf-8") + b"\xff\xfe")
+        code, output = self.run_main(readme=None)
+        self.assertEqual(code, 1, output)
+        self.assertIn("README.md: not saved as UTF-8 text", output)
+        self.assertTrue(self.files["readme"].read_bytes().endswith(b"\xff\xfe"))  # left as it was
+
+    def test_impossible_unquoted_date(self):
+        listings = GOOD_LISTINGS.replace('last_checked: "2026-12-01"', "last_checked: 2026-02-30")
+        self.assert_fails_without_writing("listings.yml: an unquoted date isn't a real date", listings=listings)
+
+    def test_missing_file(self):
+        self.assert_fails_without_writing("pending.yml: can't read the file", pending=None)
+
+    def test_listings_is_not_a_list(self):
+        self.assert_fails_without_writing("'listings' is str, expected a list", listings="listings: nothing here\n")
+
+    def test_file_is_not_a_mapping(self):
+        self.assert_fails_without_writing("expected the file to start with 'listings:'", listings="- just a list\n")
+
+    def test_no_listings(self):
+        self.assert_fails_without_writing("no listings found", listings="listings: []\n")
+
+    def test_entry_is_not_a_mapping(self):
+        self.assert_fails_without_writing("#2: expected an entry with fields", listings=GOOD_LISTINGS + "  - Atlassian\n")
+
+    def test_missing_marker(self):
+        readme = GOOD_README.replace("<!-- COMING:END -->", "")
+        self.assert_fails_without_writing("'<!-- COMING:END -->' 0 time(s)", readme=readme)
+
+    def test_markers_in_wrong_order(self):
+        readme = GOOD_README.replace("<!-- LISTINGS:START -->", "@@").replace("<!-- LISTINGS:END -->",
+                                                                              "<!-- LISTINGS:START -->")
+        readme = readme.replace("@@", "<!-- LISTINGS:END -->")
+        self.assert_fails_without_writing("'<!-- LISTINGS:END -->' comes before", readme=readme)
+
+    def test_errors_from_every_file_are_listed_together(self):
+        output = self.assert_fails_without_writing(
+            "not valid YAML", pending="pending: [unclosed\n",
+            listings=GOOD_LISTINGS.replace("category: software", "category: sales"),
+            readme=GOOD_README.replace("<!-- UPDATED:START -->", ""))
+        self.assertIn("'category' is 'sales'", output)
+        self.assertIn("'<!-- UPDATED:START -->' 0 time(s)", output)
+
+    def test_typo_in_top_level_key(self):
+        # Before, "pendng:" silently emptied the Coming soon section.
+        self.assert_fails_without_writing("pending.yml: expected the file to start with 'pending:', found ['pendng']",
+                                          pending=GOOD_PENDING.replace("pending:", "pendng:"))
+
+    def test_extra_top_level_key(self):
+        self.assert_fails_without_writing("unknown top-level key(s) ['extra']", pending=GOOD_PENDING + "extra: 1\n")
+
+    def test_explicitly_empty_pending_is_fine(self):
+        code, output = self.run_main(pending="pending:\n", argv=["--check"])
+        self.assertEqual(code, 0, output)
+
+    def test_duplicate_key_in_data(self):
+        self.assert_fails_without_writing("found the key 'status' twice",
+                                          listings=GOOD_LISTINGS + "    status: open\n")
+
+    def test_overlapping_markers(self):
+        # UPDATED sits inside LISTINGS: each pair is fine on its own, but the rebuild would crash.
+        readme = "\n".join(["<!-- LISTINGS:START -->", "<!-- UPDATED:START -->", "<!-- UPDATED:END -->",
+                            "<!-- LISTINGS:END -->", "<!-- COMING:START -->", "<!-- COMING:END -->"])
+        self.assert_fails_without_writing("'<!-- UPDATED:START -->' is inside '<!-- LISTINGS:START -->'", readme=readme)
+
+    def test_marker_text_in_the_data_is_never_written(self):
+        listings = GOOD_LISTINGS.replace('"Only citizens could apply."', '"Only citizens. <!-- COMING:START -->"')
+        self.assert_fails_without_writing("Data errors (some text in the data looks like a README marker comment):\n"
+                                          "  the rebuilt README.md: found", listings=listings)
+
+    def test_typo_in_option_stops_before_anything_runs(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+            gen.main(["--chek"])
+        self.assertEqual(stop.exception.code, 2)
+        self.assertFalse(self.files["readme"].exists())
+
+
+class ListingMessagesTest(unittest.TestCase):
+    """Item 11: each message names the listing, the field and what was expected; odd types are errors."""
+
+    def test_missing_field_says_what_is_expected(self):
+        self.assertEqual(make_listing(role=None).errors,
+                         ["#1 (Test Co): missing 'role', expected the program or role name"])
+
+    def test_blank_text_counts_as_missing(self):
+        self.assertIn("missing 'summary'", make_listing(summary="   ").errors[0])
+
+    def test_too_long_text_gives_the_length(self):
+        errors = make_listing(summary="x" * 121, other_requirements="y" * 130).errors
+        self.assertEqual(errors, ["#1 (Test Co): 'summary' is 121 characters, expected 120 or fewer",
+                                  "#1 (Test Co): 'other_requirements' is 130 characters, expected 120 or fewer"])
+
+    def test_exactly_120_characters_is_allowed(self):
+        self.assertEqual(make_listing(summary="x" * 120).errors, [])
+
+    def test_wrong_types_are_errors_not_crashes(self):
+        cases = {"country": [["AU"]], "locations": "Sydney", "summary": ["a", "b"], "role": {"a": 1}}
+        for key, value in cases.items():
+            with self.subTest(key=key):
+                errors = make_listing(**{key: value}).errors
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn(f"'{key}' is {value!r}", errors[0])
+
+    def test_unknown_country_code(self):
+        self.assertEqual(make_listing(country=["AU", "UK"]).errors, ["#1 (Test Co): 'country' has 'UK', expected AU or NZ"])
+
+    def test_bad_link_and_date(self):
+        errors = make_listing(source="http://example.com", last_checked="1 Dec 2026").errors
+        self.assertEqual(errors, [f"#1 (Test Co): 'source' is 'http://example.com', expected {gen.LINK_HINT}",
+                                  "#1 (Test Co): 'last_checked' is '1 Dec 2026', expected a date as YYYY-MM-DD"])
+
+    def test_links_that_would_break_markdown_or_html(self):
+        for link in ("https://example.com/my careers", 'https://example.com/"x"', "https://example.com/<a>",
+                     "https://example.com/a|b", "https://"):
+            with self.subTest(link=link):
+                self.assertEqual(len(make_listing(careers_page=link).errors), 1)
+
+    def test_line_break_in_shown_text(self):
+        for key, value in (("summary", "Line one.\nLine two."), ("role", "Intern\r\n"), ("locations", ["Syd\nney"])):
+            with self.subTest(key=key):
+                errors = make_listing(**{key: value}).errors
+                self.assertEqual(errors, [f"#1 (Test Co): '{key}' has a line break, expected one line "
+                                          "(it would split the table row)"])
+
+    def test_line_break_in_hidden_text_is_fine(self):
+        self.assertEqual(make_listing(eligibility="Line one.\nLine two.", notes="a\nb").errors, [])
+
+    def test_errors_is_not_a_field_you_can_write(self):
+        raw = make_raw()
+        raw["errors"] = "hello"
+        self.assertEqual(gen.Listing.from_dict(raw, 0).errors,
+                         ["#1 (Test Co): unknown field 'errors' (typo?), expected a field listed at the top of listings.yml"])
+
+    def test_unknown_keys_of_mixed_types_dont_crash(self):
+        # YAML reads an unquoted 2027: key as a number, which can't be sorted together with text.
+        raw = make_raw()
+        raw[2027] = "x"
+        raw["typo"] = "y"
+        errors = gen.Listing.from_dict(raw, 0).errors
+        self.assertEqual(len(errors), 2)
+        self.assertIn("unknown field '2027'", errors[0])
+
+
+class StrictLoaderTest(unittest.TestCase):
+    """Review of item 5: the YAML loader never changes or drops data silently."""
+
+    def load(self, text):
+        return yaml.load(text, Loader=gen.StrictLoader)
+
+    def test_yes_no_on_off_stay_text(self):
+        self.assertEqual(self.load("a: no\nb: on\nc: off\nd: true\n"), {"a": "no", "b": "on", "c": "off", "d": "true"})
+
+    def test_off_is_not_a_valid_international_value(self):
+        self.assertIn("'international' is 'off'", make_listing(**self.load("international: off")).errors[0])
+
+    def test_numbers_and_dates_still_load(self):
+        self.assertEqual(self.load("n: 12\nd: 2026-12-01\n"), {"n": 12, "d": date(2026, 12, 1)})
+
+    def test_duplicate_key_is_an_error(self):
+        with self.assertRaises(yaml.YAMLError) as caught:
+            self.load("- company: A\n  status: open\n  status: closed\n")
+        self.assertIn("found the key 'status' twice", str(caught.exception))
+
+    def test_duplicate_top_level_block_is_an_error(self):
+        with self.assertRaises(yaml.YAMLError):
+            self.load("listings:\n- company: A\nlistings:\n- company: B\n")
 
 
 if __name__ == "__main__":
