@@ -1,13 +1,27 @@
 # NOT PUBLISHED AS ROWS. Companies that aren't in listings.yml yet.
-# The README's "Coming soon" section is built from this file:
-#   coming_soon: waiting  -> last year's ad was taken down; nothing to check until the 2027/28 ad appears
-#   coming_soon: adding   -> still to be checked (or needs a human check); will be added soon
-#   coming_soon: hidden   -> not shown (e.g. no summer program advertised)
-#   link         Required for waiting and adding (they are listed in the README, and the name links here).
-#                The company's own page where the new AU/NZ intern ad will appear: its student or internship
-#                page, a job search with filters already set, or its own job board. Not a copy of an old ad.
-#   check_hint   Required with link. One short sentence on how to read that page, e.g.
-#                "search 'intern', location Australia; no results means no ad yet".
+# The README's "Coming soon" section is built from this file. The generator rejects any field not listed here.
+#
+# Required
+#   company            Company name
+#   category           software | data | cyber | quant | finance | consulting | engineering | design | business
+#   coming_soon        waiting -> last year's ad was taken down; nothing to check until the 2027/28 ad appears
+#                      adding  -> still to be checked (or needs a human check); will be added soon
+#                      hidden  -> not shown (e.g. no summer program advertised)
+#   needs_human_check  Why it isn't in listings.yml yet, and what each recheck found (with dates)
+#
+# Required for waiting and adding (they are listed in the README, and the name links to `link`)
+#   link               The company's own page where the new AU/NZ intern ad will appear: its student or internship
+#                      page, a job search with filters already set, or its own job board. Not a copy of an old ad.
+#                      Must start with https://
+#   check_hint         One short sentence on how to read that page, e.g.
+#                      "search 'intern', location Australia; no results means no ad yet".
+#
+# Optional
+#   last_checked       "YYYY-MM-DD" the day someone last opened `link`
+#   Draft fields, with the same names and formats as listings.yml, so they can move there as they are:
+#   role, country, locations, expected_open, international, sponsorship, eligibility (word for word only),
+#   source (https://), notes
+#
 # Move an entry into listings.yml (using that file's format) only after checking its source.
 
 pending:
@@ -18,19 +32,17 @@ pending:
   - NZ
   locations:
   - Multiple
-  intake: Summer 2027/28
-  opens: Mid 2027 (2026 ad ran 14–26 Jul)
+  expected_open: Mid 2027 (2026 ad ran 14–26 Jul)
   international: conditional
   sponsorship: unknown
   eligibility: If you are on a work visa that fits within the criteria of the role you have applied for, then we can employ
     you. However, if your visa does not fit the criteria of the role you have applied for, we cannot legally employ you.
-  verified: true
   link: https://careers.fonterra.com/careers/Internship-Opportunities
   check_hint: 'Shows register-interest buttons until the new round opens; look for live intern roles with an apply button.'
-  last_checked: '2026-11-18'
-  status: upcoming
-  notes: Wording from Fonterra's general careers FAQ, not the internship ad. Internships run mid-November to mid-February.
-    Register interest on the internships page.
+  last_checked: '2026-12-04'
+  notes: The eligibility wording is from Fonterra's general careers FAQ, not the internship ad; it was checked word for
+    word there (no FAQ URL was saved). Until late 2026 the internships page said internships run mid-November to
+    mid-February; that wording was gone by 4 Dec 2026. Register interest on the internships page.
   needs_human_check: 'Official internships page gives no length, year of study, dates or work-rights rule; only a general
     careers FAQ about visas. Decide whether to publish with ''Not stated'' fields. Rechecked 1 Dec 2026: internships page
     unchanged (register-interest buttons only, "Applications will reopen later this year"). Rechecked 4 Dec 2026: the
@@ -45,17 +57,14 @@ pending:
   - NZ
   locations:
   - Multiple
-  intake: Summer 2027/28
   international: unknown
   sponsorship: unknown
-  eligibility: Xero's early careers page doesn't state work rights. A Prosple listing for a past intern role showed 'New Zealand
-    Citizen'.
-  verified: false
   link: https://careers.xero.com/early-careers/
   check_hint: 'Early careers page; look for a Summer Internship (Engineering) ad with an apply button.'
-  last_checked: '2026-11-18'
-  status: upcoming
-  notes: 3-month full-time fixed-term contract for penultimate-year students.
+  last_checked: '2026-12-04'
+  notes: 3-month full-time fixed-term contract for penultimate-year students. No eligibility quote yet - Xero's early
+    careers page doesn't state work rights, and Prosple's work-rights tags on past ads are Prosple's, not Xero's words
+    (details in needs_human_check).
   needs_human_check: 'Checked by hand 18 Nov 2026: careers.xero.com/early-careers describes a 3-month full-time fixed-term
     summer internship (engineering) for penultimate-year students, but states no work-rights rules anywhere on the page. Skipped
     for now; could be added as ❓ Not stated. Rechecked 1 Dec 2026: same page, still no work-rights wording; xero.com/nz/graduate/internships
@@ -252,7 +261,7 @@ pending:
   coming_soon: waiting
   link: https://careers.fphcare.com/content/Interns/
   check_hint: 'Past ads say ''advertising for this role has now closed''; look for a new 2027/28 internship ad.'
-  opens: July 2027
+  expected_open: July 2027
   needs_human_check: 'Official ''Internship Accounting 2026/2027'' ad (careers.fphcare.com) is closed with no content left;
     no program-wide rules found. Rechecked 1 Dec 2026: the 2026/2027 ads still say "advertising for this role has now closed"
     with no text left. Rechecked 4 Dec 2026: the interns page says "Internship applications for this summer have closed,
