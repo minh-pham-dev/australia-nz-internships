@@ -32,7 +32,7 @@
 #   interest_link    Optional. The company's own "register your interest" form for the next round, linked from
 #                    its official program page. Shown as "Register interest" in the Links column until the round opens.
 #   posted           Required once status is open: "YYYY-MM-DD" the live ad went up (shown as its age, e.g. "Posted 3 days ago")
-#   closes           Optional. "YYYY-MM-DD" once the live ad shows a closing date
+#   closes           Optional. "YYYY-MM-DD" once the live ad shows a closing date (on or after posted)
 #
 #   -- Most recent ad we could read (the proof) --
 #   last_round       The round that ad was for, e.g. "2026/27" (shown as "2026/27 round" next to the source)
@@ -58,7 +58,7 @@
 #   source_note      Short label for the source link, e.g. "Atlassian careers site" or
 #                    "copy on Accel's job board" (when the company took the original down)
 #
-#   last_checked     "YYYY-MM-DD" the day someone last checked the source (not shown per row; the newest one is the "Last updated" date)
+#   last_checked     "YYYY-MM-DD" the day someone last checked the source, never in the future (not shown per row; the newest one is the "Last updated" date)
 #   notes            Optional
 
 listings:

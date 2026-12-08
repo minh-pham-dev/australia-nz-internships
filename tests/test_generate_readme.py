@@ -556,5 +556,44 @@ class DuplicateCompanyTest(unittest.TestCase):
         self.assertEqual(gen.check_duplicates([make_listing(company="")], [{"company": 12}, "x", {}]), [])
 
 
+class DateSanityTest(unittest.TestCase):
+    """A date in the future, or an ad closing before it was posted, is probably a typo."""
+
+    def setUp(self):
+        patcher = patch.object(gen, "today", return_value=date(2026, 12, 8))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_future_last_checked_and_posted(self):
+        errors = make_listing(last_checked="2027-12-08").errors
+        self.assertEqual(errors, ["#1 (Test Co): 'last_checked' is '2027-12-08', which is in the future, "
+                                  "expected today or earlier (typo in the year?)"])
+        open_round = {"status": "open", "apply_link": "https://example.com/apply", "posted": "2027-12-01"}
+        self.assertIn("'posted' is '2027-12-01', which is in the future", make_listing(**open_round).errors[0])
+
+    def test_one_day_ahead_is_allowed_for_new_zealand(self):
+        self.assertEqual(make_listing(last_checked="2026-12-09").errors, [])
+        self.assertEqual(len(make_listing(last_checked="2026-12-10").errors), 1)
+
+    def test_closes_before_posted(self):
+        listing = make_listing(status="open", apply_link="https://example.com/apply",
+                               posted="2026-12-01", closes="2026-11-30")
+        self.assertEqual(listing.errors, ["#1 (Test Co): 'closes' is '2026-11-30', before 'posted' ('2026-12-01'), "
+                                          "expected a closing date on or after the posting date"])
+        self.assertEqual(make_listing(status="open", apply_link="https://example.com/apply",
+                                      posted="2026-12-01", closes="2026-12-01").errors, [])
+
+    def test_future_closing_date_is_fine(self):
+        self.assertEqual(make_listing(status="open", apply_link="https://example.com/apply",
+                                      posted="2026-12-01", closes="2027-03-01").errors, [])
+
+    def test_pending_future_last_checked(self):
+        item = {"company": "Later Co", "category": "data", "coming_soon": "hidden",
+                "needs_human_check": "No program found.", "last_checked": date(2027, 12, 4)}
+        errors = gen.validate_pending([item])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("'last_checked' is '2027-12-04', which is in the future", errors[0])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -24,14 +24,15 @@ TODAY = date(2027, 3, 2)  # fixed, so ages and closed rounds never change
 
 
 def build() -> str:
-    listings = gen.load_listings(FIXTURES / "listings.yml")
-    pending = gen.load_pending(FIXTURES / "pending.yml")
-    readme = (FIXTURES / "README.md").read_text(encoding="utf-8")
-    errors = [error for listing in listings for error in listing.errors] + gen.validate_pending(pending)
-    errors += gen.check_duplicates(listings, pending)
-    errors += gen.check_markers(readme)
-    assert not errors, errors
+    # The fixed "today" applies to the checks too: they reject dates in the future.
     with patch.object(gen, "today", return_value=TODAY):
+        listings = gen.load_listings(FIXTURES / "listings.yml")
+        pending = gen.load_pending(FIXTURES / "pending.yml")
+        readme = (FIXTURES / "README.md").read_text(encoding="utf-8")
+        errors = [error for listing in listings for error in listing.errors] + gen.validate_pending(pending)
+        errors += gen.check_duplicates(listings, pending)
+        errors += gen.check_markers(readme)
+        assert not errors, errors
         return gen.build_readme(readme, listings, pending)
 
 
