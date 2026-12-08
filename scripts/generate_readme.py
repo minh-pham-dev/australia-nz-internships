@@ -11,7 +11,7 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -108,6 +108,20 @@ LINK_HINT = 'a link starting with https:// with no spaces or "<>| characters'
 def is_link(value: object) -> bool:
     """True for an https:// link that can't break the Markdown or HTML it's placed in."""
     return isinstance(value, str) and re.fullmatch(r'https://[^\s"<>|]+', value) is not None
+
+
+def latest_allowed_date() -> date:
+    """The newest date a check or an ad can have: today in Sydney, plus one day, because
+    New Zealand is a few hours ahead and its "today" can already be Sydney's tomorrow."""
+    return today() + timedelta(days=1)
+
+
+def future_date_error(name: str, key: str, value: object) -> str | None:
+    """An error if a YYYY-MM-DD date (text or a YAML date) is in the future, e.g. a typo in the year."""
+    when = value if isinstance(value, date) else date.fromisoformat(str(value))
+    if when > latest_allowed_date():
+        return f"{name}: '{key}' is '{when}', which is in the future, expected today or earlier (typo in the year?)"
+    return None
 
 
 def is_iso_date(value: object) -> bool:
@@ -234,10 +248,21 @@ class Listing:
             self.errors.append(f"{name}: status is 'open' but 'apply_link' is missing, expected the live ad's link")
         if self.status == "open" and not self.posted:
             self.errors.append(f"{name}: status is 'open' but 'posted' is missing, expected the date the ad went up")
+        good = {}
         for key in ("last_checked", "closes", "posted"):
             value = getattr(self, key)
             if value and not is_iso_date(value):
                 self.errors.append(f"{name}: '{key}' is '{value}', expected a date as YYYY-MM-DD")
+            elif value:
+                good[key] = date.fromisoformat(value)
+        # A closing date can be in the future; a check or a posting date can't.
+        for key in ("last_checked", "posted"):
+            error = future_date_error(name, key, good[key]) if key in good else None
+            if error:
+                self.errors.append(error)
+        if "closes" in good and "posted" in good and good["closes"] < good["posted"]:
+            self.errors.append(f"{name}: 'closes' is '{self.closes}', before 'posted' ('{self.posted}'), "
+                               f"expected a closing date on or after the posting date")
 
     @property
     def effective_status(self) -> str:
@@ -479,6 +504,8 @@ def validate_pending(items: list) -> list[str]:
             elif key == "last_checked":
                 if not is_iso_date(value):
                     errors.append(f"{name}: 'last_checked' is {value!r}, expected a date as YYYY-MM-DD")
+                elif error := future_date_error(name, "last_checked", value):
+                    errors.append(error)
             elif not isinstance(value, str):
                 errors.append(f"{name}: '{key}' is {value!r}, expected text")
             elif key in ("link", "source") and not is_link(value):
