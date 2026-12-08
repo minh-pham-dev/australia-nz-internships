@@ -68,7 +68,7 @@ Give each subagent its companies, the links, the current values, and these instr
 > - **2027/28 round:** not open / open (live ad URL, date posted, closing date if shown) / closed
 > - **Expected opening:** any new date or wording the page gives
 > - **Register interest:** a form linked from the company's own program page (URL), or none
-> - **Eligibility (current listings only):** is the `eligibility` quote still on the `source` page word for word? If it changed, copy the new wording exactly.
+> - **Eligibility (current listings only):** is the `eligibility` quote still on the `source` page word for word? (If it's a note in brackets, is there still no work-rights wording?) If it changed, copy the new wording exactly.
 > - **Proof:** the exact sentence and URL for every change you report.
 > Only report what the page actually says. If you can't tell, say "unclear" and why. Never guess.
 
@@ -133,7 +133,7 @@ options **Approve** / **Skip**. Use more calls if needed. Add one last question:
 ### 5. Apply only what I approved
 
 Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
-- `eligibility` is copied word for word. Never reword it.
+- `eligibility` is copied word for word. Never reword it. Only for `international: unknown` is it a note in brackets.
 - `summary` and `other_requirements`: plain, short sentences of 120 characters or fewer that add nothing the quote doesn't say.
 - A round that opens: `status: open` + `apply_link` + `posted`, and `closes` if the ad shows one. Then follow
   "When a program's new ad comes out" in `data/CLAUDE.md` (the new ad's eligibility wording becomes the proof).

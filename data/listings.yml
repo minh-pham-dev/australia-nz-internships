@@ -46,7 +46,9 @@
 #   summary          What readers see when they click: the rule in plain English, 120 characters or fewer.
 #                    Must match the eligibility quote below. Don't add anything the ad doesn't say.
 #   sponsorship      Optional: yes | no | unknown (kept for reference, not shown in the README)
-#   eligibility      Exact wording copied from the source (not shown in the README; it's the proof)
+#   eligibility      Exact wording copied from the source (not shown in the README; it's the proof).
+#                    Only for international: unknown (no wording to copy), write a note in brackets
+#                    instead, e.g. "(No work-rights wording in the ad. It only asked for 'penultimate year'.)"
 #   other_requirements  Optional, shown on click as "Also needs: …". Only requirements stated in the source,
 #                    e.g. a credit average, a specific degree, an English test. 120 characters or fewer.
 #   source           URL where the wording can be read right now
