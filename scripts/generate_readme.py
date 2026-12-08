@@ -50,6 +50,8 @@ ALLOWED = {
     "international": {"yes", "no", "conditional", "unknown"},
     "sponsorship": {"yes", "no", "unknown"},  # optional field
 }
+# The round people are applying for now. Change it once a year (see data/CLAUDE.md, "New round").
+CURRENT_ROUND = "2027/28"
 SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked; 120 characters or fewer
 # listings.yml required fields. Each maps to a hint shown when it's missing (the full list is in the file's header).
 REQUIRED = {
@@ -400,7 +402,7 @@ def build_open_now(listings: list[Listing]) -> list[str]:
 
 def build_section(listings: list[Listing]) -> str:
     header = (
-        "| Company | Role | Location | Duration | Applications (2027/28) | International students? | Links |\n"
+        f"| Company | Role | Location | Duration | Applications ({CURRENT_ROUND}) | International students? | Links |\n"
         "|---|---|---|---|---|---|---|"
     )
     count = lambda status: sum(l.effective_status == status for l in listings)
@@ -409,8 +411,10 @@ def build_section(listings: list[Listing]) -> str:
     lines = [
         f"**{len(listings)} program{'' if len(listings) == 1 else 's'}**: {count('open')} open now, "
         f"{count('not_open')} not open yet{closed}. "
-        f"{sum(l.international == 'yes' for l in listings)} were open to international students last round, "
-        f"and {sum(l.international == 'conditional' for l in listings)} more had conditions.",
+        # Rows can come from different rounds (each row names its own), so this says "latest ad", not a year.
+        f"In each program's latest ad, {sum(l.international == 'yes' for l in listings)} accepted international "
+        f"students and {sum(l.international == 'conditional' for l in listings)} more said it depends on "
+        f"work rights, visa or office.",
         "",
         *build_open_now(listings),
         "| Category | Programs |",
@@ -497,7 +501,7 @@ def build_coming_soon(items: list[dict]) -> str:
     lines = []
     if names("waiting"):
         lines += ["**Waiting for new ads.** There's nothing current to check for these yet. "
-                  "They'll be added when their 2027/28 ads come out:", "", names("waiting"), ""]
+                  f"They'll be added when their {CURRENT_ROUND} ads come out:", "", names("waiting"), ""]
     if names("adding"):
         lines += ["**Adding soon.** We're checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).",
                   "", names("adding")]

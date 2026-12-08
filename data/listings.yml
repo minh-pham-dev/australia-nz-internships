@@ -2,8 +2,10 @@
 # The GitHub Action rebuilds README.md; locally, run it with --check and don't commit README.md.
 #
 # Each entry describes one program and has two parts:
-#   1. The 2027/28 round (the one people are preparing for): status, expected opening, apply link.
-#   2. The last round (2026/27, now expired), used as a reference for what to expect.
+#   1. The 2027/28 round (the one people are applying for): status, expected opening, apply link.
+#   2. The most recent ad we could read (usually 2026/27): the proof for the International students?
+#      column. Each row names its round. When the 2027/28 ad comes out, this part moves to it
+#      (see "New round" in data/CLAUDE.md).
 #
 # Fields
 #   company          Company name
@@ -27,10 +29,10 @@
 #   posted           Required once status is open: "YYYY-MM-DD" the live ad went up (shown as its age, e.g. "Posted 3 days ago")
 #   closes           Optional. "YYYY-MM-DD" once the live ad shows a closing date
 #
-#   -- Last round (reference) --
-#   last_round       e.g. "2026/27"
+#   -- Most recent ad we could read (the proof) --
+#   last_round       The round that ad was for, e.g. "2026/27" (shown as "2026/27 round" next to the source)
 #   last_round_dates Optional. What happened last time, e.g. "Program ran Nov 2026 – Feb 2027"
-#   international    What last round's ad said about international (student visa) students:
+#   international    What that ad said about international (student visa) students:
 #                      yes          The ad says international or student-visa students can apply. It may add
 #                                   conditions (a visa needed after graduating, only some teams or offices);
 #                                   put those in summary. Shown as "Yes".

@@ -11,7 +11,7 @@ Summer internships and vacation programs in Australia and New Zealand for all st
 Found a new program or a mistake? [Open an issue](../../issues/new/choose) or see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Most 2027/28 programs **haven't opened yet**. Each row shows when it's expected to open. Where there's an arrow, click it to see when last year's round opened.
-- Until then, the **"International students?"** column is based on **last year's (2026/27) ad**.
+- Until then, the **"International students?"** column is based on **each program's most recent ad** (usually 2026/27). Each row says which round its ad was for.
 - Click it for a short explanation and a link to the ad. We update each row as soon as its 2027/28 ad comes out.
 
 ## Why I made this
@@ -26,7 +26,7 @@ I'm an international student studying computer science at Deakin University in M
 | ⏳ Not open yet | Shows when it's expected to open |
 | 🔒 Closed | This year's round has closed |
 
-| International students? (2026/27) | Meaning |
+| International students? (most recent ad) | Meaning |
 |---|---|
 | ✅ Yes | The ad said international students could apply. Click to see any conditions |
 | ❌ No | Citizens and permanent residents only |
