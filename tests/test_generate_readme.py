@@ -318,6 +318,11 @@ class MainTest(unittest.TestCase):
         self.assertIn("README.md: not saved as UTF-8 text", output)
         self.assertTrue(self.files["readme"].read_bytes().endswith(b"\xff\xfe"))  # left as it was
 
+    def test_company_in_both_files(self):
+        pending = GOOD_PENDING.replace("company: Later Co", "company: test co")
+        self.assert_fails_without_writing("pending #1 (test co): 'company' is also in listings.yml (#1)",
+                                          pending=pending)
+
     def test_impossible_unquoted_date(self):
         listings = GOOD_LISTINGS.replace('last_checked: "2026-12-01"', "last_checked: 2026-02-30")
         self.assert_fails_without_writing("listings.yml: an unquoted date isn't a real date", listings=listings)
@@ -478,6 +483,41 @@ class StrictLoaderTest(unittest.TestCase):
     def test_duplicate_top_level_block_is_an_error(self):
         with self.assertRaises(yaml.YAMLError):
             self.load("listings:\n- company: A\nlistings:\n- company: B\n")
+
+
+class DuplicateCompanyTest(unittest.TestCase):
+    """Each company once per file and not in both: the name is also the row's link anchor."""
+
+    def test_no_duplicates(self):
+        listings = [make_listing(company="PwC Australia"), make_listing(company="PwC New Zealand")]
+        self.assertEqual(gen.check_duplicates(listings, [{"company": "Later Co"}]), [])
+
+    def test_same_company_twice_in_listings(self):
+        listings = [make_listing(company="Trade Me"), make_listing(), make_listing(company="trade-me")]
+        errors = gen.check_duplicates(listings, [])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertTrue(errors[0].startswith("#3 (trade-me): 'company' is also used by #1"), errors)
+
+    def test_same_company_twice_in_pending(self):
+        errors = gen.check_duplicates([], [{"company": "Later Co"}, {"company": "LATER CO"}])
+        self.assertEqual(errors, ["pending #2 (LATER CO): 'company' is also used by pending #1, "
+                                  "expected each company once in pending.yml"])
+
+    def test_company_in_both_files(self):
+        errors = gen.check_duplicates([make_listing(company="Canva")], [{"company": "Canva "}])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("'company' is also in listings.yml (#1)", errors[0])
+
+    def test_names_in_other_languages_and_symbols(self):
+        listings = [make_listing(company="東京"), make_listing(company="大阪"), make_listing(company="C++"),
+                    make_listing(company="C#"), make_listing(company="!!!")]
+        self.assertEqual(gen.check_duplicates(listings, []), [
+            "#4 (C#): 'company' is also used by #3, expected each company once in listings.yml "
+            "(give two programs different names, e.g. 'PwC Australia' and 'PwC New Zealand')",
+            "#5 (!!!): 'company' is '!!!', expected a name with letters or numbers"])
+
+    def test_missing_or_odd_companies_are_left_to_the_other_checks(self):
+        self.assertEqual(gen.check_duplicates([make_listing(company="")], [{"company": 12}, "x", {}]), [])
 
 
 if __name__ == "__main__":

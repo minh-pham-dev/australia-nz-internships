@@ -8,7 +8,8 @@
 #      (see "New round" in data/CLAUDE.md).
 #
 # Fields
-#   company          Company name
+#   company          Company name, once per file. Two programs from one company need different names,
+#                    e.g. "PwC Australia" and "PwC New Zealand" (the name is also the row's link).
 #   role             Program / role name
 #   category         software | data | cyber | quant | finance | consulting | engineering | design | business
 #   country          List: [AU], [NZ] or [AU, NZ]

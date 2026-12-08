@@ -28,6 +28,7 @@ def build() -> str:
     pending = gen.load_pending(FIXTURES / "pending.yml")
     readme = (FIXTURES / "README.md").read_text(encoding="utf-8")
     errors = [error for listing in listings for error in listing.errors] + gen.validate_pending(pending)
+    errors += gen.check_duplicates(listings, pending)
     errors += gen.check_markers(readme)
     assert not errors, errors
     with patch.object(gen, "today", return_value=TODAY):

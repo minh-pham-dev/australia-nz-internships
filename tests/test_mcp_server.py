@@ -117,6 +117,11 @@ class McpServerTest(unittest.TestCase):
             with self.assertRaises(server.ResourceError):
                 server.catalogue()
 
+    def test_same_company_twice_is_an_error(self):
+        entries = GOOD_LISTINGS.split("\n", 1)[1]  # everything after the "listings:" line
+        self.file.write_text(GOOD_LISTINGS + entries, encoding="utf-8")
+        self.assert_internal_error(server.get_listing("Test Co"), "'company' is also used by #1")
+
     def assert_internal_error(self, result, expected_message):
         is_error, body = call(result)
         self.assertTrue(is_error)
