@@ -13,6 +13,8 @@
 #   category         software | data | cyber | quant | finance | consulting | engineering | design | business
 #   country          List: [AU], [NZ] or [AU, NZ]
 #   locations        List of cities, e.g. [Sydney, Melbourne]. Use [Multiple] if many.
+#                    Use [Not stated] if the source doesn't say. Short places that aren't
+#                    cities are fine when the ad names them, e.g. Remote, Mine sites.
 #   careers_page     The company's own careers page for this program
 #   study_year       Who can apply, short: "Penultimate year", "Final year", "Any year"
 #   study_year_detail  Optional, short, from the last ad: "graduating by Jan 2028" (not shown)

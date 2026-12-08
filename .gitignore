@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# Secrets and personal settings: never commit these
+.env
+.env.*
+.claude/settings.local.json
+!.env.example
