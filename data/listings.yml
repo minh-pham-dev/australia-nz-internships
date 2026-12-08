@@ -78,8 +78,7 @@ listings:
     source: https://jobs.accel.com/companies/atlassian/jobs/67873085-software-engineer-intern-2026-summer-australia
     source_note: "copy on Accel's job board"
 
-    last_checked: "2026-12-07"
-    notes: "Last round also required full-time enrolment in Software Engineering, Computer Science or similar, graduating by January 2028."
+    last_checked: "2026-12-08"
 
   - company: Canva
     role: Software Engineer Intern (Frontend / Backend)
@@ -101,12 +100,12 @@ listings:
     international: conditional
     summary: "You needed full work rights in Australia or New Zealand. Canva didn't sponsor visas."
     sponsorship: "no"
-    eligibility: "for Intern roles at Canva, you’ll need full working rights in Australia or New Zealand"
+    eligibility: "for Intern roles at Canva, you’ll need full working rights in Australia or New Zealand … Please note that Canva will not be able to sponsor visas and relocate for Early Talent roles."
     source: https://jobs.blackbird.vc/companies/canva/jobs/73009844-software-engineer-intern-frontend-backend-2026-27
     source_note: "copy on Blackbird's job board"
 
-    last_checked: "2026-12-07"
-    notes: "Canva's early-careers page (26 Nov 2026): 'Our roles are now closed ... We're taking expressions of interest for our upcoming programs.' The form is titled 'Early Talent @ Canva Expression of Interest for 2027 Programs'. The same ad says Canva will not sponsor visas for Early Talent roles. Student visas give limited work rights during term, so 'full working rights' may rule them out. Ask Canva."
+    last_checked: "2026-12-08"
+    notes: "Canva's early-careers page (26 Nov 2026): 'Our roles are now closed ... We're taking expressions of interest for our upcoming programs.' The form is titled 'Early Talent @ Canva Expression of Interest for 2027 Programs'. Student visas give limited work rights during term, so 'full working rights' may rule them out. Ask Canva."
 
   - company: Macquarie Group
     role: Summer Internship Program
@@ -198,7 +197,7 @@ listings:
     source: https://www.grantthornton.com.au/careers/student-opportunities/faqs/
     source_note: "Grant Thornton careers FAQ"
 
-    last_checked: "2026-12-07"
+    last_checked: "2026-12-08"
     notes: "Working Holiday (417/462) visa holders weren't accepted. Expressions of interest are reviewed on a rolling basis."
 
   - company: GHD
@@ -292,8 +291,8 @@ listings:
     source: https://www.commbank.com.au/about-us/careers/graduate-intern-programs.html
     source_note: "CommBank careers site (Summer Intern Program + FAQ)"
 
-    last_checked: "2026-12-07"
-    notes: "Also needs an overall credit average: 65 WAM/GPA, or 70 for Technology (Engineering and Cyber Security). Roles across metro and regional Australia."
+    last_checked: "2026-12-08"
+    notes: "Roles across metro and regional Australia."
 
   - company: NAB
     role: Summer Intern Program
@@ -429,7 +428,7 @@ listings:
     source: https://www.ey.com/en_nz/careers/student-entry-level-programs
     source_note: "EY NZ careers site (International students)"
 
-    last_checked: "2026-12-07"
+    last_checked: "2026-12-08"
 
   - company: PwC New Zealand
     role: Summer Internship Programme
@@ -451,7 +450,7 @@ listings:
     source: https://www.pwc.co.nz/careers/studentcareers/summer-internship-programme.html
     source_note: "PwC NZ careers site (Eligibility)"
 
-    last_checked: "2026-12-07"
+    last_checked: "2026-12-08"
     notes: "On 18 Nov 2026 the page said 'Applications for our Summer Internship programme are now open', but PwC NZ's student job search showed no intern listings. Still the same on 4 Dec 2026. Recheck and switch to open once a real ad appears."
 
   - company: Deloitte New Zealand
@@ -513,14 +512,14 @@ listings:
 
     last_round: "2026/27"
     international: conditional
-    summary: "You needed Australian working rights."
-    other_requirements: "A High Distinction average (or equivalent)."
-    eligibility: "Requirements: High Distinction (or equivalent), Australian working rights, penultimate year of study"
-    source: https://www.imc.com/ap/careers/students-graduates/internships
-    source_note: "IMC careers site (Internship APAC → Technology Interns)"
+    summary: "You needed the right to work in Australia or New Zealand."
+    other_requirements: "A Computer Science, Software Engineering or Engineering background with at least a Distinction average (HD preferred)."
+    eligibility: "Have the right to work in Australia or New Zealand."
+    source: https://builtin.com/job/software-engineer-intern-2026-27/8371596
+    source_note: "copy on Built In (2026/27 ad)"
 
-    last_checked: "2026-12-07"
-    notes: "The 2026/27 ad (copy on Built In: https://builtin.com/job/software-engineer-intern-2026-27/8371596) said 'Have the right to work in Australia or New Zealand', 'Have commenced your penultimate year of study' and 'Must be able to start the internship in November 2026'. Hybrid, Sydney office."
+    last_checked: "2026-12-08"
+    notes: "The 2026/27 ad also said 'Have commenced your penultimate year of study' and 'Must be able to start the internship in November 2026'. Hybrid, Sydney office. IMC's current internships page (https://www.imc.com/ap/careers/students-graduates/internships, 8 Dec 2026) is stricter: 'Requirements: High Distinction (or equivalent), Australian working rights, penultimate year of study' - probably the next round's rules; use it once a 2027/28 ad confirms them."
 
   - company: BDO
     role: Vacation Program
@@ -536,12 +535,12 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "International students who can keep working in Australia (e.g. on a 485) could apply. Some ads are citizens only."
+    summary: "International students who can keep working in Australia (e.g. on a 485) could apply."
     eligibility: "BDO welcome applications from international students who: currently reside in and have the right to work in Australia; have the intention and ability to maintain their right to work in Australia i.e., Temporary Graduate (Subclass 485). BDO will not sponsor students for the purposes of permanent residency."
     source: https://www.bdo.com.au/en-au/about/early-careers
     source_note: "BDO careers site (View eligibility criteria → International students)"
 
-    last_checked: "2026-12-07"
+    last_checked: "2026-12-08"
     notes: "Page said 'Applications for our Undergraduate, Graduate and Vacation programs are now open'. The only live vacation ad on 18 Nov 2026 (Workday JR102574) was Canberra, January 2027, 4 weeks, 'An Australian Citizen'. Studying a degree that suits the service line."
 
   - company: Airwallex
@@ -801,8 +800,8 @@ listings:
     source: https://jobs.anitab.org/companies/microsoft-2/jobs/90957764-software-engineering-intern-azure-core
     source_note: "copy on AnitaB.org's job board (Azure Core ad)"
 
-    last_checked: "2026-12-07"
-    notes: "The Clipchamp ad (careers.outforundergrad.org/companies/microsoft-2/jobs/90957765) has the same program text. Microsoft's careers site moved to apply.careers.microsoft.com in late 2026."
+    last_checked: "2026-12-08"
+    notes: "The Clipchamp ad (careers.outforundergrad.org/companies/microsoft-2/jobs/90957765) has the same program text. Microsoft's job search moved to apply.careers.microsoft.com in late 2026; the students page (careers_page) still loads (8 Dec 2026)."
 
   - company: WSP Australia
     role: National Internship Program
