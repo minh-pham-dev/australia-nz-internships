@@ -269,9 +269,11 @@ def build_section(listings: list[Listing]) -> str:
         "|---|---|---|---|---|---|---|"
     )
     count = lambda status: sum(l.effective_status == status for l in listings)
+    # The parts must add up to the total, so closed programs are counted too (only shown when there are some).
+    closed = f", {count('closed')} closed" if count("closed") else ""
     lines = [
         f"**{len(listings)} program{'' if len(listings) == 1 else 's'}**: {count('open')} open now, "
-        f"{count('not_open')} not open yet. "
+        f"{count('not_open')} not open yet{closed}. "
         f"{sum(l.international == 'yes' for l in listings)} were open to international students last round, "
         f"and {sum(l.international == 'conditional' for l in listings)} more had conditions.",
         "",
