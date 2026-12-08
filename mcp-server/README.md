@@ -9,6 +9,13 @@ Lets Claude Code (or any MCP client) query `data/listings.yml` directly, e.g.
 | `get_listing` | tool | The full entry for one company (case-insensitive exact name). |
 | `listings://catalogue` | resource | The valid filter values and program counts. Read it first to know what exists. |
 
+The server reads and checks the data with `scripts/generate_readme.py`, the same code that builds the
+README. So the allowed values, the checks and the status always match the README:
+
+- `status` is today's status. An open round whose `closes` date has passed counts as `closed`.
+- If the data has errors (the ones `--check` reports), the tools return an error instead of an answer.
+- Only published programs (`data/listings.yml`) are included, not the "Coming soon" companies.
+
 ## Setup (once, from the repo root)
 
 ```bash
@@ -35,3 +42,13 @@ so the client can fix the call. If the listings file can't be read, the resource
 a real protocol error instead of returning data.
 
 Set `LISTINGS_PATH` to point the server at another copy of the file (e.g. for testing).
+
+## Tests
+
+`tests/test_mcp_server.py` needs the `mcp` library, so run the tests with the virtual environment:
+
+```bash
+.venv/bin/python -m unittest discover tests
+```
+
+With plain `python3` (no `mcp`), those tests are skipped and the rest still run.
