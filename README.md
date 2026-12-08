@@ -4,7 +4,7 @@ Summer internships and vacation programs in Australia and New Zealand for all st
 
 <!-- UPDATED:START -->
 > [!NOTE]
-> **Last updated: 7 December 2026**<br>
+> **Last updated: 8 December 2026**<br>
 > New programs are added as their ads open.
 <!-- UPDATED:END -->
 
@@ -36,7 +36,7 @@ I'm an international student studying computer science at Deakin University in M
 ## Listings
 
 <!-- LISTINGS:START -->
-**33 programs**: 0 open now, 33 not open yet. 8 were open to international students last round, and 9 more had conditions.
+**33 programs**: 0 open now, 33 not open yet. In each program's latest ad, 8 accepted international students and 9 more said it depends on work rights, visa or office.
 
 | Category | Programs |
 |---|---|
@@ -59,7 +59,7 @@ I'm an international student studying computer science at Deakin University in M
 
 | Company | Role | Location | Duration | Applications (2027/28) | International students? | Links |
 |---|---|---|---|---|---|---|
-| <a name="program-imc-trading"></a>**IMC Trading** | Software Engineer Intern<br><sub>Penultimate year</sub> | AU<br>Sydney | Not stated | ⏳ Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You needed Australian working rights.<br><b>Also needs:</b> A High Distinction average (or equivalent).<br><sub>2026/27 round · <a href="https://www.imc.com/ap/careers/students-graduates/internships">Source</a></sub></details> | [Careers page](https://www.imc.com/ap/careers/) |
+| <a name="program-imc-trading"></a>**IMC Trading** | Software Engineer Intern<br><sub>Penultimate year</sub> | AU<br>Sydney | Not stated | ⏳ Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You needed the right to work in Australia or New Zealand.<br><b>Also needs:</b> A Computer Science, Software Engineering or Engineering background with at least a Distinction average (HD preferred).<br><sub>2026/27 round · <a href="https://builtin.com/job/software-engineer-intern-2026-27/8371596">Source</a></sub></details> | [Careers page](https://www.imc.com/ap/careers/) |
 | <a name="program-optiver"></a>**Optiver** | Software Developer Internship<br><sub>Penultimate year</sub> | AU<br>Sydney | 10 weeks | ⏳ Not open yet<br>Expected: Not announced | <details><summary><b>⚠️ Depends</b></summary><br>You needed to be an Australian or NZ citizen or Australian PR, or show full working rights.<br><b>Also needs:</b> Studying Computer Science, Software/Electrical/Mechatronic Engineering or a similar technical degree.<br><sub>2025/26 round · <a href="https://nz.prosple.com/graduate-employers/optiver/jobs-internships/software-developer-internship-1">Source</a></sub></details> | [Careers page](https://optiver.com/working-at-optiver/career-opportunities/) |
 
 ### Banking & Finance
@@ -78,7 +78,7 @@ I'm an international student studying computer science at Deakin University in M
 
 | Company | Role | Location | Duration | Applications (2027/28) | International students? | Links |
 |---|---|---|---|---|---|---|
-| <a name="program-bdo"></a>**BDO** | Vacation Program<br><sub>From the end of 2nd year</sub> | AU<br>Multiple | Not stated | ⏳ Not open yet<br>Expected: Runs 3 times a year (Jan–Feb, Jun–Jul, Nov–Dec) | <details><summary><b>✅ Yes</b></summary><br>International students who can keep working in Australia (e.g. on a 485) could apply. Some ads are citizens only.<br><sub>2026/27 round · <a href="https://www.bdo.com.au/en-au/about/early-careers">Source</a></sub></details> | [Careers page](https://www.bdo.com.au/en-au/about/early-careers) |
+| <a name="program-bdo"></a>**BDO** | Vacation Program<br><sub>From the end of 2nd year</sub> | AU<br>Multiple | Not stated | ⏳ Not open yet<br>Expected: Runs 3 times a year (Jan–Feb, Jun–Jul, Nov–Dec) | <details><summary><b>✅ Yes</b></summary><br>International students who can keep working in Australia (e.g. on a 485) could apply.<br><sub>2026/27 round · <a href="https://www.bdo.com.au/en-au/about/early-careers">Source</a></sub></details> | [Careers page](https://www.bdo.com.au/en-au/about/early-careers) |
 | <a name="program-deloitte"></a>**Deloitte** | Vacationer Program<br><sub>Penultimate year</sub> | AU<br>Multiple | 4–8 weeks | ⏳ Not open yet<br>Expected: Feb–Mar 2027 (second intake in July) | <details><summary><b>✅ Yes</b></summary><br>International students could apply to selected teams, at any office except Canberra.<br><sub>2026/27 round · <a href="https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html">Source</a></sub></details> | **[Register interest](https://talentsourcing.deloitteresources.com/austudent?pipelineid=48597)**<br>[Careers page](https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html) |
 | <a name="program-deloitte-new-zealand"></a>**Deloitte New Zealand** | Summer Internship Programme<br><sub>Penultimate year</sub> | NZ<br>Not stated | Mid-Nov to early Feb (3 weeks off at Christmas) | ⏳ Not open yet<br>Expected: Mar 2027 | <details><summary><b>❌ No</b></summary><br>Only NZ or Australian citizens and NZ residents could apply. Student and Post Study Work visas didn't qualify.<br><sub>2026/27 round · <a href="https://www.deloitte.com/nz/en/careers/students/frequently-asked-questions.html">Source</a></sub></details> | [Careers page](https://www.deloitte.com/nz/en/careers/students/summer-vacation-program-careers.html) |
 | <a name="program-ey"></a>**EY** | Vacationer Program<br><sub>Penultimate year</sub> | AU<br>Multiple | Not stated | ⏳ Not open yet<br>Expected: Not announced | <details><summary><b>❌ No</b></summary><br>Only Australian or New Zealand citizens and Australian or New Zealand permanent residents could apply.<br><sub>2026/27 round · <a href="https://www.ey.com/en_au/careers/student-entry-level-programs">Source</a></sub></details> | [Careers page](https://www.ey.com/en_au/careers/student-entry-level-programs) |
