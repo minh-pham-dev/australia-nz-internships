@@ -2,6 +2,10 @@
 
 A list of internship programs in Australia and New Zealand, across many industries, for domestic and international students. The README tables are generated from `data/listings.yml` by `scripts/generate_readme.py`.
 
+## MCP server
+
+`mcp-server/` holds an MCP server over `data/listings.yml` (see its README). It has its own `requirements.txt` with `mcp`; the yaml-only rule is for `scripts/`.
+
 ## Naming
 
 In `.claude/rules/naming.md` (loads automatically, from any folder).
