@@ -1,5 +1,5 @@
-# Reviewed roles only. The README tables are generated from this file:
-#   python3 scripts/generate_readme.py
+# Reviewed roles only. The README tables are generated from this file by scripts/generate_readme.py.
+# The GitHub Action rebuilds README.md; locally, run it with --check and don't commit README.md.
 #
 # Each entry describes one program and has two parts:
 #   1. The 2027/28 round (the one people are preparing for): status, expected opening, apply link.

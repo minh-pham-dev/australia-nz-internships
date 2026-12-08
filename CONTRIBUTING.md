@@ -22,7 +22,7 @@ Use the **"New role"** issue template and paste the link to the ad. A maintainer
    python3 scripts/generate_readme.py --check
    ```
 
-7. Open a pull request. A GitHub Action checks your data automatically, and rebuilds the README after it's merged, so you don't need to edit `README.md` yourself.
+7. Open a pull request with only your data change. Don't include `README.md`: a GitHub Action checks your data automatically and rebuilds the README after it's merged.
 
 ## Rules
 
