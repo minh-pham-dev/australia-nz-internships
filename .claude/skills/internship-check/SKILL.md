@@ -26,7 +26,7 @@ Arguments: $ARGUMENTS
 | Coming soon | `data/pending.yml` | `coming_soon: waiting` or `adding` |
 | Hidden | `data/pending.yml` | `coming_soon: hidden` (only with the `hidden` argument or its company name) |
 
-Hidden companies were hidden because no AU/NZ summer internship program was found. Their `notes` say why.
+Hidden companies were hidden because no AU/NZ summer internship program was found. Their `needs_human_check` says why.
 For these, the question is only: **does the company now run an AU/NZ internship program?** If yes, propose
 changing `coming_soon` to `adding` (program found, not checked in full yet) or `waiting` (program exists but
 no 2027/28 ad yet), with the proof link. Don't move a hidden company straight into `listings.yml`.
@@ -78,21 +78,24 @@ While the subagents run, open the browser list in the built-in browser (`mcp__Cl
 WebFetch or only show their jobs after JavaScript runs, so subagents come back with "blocked" or an empty page.
 Report the same fields as the subagents.
 
+For Coming soon and Hidden companies, open the `link` saved in `pending.yml` (it is kept up to date there, so it isn't
+repeated here). The table only adds tips, plus extra pages for current listings.
+
 | Company | Open this | Tip |
 |---|---|---|
 | Optiver | https://www.optiver.com/join-us/jobs/?location=sydney | Click "Load 6 more" until it's gone, then scan titles |
-| Google | https://www.google.com/about/careers/applications/jobs/results?q=intern&location=Australia | "No results" means no AU intern ad |
-| BNZ | https://nab.eightfold.ai/careers?query=intern&location=New%20Zealand | Also try `query=summer` |
-| REA Group | https://www.rea-group.com/careers/jobs/ | Short list of all open roles |
-| RSM | https://rsmaus.wd105.myworkdayjobs.com/RSMCareers | Workday (see below) |
+| Google | the `link` in `pending.yml` | "No results" means no AU intern ad |
+| BNZ | the `link` in `pending.yml` | Also try `query=summer`, and add `&location=New%20Zealand` if the list mixes in Australian jobs |
+| REA Group | the `link` in `pending.yml` | Short list of all open roles |
+| RSM | the `link` in `pending.yml` | Workday (see below) |
 | BDO | https://bdoau.wd105.myworkdayjobs.com/en-GB/BDOEarlyCareers | Workday (see below) |
-| Jacobs | https://careers.jacobs.com/en_US/careers/SearchJobs/intern | Paged (`?jobRecordsPerPage=10&jobOffset=10`…); look for Australia / New Zealand |
-| Citadel Securities | https://www.citadelsecurities.com/careers/internships/ | The job-list URL filters are ignored; read the Internships page |
+| Jacobs | the `link` in `pending.yml` | Paged (`?jobRecordsPerPage=10&jobOffset=10`…); look for Australia / New Zealand |
+| Citadel Securities | the `link` in `pending.yml` | The job-list URL filters are ignored; read the Internships page |
 | Aurecon | `careers_page` | Page body is built by JavaScript |
-| PwC NZ | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
+| PwC New Zealand | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
 | BHP, McKinsey | `careers_page` / `source` | WebFetch gets 403 or times out |
-| Spark NZ | https://careers.sparknz.co.nz/careers/SearchJobs | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
-| Amazon, Culture Amp, Block (Afterpay), Trade Me, Akuna Capital, SafetyCulture (Mitti), Fletcher Building | the `link` in `pending.yml` | Job boards built with JavaScript: WebFetch sees no listings, so read them in the browser and follow the `check_hint` |
+| Spark NZ | the `link` in `pending.yml` | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
+| Amazon, Culture Amp, Block (Afterpay), Trade Me, Akuna Capital, SafetyCulture, Fletcher Building | the `link` in `pending.yml` | Job boards built with JavaScript: WebFetch sees no listings, so read them in the browser and follow the `check_hint` |
 | Bain, SEEK, Woolworths Group | (skip) | Block the browser too (bot check or "Access Denied"). Never try to get past the check: put them under "Couldn't check" |
 
 - **Workday boards:** from the board page, run a read-only `fetch` POST to `/wday/cxs/<tenant>/<site>/jobs` with
