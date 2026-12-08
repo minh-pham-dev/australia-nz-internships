@@ -43,7 +43,7 @@ CATEGORIES = {
     "design": "Product & Design",
     "business": "Business & Other",
 }
-FLAGS = {"AU": "AU", "NZ": "NZ"}
+COUNTRIES = {"AU", "NZ"}
 ALLOWED = {
     "category": set(CATEGORIES),
     "status": {"not_open", "open", "closed"},
@@ -205,7 +205,7 @@ class Listing:
             if value and value not in allowed:
                 self.errors.append(f"{name}: '{key}' is '{value}', expected one of {sorted(allowed)}")
         for code in self.country:
-            if code not in FLAGS:
+            if code not in COUNTRIES:
                 self.errors.append(f"{name}: 'country' has '{code}', expected AU or NZ")
         for key in URL_FIELDS:
             value = getattr(self, key)
@@ -282,7 +282,7 @@ class Listing:
         return careers
 
     def to_row(self) -> str:
-        flags = " / ".join(FLAGS[code] for code in self.country)
+        flags = " / ".join(self.country)
         company = f"~~{self.company}~~" if self.effective_status == "closed" else f"**{self.company}**"
         # GitHub keeps <a name="..."> anchors, so links to #program-... land on this row.
         company = f'<a name="{self.row_anchor}"></a>{company}'
@@ -459,7 +459,7 @@ def validate_pending(items: list) -> list[str]:
                     errors.append(f"{name}: '{key}' is {value!r}, expected one of {sorted(choices[key])}")
             elif key in LIST_FIELDS:
                 ok = isinstance(value, list) and all(isinstance(v, str) and v.strip() for v in value)
-                if key == "country" and ok and any(code not in FLAGS for code in value):
+                if key == "country" and ok and any(code not in COUNTRIES for code in value):
                     ok = False
                 if not ok:
                     example = "a list of AU and/or NZ, e.g. [AU]" if key == "country" else "a list of cities, e.g. [Sydney]"

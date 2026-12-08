@@ -5,6 +5,11 @@ A list of internship programs in Australia and New Zealand, across many industri
 ## MCP server
 
 `mcp-server/` holds an MCP server over `data/listings.yml` (see its README). It has its own `requirements.txt` with `mcp`; the yaml-only rule is for `scripts/`.
+`server.py` imports `scripts/generate_readme.py` for loading, checking and the allowed values. Change a rule there, not in the server, so the README and the server never disagree.
+
+## Tests
+
+`tests/` uses the built-in `unittest`. Run `python3 -m unittest discover tests` after every change to `scripts/` or `mcp-server/` (use `.venv/bin/python` to include the MCP server tests). If you change the README layout on purpose, update the snapshot with `UPDATE_SNAPSHOT=1` (see `tests/test_snapshot.py`).
 
 ## Naming
 

@@ -1,2 +1,4 @@
 mcp>=2.3,<3
 pyyaml>=6
+# Windows has no built-in time zone data; the shared code works out "today" in Sydney time.
+tzdata; sys_platform == "win32"
