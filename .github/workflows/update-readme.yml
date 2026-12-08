@@ -4,25 +4,42 @@ on:
   # Every day at 20:00 UTC (6–7am in Melbourne/Sydney), so job ages stay correct.
   schedule:
     - cron: "0 20 * * *"
-  # Whenever the data or the script changes on main.
+  # Whenever the data, the code, its tests or this workflow changes on main.
   push:
     branches: [main]
     paths:
       - "data/**"
       - "scripts/**"
-  # Check contributors' changes before they're merged.
+      - "mcp-server/**"
+      - "tests/**"
+      - ".github/workflows/**"
+  # Check contributors' changes before they're merged. README.md is here (not under push)
+  # so a hand edit that breaks a marker is caught before it reaches main.
   pull_request:
     paths:
+      - "README.md"
       - "data/**"
       - "scripts/**"
+      - "mcp-server/**"
+      - "tests/**"
+      - ".github/workflows/**"
   # A "Run workflow" button on the Actions tab.
   workflow_dispatch:
 
+# Read-only by default; only the job that pushes the README gets write access.
 permissions:
-  contents: write
+  contents: read
+
+# One run at a time per branch, so two runs never push README commits over each other.
+# A newer pull request run replaces an older one; runs on main wait their turn instead.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  update:
+  # All tests, including the MCP server's. A separate job, so a problem installing the mcp
+  # library shows up here but never stops the daily README rebuild below.
+  test-all:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +49,28 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
+        run: pip install -r mcp-server/requirements.txt
+
+      - name: Run all the tests
+        run: python -m unittest discover tests
+
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
         run: pip install pyyaml
+
+      - name: Run the tests
+        # The MCP server's tests are skipped here (no mcp library); the test-all job runs them.
+        run: python -m unittest discover tests
 
       - name: Validate the data
         run: python scripts/generate_readme.py --check
