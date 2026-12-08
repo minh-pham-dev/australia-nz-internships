@@ -71,5 +71,29 @@ class OpenRoundTest(unittest.TestCase):
         self.assertEqual(self.open_listing().age(), "Posted 1 day ago")
 
 
+class HeadlineCountTest(unittest.TestCase):
+    """Item 20: the headline counts add up to the total, closed programs included."""
+
+    def headline(self, listings) -> str:
+        return gen.build_section(listings).splitlines()[0]
+
+    @patch.object(gen, "today", return_value=date(2027, 3, 2))
+    def test_closed_programs_are_counted(self, _today):
+        listings = [
+            make_listing(company="A", status="not_open"),
+            make_listing(company="B", status="closed"),
+            make_listing(company="C", status="open", apply_link="https://example.com/a", posted="2027-03-01"),
+            # Open, but its closing date has passed, so it counts as closed.
+            make_listing(company="D", status="open", apply_link="https://example.com/d",
+                         posted="2027-02-01", closes="2027-03-01"),
+        ]
+        self.assertIn("**4 programs**: 1 open now, 1 not open yet, 2 closed.", self.headline(listings))
+
+    def test_no_closed_part_when_none_are_closed(self):
+        headline = self.headline([make_listing(company="A"), make_listing(company="B")])
+        self.assertIn("**2 programs**: 0 open now, 2 not open yet.", headline)
+        self.assertNotIn("closed", headline)
+
+
 if __name__ == "__main__":
     unittest.main()
