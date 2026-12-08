@@ -138,6 +138,9 @@ Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
 - A round that opens: `status: open` + `apply_link` + `posted`, and `closes` if the ad shows one. Then follow
   "When a program's new ad comes out" in `data/CLAUDE.md` (the new ad's eligibility wording becomes the proof).
 - `last_checked` moves only for rows whose source was actually reopened today and confirmed.
+- Each Coming soon or Hidden company you rechecked gets one new `check_log` line (format at the top of
+  `pending.yml`), even when nothing changed. Don't edit or delete old lines, and don't add rechecks to
+  `needs_human_check`: that field only says why the company isn't in `listings.yml` yet.
 - Don't reorder entries.
 - Moving a Coming soon company into `listings.yml`: do **one company at a time**, fill every field from its source,
   and show me the new entry before doing the next.

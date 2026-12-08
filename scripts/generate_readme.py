@@ -81,12 +81,16 @@ PENDING_REQUIRED = {
     "company": "the company name",
     "category": f"one of {sorted(CATEGORIES)}",
     "coming_soon": f"one of {sorted(COMING_SOON_STATES)}",
-    "needs_human_check": "why it isn't in listings.yml yet, and what each recheck found",
+    "needs_human_check": "why it isn't in listings.yml yet",
 }
 # Optional draft fields use the same names and formats as listings.yml, so an entry can move there as it is.
 PENDING_OPTIONAL = ("link", "check_hint", "last_checked", "role", "country", "locations", "expected_open",
-                    "international", "sponsorship", "eligibility", "source", "notes")
+                    "international", "sponsorship", "eligibility", "source", "notes", "check_log")
 LIST_FIELDS = ("country", "locations")
+# One check_log line: the date, what was done, then what was found, e.g. "2026-12-04 rechecked: no new ad."
+CHECK_LOG_ENTRY = re.compile(r"(\d{4}-\d{2}-\d{2}) (rechecked|rechecked in a browser|decided): \S.*", re.S)
+CHECK_LOG_HINT = ('a list of lines like "2026-12-04 rechecked: what you found" '
+                  '(or "rechecked in a browser:" / "decided:"), oldest first')
 # Fields shown inside a README table row; a line break in any of them would split the row.
 # Characters that break a README table cell or its HTML: | ends the cell, < and > start or end a tag.
 CELL_BREAKERS = "|<>"
@@ -479,6 +483,28 @@ def load_pending(path: Path | None = None) -> list:
     return read_entries(path or PENDING_FILE, "pending")
 
 
+def check_log_errors(name: str, log: object) -> list[str]:
+    """Errors for a pending entry's check_log, naming the first bad line and what's wrong with it."""
+    if not isinstance(log, list):
+        return [f"{name}: 'check_log' is {log!r}, expected {CHECK_LOG_HINT}"]
+    previous = ""
+    for number, entry in enumerate(log, start=1):
+        where = f"{name}: 'check_log' line {number} is {entry!r}"
+        match = CHECK_LOG_ENTRY.fullmatch(entry) if isinstance(entry, str) else None
+        if not match:
+            return [f"{where}, expected {CHECK_LOG_HINT}"]
+        when = match.group(1)
+        if not is_iso_date(when):
+            return [f"{where}, expected a real date as YYYY-MM-DD at the start"]
+        # One day of slack: New Zealand's "today" can already be Sydney's tomorrow.
+        if (date.fromisoformat(when) - today()).days > 1:
+            return [f"{where}, which is in the future, expected today or earlier (typo in the year?)"]
+        if when < previous:
+            return [f"{where}, older than the line before it, expected the lines oldest first (add new ones at the end)"]
+        previous = when
+    return []
+
+
 def validate_pending(items: list) -> list[str]:
     """Check pending.yml: required and known fields, allowed values, and that every company shown
     in "Coming soon" has a page to click and a hint for rechecking it."""
@@ -509,6 +535,8 @@ def validate_pending(items: list) -> list[str]:
                 if not ok:
                     example = "a list of AU and/or NZ, e.g. [AU]" if key == "country" else "a list of cities, e.g. [Sydney]"
                     errors.append(f"{name}: '{key}' is {value!r}, expected {example}")
+            elif key == "check_log":
+                errors += check_log_errors(name, value)
             elif key == "last_checked":
                 if not is_iso_date(value):
                     errors.append(f"{name}: 'last_checked' is {value!r}, expected a date as YYYY-MM-DD")
