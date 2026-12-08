@@ -88,6 +88,8 @@ PENDING_OPTIONAL = ("link", "check_hint", "last_checked", "role", "country", "lo
                     "international", "sponsorship", "eligibility", "source", "notes")
 LIST_FIELDS = ("country", "locations")
 # Fields shown inside a README table row; a line break in any of them would split the row.
+# Characters that break a README table cell or its HTML: | ends the cell, < and > start or end a tag.
+CELL_BREAKERS = "|<>"
 SHOWN_TEXT_FIELDS = ("company", "role", "study_year", "locations", "duration", "expected_open", "last_opened",
                      "last_round", "summary", "other_requirements")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
@@ -226,6 +228,11 @@ class Listing:
             values = getattr(self, key)
             if any("\n" in value or "\r" in value for value in (values if isinstance(values, list) else [values])):
                 self.errors.append(f"{name}: '{key}' has a line break, expected one line (it would split the table row)")
+            found = sorted({ch for value in (values if isinstance(values, list) else [values])
+                            for ch in value if ch in CELL_BREAKERS})
+            if found:
+                self.errors.append(f"{name}: '{key}' has {' '.join(found)}, expected text without | < > "
+                                   f"(they break the README table)")
         for key in ("summary", "other_requirements"):
             length = len(getattr(self, key))
             if length > SUMMARY_MAX:
@@ -308,7 +315,8 @@ class Listing:
             self.eligibility_cell(),
             self.links_cell(),
         ]
-        return "| " + " | ".join(str(cell).replace("|", "/") for cell in cells) + " |"
+        # The checks reject | in text and links, so no cell can split the row.
+        return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
 class DataError(Exception):
@@ -485,6 +493,9 @@ def validate_pending(items: list) -> list[str]:
                 errors.append(f"{name}: '{key}' is {value!r}, expected {LINK_HINT}")
             elif key == "company" and ("\n" in value or "\r" in value):
                 errors.append(f"{name}: 'company' has a line break, expected one line (it's shown in Coming soon)")
+            elif key == "company" and any(ch in value for ch in "[]<>"):
+                errors.append(f"{name}: 'company' is {value!r}, expected a name without [ ] < > "
+                              f"(it's shown as a link in Coming soon)")
 
         state = item.get("coming_soon")
         if isinstance(state, str) and state in SHOWN_STATES:
