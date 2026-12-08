@@ -30,7 +30,15 @@
 #   -- Last round (reference) --
 #   last_round       e.g. "2026/27"
 #   last_round_dates Optional. What happened last time, e.g. "Program ran Nov 2026 – Feb 2027"
-#   international    yes | no | conditional | unknown   (could student visa holders apply last round?)
+#   international    What last round's ad said about international (student visa) students:
+#                      yes          The ad says international or student-visa students can apply. It may add
+#                                   conditions (a visa needed after graduating, only some teams or offices);
+#                                   put those in summary. Shown as "Yes".
+#                      conditional  The ad doesn't say international students can apply, but its rule depends on
+#                                   work rights, visa, nationality, office or role, so some visa holders may
+#                                   qualify. Shown as "Depends".
+#                      no           Citizens and permanent residents only. Shown as "No".
+#                      unknown      The ad says nothing about citizenship, residency or work rights. Shown as "Not stated".
 #   summary          What readers see when they click: the rule in plain English, under 120 characters.
 #                    Must match the eligibility quote below. Don't add anything the ad doesn't say.
 #   sponsorship      Optional: yes | no | unknown (kept for reference, not shown in the README)
@@ -182,7 +190,7 @@ listings:
     last_opened: "opened 20 Jul 2026, closed 14 Aug 2026"
 
     last_round: "2026/27"
-    international: conditional
+    international: "yes"
     summary: "Student (500) and graduate (485) visa holders could apply through an Expression of Interest. Places were limited."
     eligibility: "Students holding the below visas will be required to submit an application via our Expression of Interest: Student Visa (Subclass 500), Temporary Graduate Visa (Subclass 485) … please note that opportunities for candidates on temporary visas are limited and may vary by office location, service line and business needs."
     source: https://www.grantthornton.com.au/careers/student-opportunities/faqs/
@@ -412,7 +420,7 @@ listings:
     expected_open: "Not announced"
 
     last_round: "2026/27"
-    international: conditional
+    international: "yes"
     summary: "International students could apply if they'd have 3 years on a NZ Post Study Work visa."
     other_requirements: "For the visa: at least 30 weeks of full-time study at a level 7 degree at a New Zealand university."
     eligibility: "To be eligible, you must be a New Zealand Citizen or Australian Citizen, or a New Zealand or Australian Permanent Resident or an international student who meets our criteria. … You must have three years on your Post Study Work visa at the time of joining EY. In order to obtain a post graduate visa, you must have completed at least 30 weeks of fulltime study at a level 7 degree qualification at a New Zealand university."
@@ -434,7 +442,7 @@ listings:
     expected_open: "Page says open, but no ad found yet"
 
     last_round: "2026/27"
-    international: conditional
+    international: "yes"
     summary: "International students: Tier 1 Green List roles only (e.g. Audit), if eligible for a 3-year Post-Study Work Visa."
     other_requirements: "You must not need visa sponsorship from PwC in the future."
     eligibility: "You’ll either be a New Zealand or Australian citizen or resident (eligible for all roles); or be eligible to obtain a Post-Study Work Visa with 3 years duration once you complete your studies, and not require sponsorship from PwC in the future (for roles that are on the Tier 1 Green List) … If you’re an international student or on a work visa, you will only be able to apply for roles that are on the NZ Government’s Tier 1 Green List, such as positions in our Audit teams."
