@@ -28,9 +28,9 @@ I'm an international student studying computer science at Deakin University in M
 
 | International students? (2026/27) | Meaning |
 |---|---|
-| ✅ Yes | International students could apply. Click to see any conditions |
+| ✅ Yes | The ad said international students could apply. Click to see any conditions |
 | ❌ No | Citizens and permanent residents only |
-| ⚠️ Depends | Depends on work rights, office or team. Click to read |
+| ⚠️ Depends | The ad didn't mention international students, but its rule depends on work rights, visa, office or role. Click to read |
 | ❓ Not stated | Not mentioned in the ad. Check with the employer before applying |
 
 ## Listings
