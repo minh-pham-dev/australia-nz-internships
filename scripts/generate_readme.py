@@ -1,12 +1,13 @@
-"""Build the README tables from data/listings.yml.
+"""Build the README tables from data/listings.yml and data/pending.yml.
 
 Run from the repo root:
-    python3 scripts/generate_readme.py          # rewrite README.md
-    python3 scripts/generate_readme.py --check  # only validate the data
+    python3 scripts/generate_readme.py --check  # only validate the data (run this locally)
+    python3 scripts/generate_readme.py          # rewrite README.md (the GitHub Action does this)
 """
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from dataclasses import dataclass, field
@@ -49,10 +50,27 @@ ALLOWED = {
     "international": {"yes", "no", "conditional", "unknown"},
     "sponsorship": {"yes", "no", "unknown"},  # optional field
 }
-REQUIRED = ["company", "role", "category", "country", "locations", "careers_page", "study_year",
-            "duration", "status", "expected_open", "last_round", "international", "summary",
-            "eligibility", "source", "source_note", "last_checked"]
-SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked
+SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked; 120 characters or fewer
+# listings.yml required fields. Each maps to a hint shown when it's missing (the full list is in the file's header).
+REQUIRED = {
+    "company": "the company name",
+    "role": "the program or role name",
+    "category": f"one of {sorted(CATEGORIES)}",
+    "country": "a list of AU and/or NZ, e.g. [AU]",
+    "locations": "a list of cities, e.g. [Sydney]",
+    "careers_page": "the company's careers page for this program (https://)",
+    "study_year": 'who can apply, e.g. "Penultimate year"',
+    "duration": 'how long it runs, e.g. "12 weeks", or "Not stated"',
+    "status": f"one of {sorted(ALLOWED['status'])}",
+    "expected_open": 'when the round should open, e.g. "Feb–Jun 2027" or "Not announced"',
+    "last_round": 'the round the eligibility quote is from, e.g. "2026/27"',
+    "international": f"one of {sorted(ALLOWED['international'])}",
+    "summary": f"the rule in plain English, {SUMMARY_MAX} characters or fewer",
+    "eligibility": "the exact wording copied from the source",
+    "source": "the link where that wording can be read now (https://)",
+    "source_note": 'a short label for the source, e.g. "Atlassian careers site"',
+    "last_checked": 'the day the source was last checked, as "YYYY-MM-DD"',
+}
 URL_FIELDS = ("careers_page", "source", "apply_link", "interest_link")
 COMING_SOON_STATES = {"waiting", "adding", "hidden"}
 SHOWN_STATES = {"waiting", "adding"}  # the states listed in the README's "Coming soon" section
@@ -67,6 +85,9 @@ PENDING_REQUIRED = {
 PENDING_OPTIONAL = ("link", "check_hint", "last_checked", "role", "country", "locations", "expected_open",
                     "international", "sponsorship", "eligibility", "source", "notes")
 LIST_FIELDS = ("country", "locations")
+# Fields shown inside a README table row; a line break in any of them would split the row.
+SHOWN_TEXT_FIELDS = ("company", "role", "study_year", "locations", "duration", "expected_open", "last_opened",
+                     "last_round", "summary", "other_requirements")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 
 INTERNATIONAL_ICON = {"yes": "✅ Yes", "no": "❌ No", "conditional": "⚠️ Depends", "unknown": "❓ Not stated"}
@@ -77,6 +98,14 @@ STATUS_ICON = {"open": "🟢 **Open now**", "not_open": "⏳ Not open yet", "clo
 def is_blank(value: object) -> bool:
     """True for a missing value: None, an empty list, or text that is empty or only spaces."""
     return value is None or value == [] or (isinstance(value, str) and not value.strip())
+
+
+LINK_HINT = 'a link starting with https:// with no spaces or "<>| characters'
+
+
+def is_link(value: object) -> bool:
+    """True for an https:// link that can't break the Markdown or HTML it's placed in."""
+    return isinstance(value, str) and re.fullmatch(r'https://[^\s"<>|]+', value) is not None
 
 
 def is_iso_date(value: object) -> bool:
@@ -134,60 +163,70 @@ class Listing:
     errors: list[str] = field(default_factory=list, repr=False)
 
     @classmethod
-    def from_dict(cls, raw: dict, index: int) -> "Listing":
-        name = f"#{index + 1} ({raw.get('company', '?')})"
-        # "no" without quotes becomes False in YAML, so only None/""/[] count as missing.
-        errors = [f"{name}: missing '{key}'" for key in REQUIRED if raw.get(key) in (None, "", [])]
-        unknown = set(raw) - set(cls.__dataclass_fields__)
-        errors += [f"{name}: unknown field '{key}' (typo?)" for key in sorted(unknown)]
+    def from_dict(cls, raw: object, index: int) -> "Listing":
+        """Build a Listing from one YAML entry. Problems are collected in `listing.errors`, never raised."""
+        if not isinstance(raw, dict):
+            listing = cls(**{key: [] if key in LIST_FIELDS else "" for key in REQUIRED})
+            listing.errors = [f"#{index + 1}: expected an entry with fields (company: ..., role: ...), got {raw!r}"]
+            return listing
+        name = f"#{index + 1} ({raw.get('company') or '?'})"
+        errors = [f"{name}: missing '{key}', expected {hint}" for key, hint in REQUIRED.items() if is_blank(raw.get(key))]
+        # "errors" is where this class keeps its own messages, so it isn't a field you can write in the YAML.
+        unknown = set(raw) - (set(cls.__dataclass_fields__) - {"errors"})
+        # key=str: YAML can read an unquoted key like 2027: as a number, which can't be sorted with text.
+        errors += [f"{name}: unknown field '{key}' (typo?), expected a field listed at the top of listings.yml"
+                   for key in sorted(unknown, key=str)]
 
         values = {}
         for key in cls.__dataclass_fields__:
-            if key == "errors" or raw.get(key) is None:
+            if key == "errors" or is_blank(raw.get(key)):
                 continue
             value = raw[key]
             if key in LIST_FIELDS:
-                values[key] = value if isinstance(value, list) else [value]
-            elif isinstance(value, bool):  # YAML turned yes/no into True/False
-                values[key] = "yes" if value else "no"
+                if not isinstance(value, list) or not all(isinstance(v, str) and v.strip() for v in value):
+                    errors.append(f"{name}: '{key}' is {value!r}, expected {REQUIRED[key]}")
+                    continue
+                values[key] = value
+            elif isinstance(value, (list, dict)):
+                errors.append(f"{name}: '{key}' is {value!r}, expected text")
             else:
-                values[key] = str(value)  # YAML may have turned dates into date objects
+                values[key] = str(value)  # YAML may have turned dates into date objects, or text into a number
         for key in REQUIRED:
             values.setdefault(key, [] if key in LIST_FIELDS else "")
 
         listing = cls(**values)
         listing.errors = errors
-        listing._validate(name, raw)
+        listing._validate(name)
         return listing
 
-    def _validate(self, name: str, raw: dict) -> None:
+    def _validate(self, name: str) -> None:
         for key, allowed in ALLOWED.items():
             value = getattr(self, key)
             if value and value not in allowed:
                 self.errors.append(f"{name}: '{key}' is '{value}', expected one of {sorted(allowed)}")
-        for key in LIST_FIELDS:
-            if raw.get(key) is not None and not isinstance(raw.get(key), list):
-                example = "[AU]" if key == "country" else "[Sydney]"
-                self.errors.append(f"{name}: '{key}' must be a list, e.g. {example}")
         for code in self.country:
             if code not in FLAGS:
-                self.errors.append(f"{name}: country '{code}' should be AU or NZ")
+                self.errors.append(f"{name}: 'country' has '{code}', expected AU or NZ")
         for key in URL_FIELDS:
             value = getattr(self, key)
-            if value and not value.startswith("https://"):
-                self.errors.append(f"{name}: '{key}' should start with https://")
-        if len(self.other_requirements) > SUMMARY_MAX:
-            self.errors.append(f"{name}: 'other_requirements' is too long; keep it under {SUMMARY_MAX}")
-        if len(self.summary) > SUMMARY_MAX:
-            self.errors.append(f"{name}: 'summary' is {len(self.summary)} characters; keep it under {SUMMARY_MAX}")
+            if value and not is_link(value):
+                self.errors.append(f"{name}: '{key}' is '{value}', expected {LINK_HINT}")
+        for key in SHOWN_TEXT_FIELDS:
+            values = getattr(self, key)
+            if any("\n" in value or "\r" in value for value in (values if isinstance(values, list) else [values])):
+                self.errors.append(f"{name}: '{key}' has a line break, expected one line (it would split the table row)")
+        for key in ("summary", "other_requirements"):
+            length = len(getattr(self, key))
+            if length > SUMMARY_MAX:
+                self.errors.append(f"{name}: '{key}' is {length} characters, expected {SUMMARY_MAX} or fewer")
         if self.status == "open" and not self.apply_link:
-            self.errors.append(f"{name}: status is 'open' but there is no 'apply_link' to the live ad")
+            self.errors.append(f"{name}: status is 'open' but 'apply_link' is missing, expected the live ad's link")
         if self.status == "open" and not self.posted:
-            self.errors.append(f"{name}: status is 'open' but there is no 'posted' date for the live ad")
+            self.errors.append(f"{name}: status is 'open' but 'posted' is missing, expected the date the ad went up")
         for key in ("last_checked", "closes", "posted"):
             value = getattr(self, key)
             if value and not is_iso_date(value):
-                self.errors.append(f"{name}: '{key}' must be YYYY-MM-DD")
+                self.errors.append(f"{name}: '{key}' is '{value}', expected a date as YYYY-MM-DD")
 
     @property
     def effective_status(self) -> str:
@@ -261,9 +300,79 @@ class Listing:
         return "| " + " | ".join(str(cell).replace("|", "/") for cell in cells) + " |"
 
 
-def load_listings() -> list[Listing]:
-    raw = yaml.safe_load(DATA_FILE.read_text(encoding="utf-8")) or {}
-    return [Listing.from_dict(item, i) for i, item in enumerate(raw.get("listings") or [])]
+class DataError(Exception):
+    """A file can't be used at all: missing, not valid YAML, or the wrong shape."""
+
+
+class StrictLoader(yaml.SafeLoader):
+    """YAML's safe loader, with two changes so nothing is silently changed:
+
+    - A key written twice in one entry (or two `listings:` blocks) is an error, not "last one wins".
+    - yes/no/on/off/true/false stay as text. Plain YAML turns them into True/False, so
+      `international: no` would arrive as False and `international: off` would quietly mean "no".
+    """
+
+
+StrictLoader.yaml_implicit_resolvers = {
+    first: [(tag, regexp) for tag, regexp in resolvers if tag != "tag:yaml.org,2002:bool"]
+    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+
+
+def _construct_unique_mapping(loader: StrictLoader, node: yaml.MappingNode, deep: bool = False) -> dict:
+    loader.flatten_mapping(node)
+    seen = set()
+    for key_node, _ in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        try:
+            duplicate = key in seen
+        except TypeError:  # a list or mapping used as a key; the normal constructor reports it below
+            continue
+        if duplicate:
+            raise yaml.constructor.ConstructorError(None, None, f"found the key {key!r} twice, expected it once",
+                                                    key_node.start_mark)
+        seen.add(key)
+    return loader.construct_mapping(node, deep=deep)
+
+
+StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping)
+
+
+def read_entries(path: Path, key: str) -> list:
+    """Read the list under `key:` in a YAML data file. Raises DataError with a readable message."""
+    label = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise DataError(f"{label}: can't read the file ({error.strerror or error})") from error
+    except UnicodeDecodeError as error:
+        raise DataError(f"{label}: not saved as UTF-8 text ({error.reason} at byte {error.start}), "
+                        "expected a UTF-8 file") from error
+    try:
+        raw = yaml.load(text, Loader=StrictLoader)
+    except yaml.YAMLError as error:
+        raise DataError(f"{label}: not valid YAML: {error}") from error
+    except ValueError as error:
+        # YAML reads an unquoted 2026-02-30 as a date, and Python refuses impossible dates.
+        raise DataError(f"{label}: an unquoted date isn't a real date ({error}), "
+                        'expected a real date, written in quotes like "2026-12-01"') from error
+    if not isinstance(raw, dict) or key not in raw:
+        found = sorted(map(str, raw)) if isinstance(raw, dict) else type(raw).__name__
+        raise DataError(f"{label}: expected the file to start with '{key}:', found {found}")
+    other_keys = sorted(map(str, set(raw) - {key}))
+    if other_keys:
+        raise DataError(f"{label}: unknown top-level key(s) {other_keys}, expected only '{key}:'")
+    entries = raw[key]
+    if entries is None:  # an explicit "pending:" with nothing under it means an empty list
+        return []
+    if not isinstance(entries, list):
+        raise DataError(f"{label}: '{key}' is {type(entries).__name__}, expected a list of entries (each starting with '- ')")
+    return entries
+
+
+def load_listings(path: Path | None = None) -> list[Listing]:
+    """All listings, each with its own `errors`. Raises DataError if the file can't be read."""
+    return [Listing.from_dict(item, i) for i, item in enumerate(read_entries(path or DATA_FILE, "listings"))]
 
 
 def anchor(heading: str) -> str:
@@ -320,9 +429,9 @@ def build_section(listings: list[Listing]) -> str:
     return "\n".join(lines).strip()
 
 
-def load_pending() -> list[dict]:
-    raw = yaml.safe_load(PENDING_FILE.read_text(encoding="utf-8")) or {}
-    return raw.get("pending") or []
+def load_pending(path: Path | None = None) -> list:
+    """All pending entries, unchecked (see validate_pending). Raises DataError if the file can't be read."""
+    return read_entries(path or PENDING_FILE, "pending")
 
 
 def validate_pending(items: list) -> list[str]:
@@ -340,14 +449,12 @@ def validate_pending(items: list) -> list[str]:
         errors += [f"{name}: missing '{key}', expected {hint}"
                    for key, hint in PENDING_REQUIRED.items() if is_blank(item.get(key))]
         errors += [f"{name}: unknown field '{key}' (typo?), expected a field listed at the top of pending.yml"
-                   for key in sorted(set(item) - known)]
+                   for key in sorted(set(item) - known, key=str)]
 
         for key, value in item.items():
             if key not in known or is_blank(value):
                 continue  # already reported above
             if key in ("category", "coming_soon", "international", "sponsorship"):
-                if isinstance(value, bool) and key in ("international", "sponsorship"):
-                    value = "yes" if value else "no"  # YAML turned yes/no into True/False
                 if not isinstance(value, str) or value not in choices[key]:
                     errors.append(f"{name}: '{key}' is {value!r}, expected one of {sorted(choices[key])}")
             elif key in LIST_FIELDS:
@@ -362,8 +469,10 @@ def validate_pending(items: list) -> list[str]:
                     errors.append(f"{name}: 'last_checked' is {value!r}, expected a date as YYYY-MM-DD")
             elif not isinstance(value, str):
                 errors.append(f"{name}: '{key}' is {value!r}, expected text")
-            elif key in ("link", "source") and not (value.startswith("https://") and len(value) > len("https://")):
-                errors.append(f"{name}: '{key}' is {value!r}, expected a link starting with https://")
+            elif key in ("link", "source") and not is_link(value):
+                errors.append(f"{name}: '{key}' is {value!r}, expected {LINK_HINT}")
+            elif key == "company" and ("\n" in value or "\r" in value):
+                errors.append(f"{name}: 'company' has a line break, expected one line (it's shown in Coming soon)")
 
         state = item.get("coming_soon")
         if isinstance(state, str) and state in SHOWN_STATES:
@@ -395,25 +504,40 @@ def build_coming_soon(items: list[dict]) -> str:
     return "\n".join(lines).strip()
 
 
+MARKERS = [(UPDATED_START, UPDATED_END), (START_MARKER, END_MARKER), (COMING_START, COMING_END)]
+
+
+def check_markers(text: str, label: str = "README.md") -> list[str]:
+    """Every marker pair must appear exactly once, start before end, and pairs must not overlap,
+    or the rebuild can't place the tables."""
+    errors = []
+    spans = []
+    for start, end in MARKERS:
+        counts = (text.count(start), text.count(end))
+        if counts != (1, 1):
+            errors.append(f"{label}: found '{start}' {counts[0]} time(s) and '{end}' {counts[1]} time(s), "
+                          "expected each exactly once")
+        elif text.index(start) > text.index(end):
+            errors.append(f"{label}: '{end}' comes before '{start}', expected start first")
+        else:
+            spans.append((text.index(start), text.index(end), start, end))
+    spans.sort()
+    for (_, first_end, first_start_marker, first_end_marker), (second_start, _, second_start_marker, _) in zip(spans, spans[1:]):
+        if second_start < first_end:
+            errors.append(f"{label}: '{second_start_marker}' is inside '{first_start_marker}' ... '{first_end_marker}', "
+                          "expected the marker pairs to be separate")
+    return errors
+
+
 def replace_between(text: str, start: str, end: str, content: str) -> str:
-    """Swap whatever sits between two marker comments for new content."""
+    """Swap whatever sits between two marker comments for new content. Run check_markers first."""
     before, rest = text.split(start, 1)
     _, after = rest.split(end, 1)
     return f"{before}{start}\n{content}\n{end}{after}"
 
 
-def main() -> int:
-    listings = load_listings()
-    pending = load_pending()
-    errors = [error for listing in listings for error in listing.errors] + validate_pending(pending)
-    if errors:
-        print("Data errors:\n  " + "\n  ".join(errors))
-        return 1
-    if "--check" in sys.argv:
-        print(f"OK: {len(listings)} listings and {len(pending)} pending entries are valid.")
-        return 0
-
-    readme = README_FILE.read_text(encoding="utf-8")
+def build_readme(readme: str, listings: list[Listing], pending: list[dict]) -> str:
+    """The new README text. Only called after the data and the markers passed every check."""
     readme = replace_between(readme, START_MARKER, END_MARKER, build_section(listings))
     # "Last updated" is the most recent date someone actually checked a program, not the date
     # this script ran, so a daily automatic rebuild doesn't make the list look fresher than it is.
@@ -425,8 +549,53 @@ def main() -> int:
         "> New programs are added as their ads open."
     )
     readme = replace_between(readme, UPDATED_START, UPDATED_END, stamp)
-    readme = replace_between(readme, COMING_START, COMING_END, build_coming_soon(pending))
-    README_FILE.write_text(readme, encoding="utf-8")
+    return replace_between(readme, COMING_START, COMING_END, build_coming_soon(pending))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build the README tables from data/listings.yml and data/pending.yml.")
+    parser.add_argument("--check", action="store_true", help="only validate the data and README markers; write nothing")
+    args = parser.parse_args(argv)  # an unknown option (e.g. a typo like --chek) stops here with exit code 2
+
+    # Collect every problem from every file first. Nothing is written unless the list stays empty.
+    errors: list[str] = []
+    listings: list[Listing] = []
+    pending: list = []
+    readme = ""
+    try:
+        listings = load_listings()
+        errors += [error for listing in listings for error in listing.errors]
+        if not listings:
+            errors.append("data/listings.yml: no listings found, expected at least one entry under 'listings:'")
+    except DataError as error:
+        errors.append(str(error))
+    try:
+        pending = load_pending()
+        errors += validate_pending(pending)
+    except DataError as error:
+        errors.append(str(error))
+    try:
+        readme = README_FILE.read_text(encoding="utf-8")
+        errors += check_markers(readme)
+    except OSError as error:
+        errors.append(f"README.md: can't read the file ({error.strerror or error})")
+    except UnicodeDecodeError:
+        errors.append("README.md: not saved as UTF-8 text (re-save it as UTF-8 in your editor)")
+
+    if errors:
+        print("Data errors:\n  " + "\n  ".join(errors))
+        return 1
+    if args.check:
+        print(f"OK: {len(listings)} listings and {len(pending)} pending entries are valid.")
+        return 0
+    new_readme = build_readme(readme, listings, pending)
+    # Last safety net: if some text in the data looked like a marker comment, the new README would
+    # have extra markers. Refuse to write it rather than publish a broken page.
+    errors = check_markers(new_readme, label="the rebuilt README.md")
+    if errors:
+        print("Data errors (some text in the data looks like a README marker comment):\n  " + "\n  ".join(errors))
+        return 1
+    README_FILE.write_text(new_readme, encoding="utf-8")
     print(f"README updated with {len(listings)} listings.")
     return 0
 
