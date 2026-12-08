@@ -1,6 +1,6 @@
 # Australia & NZ Internships
 
-A list of internship programs in Australia and New Zealand, across many industries, for domestic and international students. The README tables are generated from `data/listings.yml` by `scripts/generate_readme.py`.
+A list of internship programs in Australia and New Zealand, across many industries, for domestic and international students. The README tables are generated from `data/listings.yml` and `data/pending.yml` by `scripts/generate_readme.py`. The GitHub Action rebuilds and commits `README.md`; locally, only run `--check` and never commit a rebuilt README (see `.claude/rules/readme.md`).
 
 ## MCP server
 
@@ -26,4 +26,5 @@ Before committing a change to a listing:
 - [ ] `international` (yes / no / conditional / unknown) matches what the quote says.
 - [ ] `last_checked` is today's date.
 - [ ] `python3 scripts/generate_readme.py --check` passes.
+- [ ] `README.md` isn't in the commit (the GitHub Action rebuilds it).
 - [ ] No API keys, passwords or personal details in the commit.

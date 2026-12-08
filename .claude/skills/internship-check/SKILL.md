@@ -3,7 +3,7 @@ name: internship-check
 description: Recheck every current listing and every "Coming soon" company in the AU/NZ internships list against its source page, then show the proposed updates for approval before changing anything. Run with /internship-check, /internship-check <company> for one company, or /internship-check hidden for the hidden companies.
 disable-model-invocation: true
 argument-hint: "[company | hidden]"
-allowed-tools: Read, Edit, Agent, WebFetch, AskUserQuestion, mcp__Claude_Browser, Bash(python3 scripts/generate_readme.py*), Bash(git diff*), Bash(git status*)
+allowed-tools: Read, Edit, Agent, WebFetch, AskUserQuestion, mcp__Claude_Browser, Bash(python3 scripts/generate_readme.py*), Bash(git checkout -- README.md), Bash(git diff*), Bash(git status*)
 ---
 
 # Internship check
@@ -139,7 +139,8 @@ Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
   and show me the new entry before doing the next.
 
 Then run `python3 scripts/generate_readme.py --check` and fix anything it reports until it passes.
-Then run `python3 scripts/generate_readme.py` to rebuild the README.
+Don't commit a rebuilt `README.md`: the GitHub Action rebuilds it after the change reaches `main`. To preview the
+tables, run `python3 scripts/generate_readme.py`, then undo it with `git checkout -- README.md`.
 
 ### 6. Finish
 

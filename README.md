@@ -122,12 +122,13 @@ I'm an international student studying computer science at Deakin University in M
 
 ## How it works
 
-The tables are generated from [`data/listings.yml`](data/listings.yml):
+The tables and the "Coming soon" list are generated from [`data/listings.yml`](data/listings.yml) and [`data/pending.yml`](data/pending.yml) by [`scripts/generate_readme.py`](scripts/generate_readme.py). A GitHub Action rebuilds them every day and after every change to the data, so nobody edits the tables by hand.
+
+To check the data on your own computer:
 
 ```bash
 pip install pyyaml
-python3 scripts/generate_readme.py --check   # validate the data
-python3 scripts/generate_readme.py           # rebuild the tables
+python3 scripts/generate_readme.py --check
 ```
 
 ## Acknowledgements
