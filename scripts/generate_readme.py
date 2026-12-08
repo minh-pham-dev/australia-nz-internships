@@ -7,6 +7,7 @@ Run from the repo root:
 
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -55,12 +56,40 @@ SUMMARY_MAX = 120  # one or two short sentences shown when the cell is clicked
 URL_FIELDS = ("careers_page", "source", "apply_link", "interest_link")
 COMING_SOON_STATES = {"waiting", "adding", "hidden"}
 SHOWN_STATES = {"waiting", "adding"}  # the states listed in the README's "Coming soon" section
+# pending.yml fields. Each required field maps to a hint shown when it's missing.
+PENDING_REQUIRED = {
+    "company": "the company name",
+    "category": f"one of {sorted(CATEGORIES)}",
+    "coming_soon": f"one of {sorted(COMING_SOON_STATES)}",
+    "needs_human_check": "why it isn't in listings.yml yet, and what each recheck found",
+}
+# Optional draft fields use the same names and formats as listings.yml, so an entry can move there as it is.
+PENDING_OPTIONAL = ("link", "check_hint", "last_checked", "role", "country", "locations", "expected_open",
+                    "international", "sponsorship", "eligibility", "source", "notes")
 LIST_FIELDS = ("country", "locations")
 STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 
 INTERNATIONAL_ICON = {"yes": "✅ Yes", "no": "❌ No", "conditional": "⚠️ Depends", "unknown": "❓ Not stated"}
 # Icon + label for the Applications cell, so open rows are easy to spot in a wide table.
 STATUS_ICON = {"open": "🟢 **Open now**", "not_open": "⏳ Not open yet", "closed": "🔒 Closed"}
+
+
+def is_blank(value: object) -> bool:
+    """True for a missing value: None, an empty list, or text that is empty or only spaces."""
+    return value is None or value == [] or (isinstance(value, str) and not value.strip())
+
+
+def is_iso_date(value: object) -> bool:
+    """True for a real date written exactly as YYYY-MM-DD (YAML may already have read it as a date)."""
+    if isinstance(value, date):
+        return not isinstance(value, datetime)  # an unquoted "2026-12-04 10:00" has a time too
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)  # rejects impossible dates like 2026-02-30
+    except ValueError:
+        return False
+    return True
 
 
 def today(now: datetime | None = None) -> date:
@@ -157,11 +186,8 @@ class Listing:
             self.errors.append(f"{name}: status is 'open' but there is no 'posted' date for the live ad")
         for key in ("last_checked", "closes", "posted"):
             value = getattr(self, key)
-            if value:
-                try:
-                    date.fromisoformat(value)
-                except ValueError:
-                    self.errors.append(f"{name}: '{key}' must be YYYY-MM-DD")
+            if value and not is_iso_date(value):
+                self.errors.append(f"{name}: '{key}' must be YYYY-MM-DD")
 
     @property
     def effective_status(self) -> str:
@@ -299,23 +325,52 @@ def load_pending() -> list[dict]:
     return raw.get("pending") or []
 
 
-def validate_pending(items: list[dict]) -> list[str]:
-    """Check pending.yml. Every company shown in "Coming soon" needs a page to click and a hint for rechecking it."""
+def validate_pending(items: list) -> list[str]:
+    """Check pending.yml: required and known fields, allowed values, and that every company shown
+    in "Coming soon" has a page to click and a hint for rechecking it."""
     errors = []
+    known = set(PENDING_REQUIRED) | set(PENDING_OPTIONAL)
+    choices = {**ALLOWED, "coming_soon": COMING_SOON_STATES}
     for i, item in enumerate(items):
-        name = item.get("company") or f"pending entry #{i + 1}"
-        state = item.get("coming_soon")
-        if state not in COMING_SOON_STATES:
-            errors.append(f"{name}: 'coming_soon' is {state!r}, expected one of {sorted(COMING_SOON_STATES)}")
+        if not isinstance(item, dict):
+            errors.append(f"pending #{i + 1}: expected an entry with fields (company: ..., category: ...), got {item!r}")
             continue
-        link = item.get("link") or ""
-        if link and not link.startswith(("http://", "https://")):
-            errors.append(f"{name}: 'link' must start with http:// or https://, got {link!r}")
-        if state in SHOWN_STATES:
-            if not link:
-                errors.append(f"{name}: shown in Coming soon but has no 'link' (the page where its ad will appear)")
-            if not item.get("check_hint"):
-                errors.append(f"{name}: shown in Coming soon but has no 'check_hint' (how to read the link page)")
+        company = item.get("company")
+        name = f"pending #{i + 1} ({company.strip() if isinstance(company, str) and company.strip() else '?'})"
+        errors += [f"{name}: missing '{key}', expected {hint}"
+                   for key, hint in PENDING_REQUIRED.items() if is_blank(item.get(key))]
+        errors += [f"{name}: unknown field '{key}' (typo?), expected a field listed at the top of pending.yml"
+                   for key in sorted(set(item) - known)]
+
+        for key, value in item.items():
+            if key not in known or is_blank(value):
+                continue  # already reported above
+            if key in ("category", "coming_soon", "international", "sponsorship"):
+                if isinstance(value, bool) and key in ("international", "sponsorship"):
+                    value = "yes" if value else "no"  # YAML turned yes/no into True/False
+                if not isinstance(value, str) or value not in choices[key]:
+                    errors.append(f"{name}: '{key}' is {value!r}, expected one of {sorted(choices[key])}")
+            elif key in LIST_FIELDS:
+                ok = isinstance(value, list) and all(isinstance(v, str) and v.strip() for v in value)
+                if key == "country" and ok and any(code not in FLAGS for code in value):
+                    ok = False
+                if not ok:
+                    example = "a list of AU and/or NZ, e.g. [AU]" if key == "country" else "a list of cities, e.g. [Sydney]"
+                    errors.append(f"{name}: '{key}' is {value!r}, expected {example}")
+            elif key == "last_checked":
+                if not is_iso_date(value):
+                    errors.append(f"{name}: 'last_checked' is {value!r}, expected a date as YYYY-MM-DD")
+            elif not isinstance(value, str):
+                errors.append(f"{name}: '{key}' is {value!r}, expected text")
+            elif key in ("link", "source") and not (value.startswith("https://") and len(value) > len("https://")):
+                errors.append(f"{name}: '{key}' is {value!r}, expected a link starting with https://")
+
+        state = item.get("coming_soon")
+        if isinstance(state, str) and state in SHOWN_STATES:
+            if is_blank(item.get("link")):
+                errors.append(f"{name}: shown in Coming soon but missing 'link', expected the page where its ad will appear")
+            if is_blank(item.get("check_hint")):
+                errors.append(f"{name}: shown in Coming soon but missing 'check_hint', expected how to read the link page")
     return errors
 
 
