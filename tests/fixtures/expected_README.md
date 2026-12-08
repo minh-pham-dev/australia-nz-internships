@@ -9,7 +9,7 @@
 Hand-written text stays as it is.
 
 <!-- LISTINGS:START -->
-**4 programs**: 1 open now, 2 not open yet, 1 closed. 1 were open to international students last round, and 1 more had conditions.
+**4 programs**: 1 open now, 2 not open yet, 1 closed. In each program's latest ad, 1 accepted international students and 1 more said it depends on work rights, visa or office.
 
 **Open now:** [Open Co](#program-open-co)
 

@@ -131,7 +131,8 @@ def search_listings(
             both countries matches either).
         status: Whether the 2027/28 round is open today: "not_open", "open" or "closed".
             A round whose closing date has passed counts as "closed", as in the README.
-        international: Whether international/student-visa holders could apply last round:
+        international: What the program's most recent ad said about international/student-visa
+            holders (each entry's last_round says which round that ad was for):
             "yes", "no", "conditional" or "unknown".
 
     Returns a JSON list of {company, role, category, country, status, expected_open}.
