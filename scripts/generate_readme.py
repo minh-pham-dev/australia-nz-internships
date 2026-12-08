@@ -378,13 +378,12 @@ def load_listings(path: Path | None = None) -> list[Listing]:
 
 
 def anchor(heading: str) -> str:
-    """GitHub-style anchor: lowercase, drop symbols/emoji, spaces become hyphens.
+    """GitHub-style anchor for a heading: lowercase, drop symbols, spaces become hyphens.
 
-    The emoji is dropped but the space after it stays, so "💻 Software & IT"
-    becomes "-software--it", which matches what GitHub generates.
+    The "&" is dropped but both spaces around it stay, so "Software & IT" becomes
+    "software--it", which matches what GitHub generates.
     """
-    # GitHub keeps the invisible emoji variation selector (U+FE0F), e.g. in "🏗️", so we keep it too.
-    text = "".join(ch for ch in heading.lower() if ch.isalnum() or ch in " -\ufe0f")
+    text = "".join(ch for ch in heading.lower() if ch.isalnum() or ch in " -")
     return text.replace(" ", "-")
 
 

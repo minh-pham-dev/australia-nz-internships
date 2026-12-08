@@ -41,12 +41,12 @@
 #                                   qualify. Shown as "Depends".
 #                      no           Citizens and permanent residents only. Shown as "No".
 #                      unknown      The ad says nothing about citizenship, residency or work rights. Shown as "Not stated".
-#   summary          What readers see when they click: the rule in plain English, under 120 characters.
+#   summary          What readers see when they click: the rule in plain English, 120 characters or fewer.
 #                    Must match the eligibility quote below. Don't add anything the ad doesn't say.
 #   sponsorship      Optional: yes | no | unknown (kept for reference, not shown in the README)
 #   eligibility      Exact wording copied from the source (not shown in the README; it's the proof)
 #   other_requirements  Optional, shown on click as "Also needs: …". Only requirements stated in the source,
-#                    e.g. a credit average, a specific degree, an English test. Under 120 characters.
+#                    e.g. a credit average, a specific degree, an English test. 120 characters or fewer.
 #   source           URL where the wording can be read right now
 #   source_note      Short label for the source link, e.g. "Atlassian careers site" or
 #                    "copy on Accel's job board" (when the company took the original down)
