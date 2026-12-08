@@ -69,6 +69,7 @@ def load_listings() -> list[gen.Listing]:
     except gen.DataError as e:
         raise ListingsUnavailable(str(e)) from e
     problems = [problem for listing in listings for problem in listing.errors]
+    problems += gen.check_duplicates(listings, [])
     if problems:
         # Don't answer from data the README itself would refuse to publish.
         shown = "; ".join(problems[:5]) + (f"; and {len(problems) - 5} more" if len(problems) > 5 else "")

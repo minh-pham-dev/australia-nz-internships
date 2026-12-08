@@ -510,6 +510,51 @@ def build_coming_soon(items: list[dict]) -> str:
 MARKERS = [(UPDATED_START, UPDATED_END), (START_MARKER, END_MARKER), (COMING_START, COMING_END)]
 
 
+def company_key(name: str) -> str:
+    """How two company names are compared: like the row's anchor (letters and digits in any language),
+    but a run of spaces or symbols counts as one, so "Trade Me" and "Trade - Me" are the same."""
+    return re.sub(r"-+", "-", "".join(ch if ch.isalnum() else "-" for ch in name.casefold())).strip("-")
+
+
+def check_duplicates(listings: list[Listing], pending: list) -> list[str]:
+    """Each company is listed once per file, and not in both files.
+
+    The company name is also the row's link anchor, so two programs from one company need
+    different names, e.g. "PwC Australia" and "PwC New Zealand".
+    """
+    errors = []
+    listed: dict[str, int] = {}
+    for i, listing in enumerate(listings):
+        key = company_key(listing.company)
+        if not key:
+            if listing.company.strip():  # a blank company is already reported as missing
+                errors.append(f"#{i + 1} ({listing.company}): 'company' is '{listing.company}', "
+                              f"expected a name with letters or numbers")
+            continue
+        if key in listed:
+            errors.append(f"#{i + 1} ({listing.company}): 'company' is also used by #{listed[key] + 1}, "
+                          f"expected each company once in listings.yml (give two programs different names, "
+                          f"e.g. 'PwC Australia' and 'PwC New Zealand')")
+        else:
+            listed[key] = i
+    waiting: dict[str, int] = {}
+    for i, item in enumerate(pending):
+        company = item.get("company") if isinstance(item, dict) else None
+        key = company_key(company) if isinstance(company, str) else ""
+        if not key:  # a missing or non-text company is already reported
+            continue
+        if key in waiting:
+            errors.append(f"pending #{i + 1} ({company}): 'company' is also used by pending #{waiting[key] + 1}, "
+                          f"expected each company once in pending.yml")
+        else:
+            waiting[key] = i
+        if key in listed:
+            errors.append(f"pending #{i + 1} ({company}): 'company' is also in listings.yml "
+                          f"(#{listed[key] + 1}), expected it in only one file (remove it from pending.yml "
+                          f"once it's in listings.yml)")
+    return errors
+
+
 def check_markers(text: str, label: str = "README.md") -> list[str]:
     """Every marker pair must appear exactly once, start before end, and pairs must not overlap,
     or the rebuild can't place the tables."""
@@ -577,6 +622,7 @@ def main(argv: list[str] | None = None) -> int:
         errors += validate_pending(pending)
     except DataError as error:
         errors.append(str(error))
+    errors += check_duplicates(listings, pending)
     try:
         readme = README_FILE.read_text(encoding="utf-8")
         errors += check_markers(readme)

@@ -2,7 +2,7 @@
 # The README's "Coming soon" section is built from this file. The generator rejects any field not listed here.
 #
 # Required
-#   company            Company name
+#   company            Company name, once per file. Remove it here once it moves to listings.yml.
 #   category           software | data | cyber | quant | finance | consulting | engineering | design | business
 #   coming_soon        waiting -> last year's ad was taken down; nothing to check until the 2027/28 ad appears
 #                      adding  -> still to be checked (or needs a human check); will be added soon
