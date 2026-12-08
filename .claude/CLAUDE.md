@@ -27,7 +27,7 @@ In `.claude/rules/naming.md` (loads automatically, from any folder).
 Before committing a change to a listing:
 
 - [ ] The `source` link opens and shows the `eligibility` quote word for word.
-- [ ] `summary` matches the quote, adds nothing the ad doesn't say, and is under 120 characters.
+- [ ] `summary` matches the quote, adds nothing the ad doesn't say, and is 120 characters or fewer.
 - [ ] `international` (yes / no / conditional / unknown) matches what the quote says, using the definitions at the top of `data/listings.yml`.
 - [ ] `last_checked` is today's date.
 - [ ] `python3 scripts/generate_readme.py --check` passes.

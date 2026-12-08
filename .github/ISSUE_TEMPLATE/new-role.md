@@ -1,6 +1,6 @@
 ---
 name: New role
-about: Suggest an Australian or NZ internship or graduate role to add
+about: Suggest an Australian or NZ internship or vacation program to add
 title: "[New role] Company – Role"
 labels: new-role
 ---
@@ -11,7 +11,7 @@ labels: new-role
 
 **Role title:**
 
-**Internship or graduate? Which industry?**
+**Which industry?** (e.g. software, data, finance, engineering)
 
 **Country (AU / NZ) and city:**
 

@@ -9,7 +9,7 @@ in `.claude/CLAUDE.md`.
 1. Run `git diff` on `data/` to see what changed.
 2. For each added or changed entry in `data/listings.yml`, check:
    - the `eligibility` quote and `source` match
-   - `summary` is under 120 characters and adds nothing the quote doesn't say
+   - `summary` is 120 characters or fewer and adds nothing the quote doesn't say
    - `international` matches the quote
    - `last_checked` is today's date
 3. For each added or changed entry in `data/pending.yml`, check:

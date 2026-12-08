@@ -131,7 +131,7 @@ options **Approve** / **Skip**. Use more calls if needed. Add one last question:
 
 Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
 - `eligibility` is copied word for word. Never reword it.
-- `summary` and `other_requirements`: plain, short sentences under 120 characters that add nothing the quote doesn't say.
+- `summary` and `other_requirements`: plain, short sentences of 120 characters or fewer that add nothing the quote doesn't say.
 - A round that opens: `status: open` + `apply_link` + `posted`, and `closes` if the ad shows one. Then follow
   "When a program's new ad comes out" in `data/CLAUDE.md` (the new ad's eligibility wording becomes the proof).
 - `last_checked` moves only for rows whose source was actually reopened today and confirmed.
