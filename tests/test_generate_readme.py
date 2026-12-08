@@ -163,6 +163,12 @@ class PendingValidationTest(unittest.TestCase):
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("'last_checked'", errors[0])
 
+    def test_company_that_would_break_its_link(self):
+        errors = self.errors(self.pending(company="Acme [AU]"))
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("expected a name without [ ] < >", errors[0])
+        self.assertEqual(self.errors(self.pending(company="Fisher & Paykel Healthcare")), [])
+
     def test_company_that_is_not_text(self):
         for company in (1234, ["Acme"], True, "   "):
             with self.subTest(company=company):
@@ -383,9 +389,13 @@ class MainTest(unittest.TestCase):
         self.assert_fails_without_writing("'<!-- UPDATED:START -->' is inside '<!-- LISTINGS:START -->'", readme=readme)
 
     def test_marker_text_in_the_data_is_never_written(self):
+        # The field checks reject < and >, so marker text is caught before the build...
         listings = GOOD_LISTINGS.replace('"Only citizens could apply."', '"Only citizens. <!-- COMING:START -->"')
-        self.assert_fails_without_writing("Data errors (some text in the data looks like a README marker comment):\n"
-                                          "  the rebuilt README.md: found", listings=listings)
+        self.assert_fails_without_writing("'summary' has < >", listings=listings)
+        # ...and if anything still put one into the built README, the last check stops the write.
+        with patch.object(gen, "build_readme", return_value=GOOD_README + "\n<!-- COMING:START -->\n"):
+            self.assert_fails_without_writing("Data errors (some text in the data looks like a README marker "
+                                              "comment):\n  the rebuilt README.md: found")
 
     def test_typo_in_option_stops_before_anything_runs(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
@@ -440,6 +450,17 @@ class ListingMessagesTest(unittest.TestCase):
                 errors = make_listing(**{key: value}).errors
                 self.assertEqual(errors, [f"#1 (Test Co): '{key}' has a line break, expected one line "
                                           "(it would split the table row)"])
+
+    def test_characters_that_break_a_cell(self):
+        cases = (("summary", "Yes | no", "|"), ("company", "<b>Co</b>", "< >"), ("locations", ["Sydney", "a>b"], ">"))
+        for key, value, shown in cases:
+            with self.subTest(key=key):
+                errors = make_listing(**{key: value}).errors
+                self.assertEqual(errors, [f"#1 ({value if key == 'company' else 'Test Co'}): '{key}' has {shown}, "
+                                          "expected text without | < > (they break the README table)"])
+
+    def test_ampersand_is_fine(self):
+        self.assertEqual(make_listing(role="Internship & Scholarship").errors, [])
 
     def test_line_break_in_hidden_text_is_fine(self):
         self.assertEqual(make_listing(eligibility="Line one.\nLine two.", notes="a\nb").errors, [])

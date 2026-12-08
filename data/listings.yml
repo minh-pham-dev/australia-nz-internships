@@ -7,6 +7,8 @@
 #      column. Each row names its round. When the 2027/28 ad comes out, this part moves to it
 #      (see "New round" in data/CLAUDE.md).
 #
+# Text shown in the README table can't contain | < > (they break the table). & is fine.
+#
 # Fields
 #   company          Company name, once per file. Two programs from one company need different names,
 #                    e.g. "PwC Australia" and "PwC New Zealand" (the name is also the row's link).
