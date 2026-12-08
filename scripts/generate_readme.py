@@ -213,6 +213,15 @@ class Listing:
             value = getattr(self, key)
             if value and not is_link(value):
                 self.errors.append(f"{name}: '{key}' is '{value}', expected {LINK_HINT}")
+        # "unknown" means the ad had no wording to copy, so its eligibility is a note in brackets instead.
+        text = self.eligibility.strip()  # a block scalar (|) ends with a line break
+        note = text.startswith("(") and text.endswith(")") and bool(text[1:-1].strip())
+        if self.international == "unknown" and text and not note:
+            self.errors.append(f"{name}: 'eligibility' is '{self.eligibility}', expected a note in brackets when "
+                               f"'international' is unknown, e.g. \"(No work-rights wording in the ad.)\"")
+        elif note and self.international in ALLOWED["international"] - {"unknown"}:
+            self.errors.append(f"{name}: 'eligibility' is a note in brackets, expected the exact wording from the "
+                               f"source (a note is only for international: unknown)")
         for key in SHOWN_TEXT_FIELDS:
             values = getattr(self, key)
             if any("\n" in value or "\r" in value for value in (values if isinstance(values, list) else [values])):

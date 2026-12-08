@@ -15,6 +15,8 @@ The fields are explained at the top of each data file, and the data rules are in
 1. If you haven't checked its eligibility wording yet, add it to [`data/pending.yml`](data/pending.yml). It then shows in the README's "Coming soon" list.
 2. Once you've checked the source, add a full entry to [`data/listings.yml`](data/listings.yml) (and remove it from `pending.yml`):
    - Copy the eligibility sentence **word for word** into `eligibility`, then write a plain-English `summary` of it.
+     If the ad says nothing about citizenship, residency or work rights, use `international: unknown` and write a
+     note in brackets instead, e.g. `"(No work-rights wording in the ad.)"`.
      The summary is what readers see, so it must say the same thing as the quote and nothing more, in **120 characters or fewer**.
    - Choose `international` using the definitions at the top of `listings.yml`.
    - Put the link where that sentence can be read **right now** into `source`, and say what it is in `source_note`.

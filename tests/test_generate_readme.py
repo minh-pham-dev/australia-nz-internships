@@ -450,6 +450,21 @@ class ListingMessagesTest(unittest.TestCase):
         self.assertEqual(gen.Listing.from_dict(raw, 0).errors,
                          ["#1 (Test Co): unknown field 'errors' (typo?), expected a field listed at the top of listings.yml"])
 
+    def test_unknown_needs_a_bracketed_note(self):
+        self.assertEqual(make_listing(international="unknown", eligibility="(No work-rights wording.)").errors, [])
+        errors = make_listing(international="unknown", eligibility="You must be a citizen.").errors
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("expected a note in brackets when 'international' is unknown", errors[0])
+
+    def test_note_with_spaces_around_it_is_fine_but_empty_brackets_are_not(self):
+        self.assertEqual(make_listing(international="unknown", eligibility=" (No wording.)\n").errors, [])
+        self.assertEqual(len(make_listing(international="unknown", eligibility="( )").errors), 1)
+
+    def test_bracketed_note_only_for_unknown(self):
+        errors = make_listing(international="no", eligibility="(Citizens only, I think.)").errors
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("'eligibility' is a note in brackets", errors[0])
+
     def test_unknown_keys_of_mixed_types_dont_crash(self):
         # YAML reads an unquoted 2027: key as a number, which can't be sorted together with text.
         raw = make_raw()
