@@ -15,7 +15,8 @@ in `.claude/CLAUDE.md`.
    - `last_checked` is today's date
 3. For each added or changed entry in `data/pending.yml`, check:
    - `coming_soon` is one of the values in the comments at the top of the file
-   - a changed `coming_soon` or `link` is explained in `notes` or `needs_human_check`
+   - a changed `coming_soon` or `link` is explained in `notes`, `needs_human_check` or a new `check_log` line
+   - `check_log` only gained lines at the end: no old line was edited or deleted
 4. Check the diff has no API keys, passwords or personal details, and that
    `README.md` isn't among the changed files (the GitHub Action rebuilds it).
 5. Run `python3 scripts/generate_readme.py --check`.

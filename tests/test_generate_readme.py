@@ -121,8 +121,36 @@ class PendingValidationTest(unittest.TestCase):
         item = self.pending(coming_soon="waiting", link="https://example.com/jobs", check_hint="Search 'intern'.",
                             last_checked="2026-12-04", role="Intern", country=["NZ"], locations=["Auckland"],
                             expected_open="July 2027", international="conditional", sponsorship="unknown",
-                            eligibility="Quote.", source="https://example.com/ad", notes="Note.")
+                            eligibility="Quote.", source="https://example.com/ad", notes="Note.",
+                            check_log=["2026-12-01 rechecked: no ad.", "2026-12-04 rechecked in a browser: still none.",
+                                       "2026-12-04 decided: keep waiting."])
         self.assertEqual(self.errors(item), [])
+
+    def test_bad_check_log(self):
+        cases = {
+            "not a list": "2026-12-01 rechecked: no ad.",
+            "no date": ["rechecked: no ad."],
+            "unknown word": ["2026-12-01 looked: no ad."],
+            "nothing found": ["2026-12-01 rechecked: "],
+            "newest first": ["2026-12-04 rechecked: b.", "2026-12-01 rechecked: a."],
+            "not text": [{"date": "2026-12-01"}],
+        }
+        for label, value in cases.items():
+            with self.subTest(label):
+                errors = self.errors(self.pending(check_log=value))
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("'check_log' ", errors[0])
+                self.assertIn("oldest first", errors[0])
+
+    def test_check_log_errors_name_the_line_and_the_reason(self):
+        with patch.object(gen, "today", return_value=date(2026, 12, 8)):
+            log = ["2026-12-01 rechecked: a.", "2027-12-04 rechecked: typo in the year."]
+            self.assertEqual(self.errors(self.pending(check_log=log)), [
+                "pending #1 (Test Co): 'check_log' line 2 is '2027-12-04 rechecked: typo in the year.', which is in "
+                "the future, expected today or earlier (typo in the year?)"])
+            self.assertEqual(self.errors(self.pending(check_log=["2026-12-09 rechecked: NZ morning."])), [])
+            self.assertIn("line 1 is '2026-02-30 rechecked: x.', expected a real date",
+                          self.errors(self.pending(check_log=["2026-02-30 rechecked: x."]))[0])
 
     def test_missing_company_is_an_error_not_a_crash(self):
         errors = self.errors(self.pending(company=None, coming_soon="waiting",

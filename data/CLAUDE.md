@@ -8,6 +8,8 @@ Rules for the YAML files in this folder. The field list is in the comment block 
 - A new company goes into `pending.yml` first. Move it to `listings.yml` (using that file's format) only after its source has been checked.
 - `eligibility` is copied word for word from the source. Never reword it. It's the proof. The one exception is
   `international: unknown`: the ad has no wording to copy, so `eligibility` is a note in brackets saying so.
+- In `pending.yml`, `needs_human_check` says why a company isn't in `listings.yml` yet. Each recheck or decision
+  is a new line at the end of `check_log` ("2026-12-04 rechecked: ..."). Never edit or delete old lines: they're the history.
 - Don't reorder existing entries. It makes the diff hard to review.
 
 ## When a program's new ad comes out
