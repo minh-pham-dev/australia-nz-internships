@@ -9,12 +9,16 @@ from __future__ import annotations
 
 import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+# Dates like "closes" and "posted" are Australian/NZ dates, but the daily rebuild runs on a
+# UTC server that is 10-11 hours behind. "Today" is always worked out in Sydney time.
+TIMEZONE_NAME = "Australia/Sydney"
 DATA_FILE = ROOT / "data" / "listings.yml"
 PENDING_FILE = ROOT / "data" / "pending.yml"
 README_FILE = ROOT / "README.md"
@@ -57,6 +61,16 @@ STATUS_ORDER = {"open": 0, "not_open": 1, "closed": 2}
 INTERNATIONAL_ICON = {"yes": "✅ Yes", "no": "❌ No", "conditional": "⚠️ Depends", "unknown": "❓ Not stated"}
 # Icon + label for the Applications cell, so open rows are easy to spot in a wide table.
 STATUS_ICON = {"open": "🟢 **Open now**", "not_open": "⏳ Not open yet", "closed": "🔒 Closed"}
+
+
+def today(now: datetime | None = None) -> date:
+    """Today's date in Sydney. Pass `now` (any time zone) only in tests.
+
+    The time zone is loaded here, not at import, so `--check` still works on Windows,
+    which has no built-in time zone data (only the rebuild needs it).
+    """
+    zone = ZoneInfo(TIMEZONE_NAME)
+    return (now or datetime.now(zone)).astimezone(zone).date()
 
 
 @dataclass
@@ -152,13 +166,13 @@ class Listing:
     @property
     def effective_status(self) -> str:
         """An open round counts as closed once its closing date has passed."""
-        if self.status == "open" and self.closes and date.fromisoformat(self.closes) < date.today():
+        if self.status == "open" and self.closes and date.fromisoformat(self.closes) < today():
             return "closed"
         return self.status
 
     def age(self) -> str:
         """How long the live ad has been up, like Simplify's Age column. Only right if the README is rebuilt daily."""
-        days = (date.today() - date.fromisoformat(self.posted)).days
+        days = (today() - date.fromisoformat(self.posted)).days
         if days <= 0:
             return "Posted today"
         return f"Posted {days} day{'' if days == 1 else 's'} ago"
