@@ -20,27 +20,29 @@ Arguments: $ARGUMENTS
 
 ## What to check
 
-| Group | File | Which entries |
-|---|---|---|
-| Current | `data/listings.yml` | every entry |
-| Coming soon | `data/pending.yml` | `coming_soon: waiting` or `adding` |
-| Hidden | `data/pending.yml` | `coming_soon: hidden` (only with the `hidden` argument or its company name) |
-
-Hidden companies were hidden because no AU/NZ summer internship program was found. Their `needs_human_check` says why.
-For these, the question is only: **does the company now run an AU/NZ internship program?** If yes, propose
-changing `coming_soon` to `adding` (program found, not checked in full yet) or `waiting` (program exists but
-no 2027/28 ad yet), with the proof link. Don't move a hidden company straight into `listings.yml`.
+| Group | File | Which entries | The question |
+|---|---|---|---|
+| Current | `data/listings.yml` | every entry | Has the round opened or closed? Is the `eligibility` quote still on the `source` page? |
+| Coming soon | `data/pending.yml` | `coming_soon: waiting` or `adding` | Is the 2027/28 ad out yet? |
+| Hidden | `data/pending.yml` | `coming_soon: hidden` (only with the `hidden` argument or its company name) | Does the company now run an AU/NZ internship program at all? |
 
 Read the field comments at the top of both files first, plus `data/CLAUDE.md`.
+
+For every `pending.yml` company, `needs_human_check` says why it isn't in `listings.yml`, and the **last line of
+`check_log`** says what the previous check found. That's the starting point: report what is new since then.
+
+Hidden companies: if one now runs an AU/NZ program, propose changing `coming_soon` to `adding` (program found, not
+checked in full yet) or `waiting` (program exists but no 2027/28 ad yet), with the proof link. Never move a hidden
+company straight into `listings.yml`.
 
 ## Steps
 
 ### 1. Build the checklist
 
-List each company with the links to open:
-- Current: `careers_page`, `source`, `apply_link` and `interest_link` if set.
-- Coming soon and Hidden: `link` and `check_hint`. `link` is the page where the new ad will appear, and
-  `check_hint` says how to read it. Waiting and adding entries must have both (the data check enforces it).
+List each company with what to open and what it last showed:
+- Current: `careers_page`, `source`, `apply_link` and `interest_link` if set, plus `status`, `expected_open` and `last_checked`.
+- Coming soon and Hidden: `link`, `check_hint` (how to read that page), `needs_human_check`, and the last `check_log` line.
+  Waiting and adding entries always have a `link` and `check_hint` (the data check enforces it).
   - A hidden entry with no `link` (SEEK and Woolworths Group block bots): list it under "No link, not checked" and
     don't search for it.
   - **Fallback search, one company at a time:** only if a saved `link` is broken (404) or has moved, run one web
@@ -57,18 +59,20 @@ Tell me in one line how many of each group (Current / Coming soon / Hidden) you 
 
 ### 2. Check the pages (subagents, read-only)
 
-Split the checklist into batches of about 8 companies and start one subagent per batch, all at once
+Split the subagent list into batches of about 8 companies and start one subagent per batch, all at once
 (general-purpose, model sonnet: it's reading web pages, so it keeps the main chat clean and runs in parallel).
 Tell me in one line which kind and why, as my CLAUDE.md asks.
 
-Give each subagent its companies, the links, the current values, and these instructions:
+Give each subagent today's date, its companies, the links, what each one last showed (step 1), and these instructions:
 
 > Open each link (Coming soon and Hidden entries also have a `check_hint`: follow it to read the page). Do not edit any files. For each company report:
 > - **Page:** loads / moved (new URL) / broken
-> - **2027/28 round:** not open / open (live ad URL, date posted, closing date if shown) / closed
-> - **Expected opening:** any new date or wording the page gives
-> - **Register interest:** a form linked from the company's own program page (URL), or none
-> - **Eligibility (current listings only):** is the `eligibility` quote still on the `source` page word for word? (If it's a note in brackets, is there still no work-rights wording?) If it changed, copy the new wording exactly.
+> - **Current and Coming soon only. 2027/28 round:** not open / open (live ad URL, date posted, closing date if shown) / closed. Write dates as YYYY-MM-DD.
+> - **Current and Coming soon only. Expected opening:** any new date or wording the page gives
+> - **Current and Coming soon only. Register interest:** a form linked from the company's own program page (URL), or none
+> - **Current only. Eligibility:** is the `eligibility` quote still on the `source` page word for word? (If it's a note in brackets, is there still no work-rights wording?) If it changed, copy the new wording exactly.
+> - **Hidden only. Program:** does the company now run an AU/NZ summer or vacation internship program? yes (URL and the sentence that says so) / no / unclear
+> - **New since last check:** what is different from what it last showed, or "nothing new"
 > - **Proof:** the exact sentence and URL for every change you report.
 > Only report what the page actually says. If you can't tell, say "unclear" and why. Never guess.
 
@@ -94,9 +98,9 @@ repeated here). The table only adds tips, plus extra pages for current listings.
 | Aurecon | `careers_page` | Page body is built by JavaScript |
 | PwC New Zealand | `source`, then https://www.pwc.co.nz/careers/studentcareers/job-search/results.html?wdcountry=NZL&wdjobsite=Global_Campus_Careers | WebFetch gets 403 |
 | BHP, McKinsey | `careers_page` / `source` | WebFetch gets 403 or times out |
-| Spark NZ | the `link` in `pending.yml` | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
+| Spark NZ (hidden) | the `link` in `pending.yml` | WebFetch cuts the page off; page 2 is `?jobOffset=15` |
 | Amazon, Culture Amp, Block (Afterpay), Trade Me, Akuna Capital, SafetyCulture, Fletcher Building | the `link` in `pending.yml` | Job boards built with JavaScript: WebFetch sees no listings, so read them in the browser and follow the `check_hint` |
-| Bain, SEEK, Woolworths Group | (skip) | Block the browser too (bot check or "Access Denied"). Never try to get past the check: put them under "Couldn't check" |
+| Bain, SEEK (hidden), Woolworths Group (hidden) | (skip) | Block the browser too (bot check or "Access Denied"). Never try to get past the check: put them under "Couldn't check" |
 
 - **Workday boards:** from the board page, run a read-only `fetch` POST to `/wday/cxs/<tenant>/<site>/jobs` with
   `{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}`, page through with `offset`, and filter the titles
@@ -125,30 +129,52 @@ Report in this order, using short tables:
    For a `hidden` run: **Hidden companies that now have a program**, with the proposed `coming_soon` value.
 3. **Couldn't check or confirm.** Company + reason (broken link, page blocked, unclear wording).
 4. **No change.** Just the count and the company names on one line.
+5. **Log lines to add.** For every Coming soon or Hidden company you actually opened (changed or not), the exact
+   `check_log` line you'd add, e.g. `2026-12-10 rechecked: no AU intern ad; page still says applications open mid-2027.`
+   Use `rechecked in a browser:` when only the browser could read it. Companies under "Couldn't check" get no line.
 
 Then ask for approval with AskUserQuestion: up to 4 questions per call, one per company with changes,
 options **Approve** / **Skip**. Use more calls if needed. Add one last question:
-"Set `last_checked` to today for the N rows whose source was reopened and still matches?"
+"Set `last_checked` to today for the N rows whose page was reopened and still matches, and add the M log lines?"
 
 ### 5. Apply only what I approved
 
 Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
-- `eligibility` is copied word for word. Never reword it. Only for `international: unknown` is it a note in brackets.
+- `eligibility` is copied word for word. Never reword it. Only for `international: unknown` is it a note in brackets
+  (e.g. "(No work-rights wording in the ad.)"), and only then.
 - `summary` and `other_requirements`: plain, short sentences of 120 characters or fewer that add nothing the quote doesn't say.
+- Text shown in the README (company, role, locations, summary, other_requirements, expected_open and so on) can't
+  contain `|`, `<` or `>`. A `pending.yml` company name can't contain `[ ] < >`.
+- Dates are quoted `"YYYY-MM-DD"`, never in the future, and `closes` is on or after `posted`.
 - A round that opens: `status: open` + `apply_link` + `posted`, and `closes` if the ad shows one. Then follow
   "When a program's new ad comes out" in `data/CLAUDE.md` (the new ad's eligibility wording becomes the proof).
-- `last_checked` moves only for rows whose source was actually reopened today and confirmed.
-- Each Coming soon or Hidden company you rechecked gets one new `check_log` line (format at the top of
-  `pending.yml`), even when nothing changed. Don't edit or delete old lines, and don't add rechecks to
-  `needs_human_check`: that field only says why the company isn't in `listings.yml` yet.
+- `last_checked` moves only for entries whose page was actually reopened today and confirmed
+  (in `pending.yml` too: it's the day someone last opened `link`).
+- `check_log`: add the approved lines at the **end** of each company's list (oldest first). Never edit or delete
+  old lines, and don't put rechecks into `needs_human_check`: that field only says why the company isn't in
+  `listings.yml` yet. A change of `coming_soon` (e.g. hidden → waiting) gets a `decided:` line saying why.
 - Don't reorder entries.
 - Moving a Coming soon company into `listings.yml`: do **one company at a time**, fill every field from its source,
-  and show me the new entry before doing the next.
+  and show me the new entry before doing the next. In the same change, delete its `pending.yml` entry (the check
+  rejects a company in both files). `needs_human_check` and `check_log` don't exist in `listings.yml`: git keeps
+  their history, so copy only what readers still need into `notes`. Each company name may appear only once in
+  `listings.yml`; two programs from one company need different names (e.g. "PwC Australia", "PwC New Zealand").
 
-Then run `python3 scripts/generate_readme.py --check` and fix anything it reports until it passes.
+Then run `python3 scripts/generate_readme.py --check` and fix anything it reports until it passes. Its messages name
+the entry, the field and what was expected; fix the YAML, never the check.
 Don't commit a rebuilt `README.md`: the GitHub Action rebuilds it after the change reaches `main`. To preview the
 tables, run `python3 scripts/generate_readme.py`, then undo it with `git checkout -- README.md`.
 
 ### 6. Finish
 
-Show `git diff --stat` and a short summary of what changed. **Don't commit or push.** Ask whether to commit.
+Show `git diff --stat` and a short summary of what changed. Suggest I run `/review` on it. **Don't commit or push.**
+Ask whether to go live.
+
+### 7. Going live (only when I say so)
+
+1. New branch from an up-to-date `main`, e.g. `data/check-2026-12-10`. Commit only the `data/` changes, never `README.md`.
+2. Before any GitHub write (push, issue, PR, merge): note the active `gh` account (`gh auth status`). If it isn't
+   `minh-pham-dev`, run `gh auth switch --hostname github.com --user minh-pham-dev`. Say so in one line.
+3. Open an issue that lists what changed, push the branch, and open a PR with `Closes #<issue>`.
+4. Read the PR's checks once they've finished. Merge (a normal merge commit) only if they pass; if they fail, show me why.
+5. Switch `gh` back to the account noted in step 2, even if something failed. Then `git switch main` and `git pull`.
