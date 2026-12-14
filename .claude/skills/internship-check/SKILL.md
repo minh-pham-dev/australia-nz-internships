@@ -165,10 +165,17 @@ the entry, the field and what was expected; fix the YAML, never the check.
 Don't commit a rebuilt `README.md`: the GitHub Action rebuilds it after the change reaches `main`. To preview the
 tables, run `python3 scripts/generate_readme.py`, then undo it with `git checkout -- README.md`.
 
-### 6. Finish
+### 6. Review, then finish
 
-Show `git diff --stat` and a short summary of what changed. Suggest I run `/review` on it. **Don't commit or push.**
-Ask whether to go live.
+Once everything I approved is applied and `--check` passes, run the `/review` checklist (`.claude/commands/review.md`)
+on the uncommitted `data/` changes. Don't ask first.
+- Its source item ("Source not opened: check by hand") is covered by steps 2–3, which opened every source today:
+  say so, rather than leaving it open.
+- If an entry fails, fix it and run the review again. If the fix would change something I approved (a quote, a
+  value, a move between files), ask me first.
+
+Then show `git diff --stat`, the review verdict (each FAIL, plus the overall verdict) and a short summary of what
+changed. **Don't commit or push.** Ask whether to go live. Never go live while a FAIL is left.
 
 ### 7. Going live (only when I say so)
 
