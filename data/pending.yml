@@ -382,3 +382,71 @@ pending:
   - '2026-12-14 rechecked in a browser: the Ground Systems Engineering Intern ad now says "The job you are looking for is no longer open."; the board''s 40 intern roles are all in the US or Canada.'
   - '2026-12-14 decided: moved from listings.yml to Coming soon (waiting) because the source ad is gone.'
   coming_soon: waiting
+- company: AEMO
+  role: Internship Program (Engineering, Analytics, IT and Digital)
+  category: engineering
+  country:
+  - AU
+  locations:
+  - Multiple
+  expected_open: Register interest now (2027/28 expression of interest is live)
+  international: conditional
+  eligibility: Must have right to work in Australia
+  source: 'https://www.aemo.com.au/about/careers/internships'
+  link: 'https://www.aemo.com.au/about/careers/internships'
+  check_hint: 'Read the Eligibility list; the ''Apply here'' button leads to the 2027/28 expression-of-interest form on Greenhouse.'
+  last_checked: '2026-12-16'
+  notes: 'Paid part-time (1-3 days a week) and full-time summer internships, filled from a 12-month talent pool. Open to
+    2nd year to final year students, undergraduate and postgraduate. Offices in Brisbane, Sydney, Melbourne, Adelaide,
+    Hobart and Perth. The EOI ad (https://job-boards.greenhouse.io/australianenergymarketoperator/jobs/4414221009) has
+    no work-rights wording; the rule above is from AEMO''s internships page.'
+  needs_human_check: 'Found by the weekly Duet leads search on 16 Dec 2026. The 2027/28 round is an expression of interest,
+    not a live ad yet; decide whether to list it now or when applications open.'
+  check_log:
+  - '2026-12-16 rechecked in a browser: internships page shows the eligibility list and an ''AEMO Internships 2027/28 Apply here''
+    link to the Greenhouse EOI form. The Greenhouse link Duet saved (jobs/4224163009) now redirects to an error page.'
+  coming_soon: adding
+- company: nbn
+  role: Summer Internship Program
+  category: engineering
+  country:
+  - AU
+  locations:
+  - Melbourne
+  - Sydney
+  expected_open: Not announced (the 2026/27 program ran Nov 2026 to Feb 2027)
+  link: 'https://www.nbnco.com.au/corporate-information/careers/internship-program'
+  check_hint: 'Open the FAQs: a new round shows new program dates and a closing date instead of ''More information coming soon''.'
+  last_checked: '2026-12-16'
+  notes: 'Paid, full-time (38 hours a week). Streams: Systems Engineering and Operations, Field Services, Networks, Security
+    Group. Mainly Melbourne (Docklands) and North Sydney offices. Offers are made in October.'
+  needs_human_check: 'Found by the weekly Duet leads search on 16 Dec 2026. The page has no eligibility rule; its only work-rights
+    wording is in the background-check list ("Visa Entitlement Verification Online (VEVO) and eligibility to work confirmation").
+    No year of study or length stated. Wait for the 2027/28 job ads.'
+  check_log:
+  - '2026-12-16 rechecked in a browser: page still describes the Nov 2026 to Feb 2027 program; closing date "More information
+    coming soon".'
+  coming_soon: waiting
+- company: Serato
+  role: Software Engineering Internship (Auckland)
+  category: software
+  country:
+  - NZ
+  locations:
+  - Auckland
+  expected_open: Not announced (the 2026/27 ad was taken down on 18 Jun 2026)
+  international: conditional
+  eligibility: You must be legally permitted to work in New Zealand (If not a NZ Citizen or resident, a valid visa that allows
+    you to work in NZ)
+  source: 'https://builtin.com/job/2026-2027-serato-internships-software-engineers/9425194'
+  link: 'https://serato-limited.breezy.hr/'
+  check_hint: 'Serato''s own job board (linked from serato.com/careers); look for an internship or software engineering opening.'
+  last_checked: '2026-12-16'
+  notes: 'The eligibility wording is from a copy of the 2026/27 ad on Built In, which says the job was removed on 18 Jun 2026.
+    Summer internship (Dec to Feb), in-office at the Auckland CBD head office.'
+  needs_human_check: 'Found by the weekly Duet leads search on 16 Dec 2026. The only readable ad is a removed 2026/27 copy on
+    Built In; Serato''s own board has no internship opening now. Wait for the 2027/28 ad.'
+  check_log:
+  - '2026-12-16 rechecked in a browser: Serato''s board lists only expressions of interest (Design, Insights, Marketing, Product,
+    Support); no engineering or internship opening.'
+  coming_soon: waiting
