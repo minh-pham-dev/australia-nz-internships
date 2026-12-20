@@ -450,3 +450,28 @@ pending:
   - '2026-12-16 rechecked in a browser: Serato''s board lists only expressions of interest (Design, Insights, Marketing, Product,
     Support); no engineering or internship opening.'
   coming_soon: waiting
+- company: Kami
+  role: Internship Programme (Auckland)
+  category: software
+  country:
+  - NZ
+  locations:
+  - Auckland
+  expected_open: Mid 2027 (the 2026 round opened 1 Jul 2026)
+  international: conditional
+  eligibility: Full-time working rights in New Zealand
+  source: 'https://www.kamiapp.com/careers/student-talent/2026-summer-intership-programme/'
+  link: 'https://ats.rippling.com/kami/jobs'
+  check_hint: 'Kami''s own job board (also shown on kamiapp.com/careers); look for a 2027 internship role.'
+  last_checked: '2026-12-20'
+  notes: '13 weeks, full-time and paid; the 2026 round ran 9 Nov 2026 to 12 Feb 2027. Also needs: availability full-time
+    November to February, and studying a relevant degree or graduated in the last 12 months. Hybrid at the Auckland office.
+    The 2026 page says a 2027 programme will follow and points to Kami''s Student Talent Community
+    (https://www.kamiapp.com/careers/student-talent/).'
+  needs_human_check: 'Found by the Duet leads search on 19 Dec 2026. The 2026 page names no team or stream (the Student Talent
+    Community form lists Software Engineering, Data and Analytics, Marketing and Customer Operations), so category software
+    is a best guess. Wait for the 2027 ad.'
+  check_log:
+  - '2026-12-20 rechecked in a browser: the 2026 programme page says "APPLICATIONS CLOSED" and shows the eligibility list; Kami''s
+    job board lists 6 roles, none an internship.'
+  coming_soon: waiting
