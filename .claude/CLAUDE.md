@@ -28,6 +28,7 @@ Before committing a change to a listing:
 
 - [ ] The `source` link opens and shows the `eligibility` quote word for word (for `unknown`: the page still has no work-rights wording, as the bracketed note says).
 - [ ] `summary` matches the quote, adds nothing the ad doesn't say, and is 120 characters or fewer.
+- [ ] `summary` and `other_requirements` leave out no condition on the page that could stop a student applying (visa, work rights, residency, where they live or study, stricter teams or offices).
 - [ ] `international` (yes / no / conditional / unknown) matches what the quote says, using the definitions at the top of `data/listings.yml`.
 - [ ] `last_checked` is today's date.
 - [ ] `python3 scripts/generate_readme.py --check` passes.

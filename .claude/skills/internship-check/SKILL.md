@@ -22,7 +22,7 @@ Arguments: $ARGUMENTS
 
 | Group | File | Which entries | The question |
 |---|---|---|---|
-| Current | `data/listings.yml` | every entry | Has the round opened or closed? Is the `eligibility` quote still on the `source` page? |
+| Current | `data/listings.yml` | every entry | Has the round opened or closed? Is the `eligibility` quote still on the `source` page? Does what readers see leave out a condition? |
 | Coming soon | `data/pending.yml` | `coming_soon: waiting` or `adding` | Is the 2027/28 ad out yet? |
 | Hidden | `data/pending.yml` | `coming_soon: hidden` (only with the `hidden` argument or its company name) | Does the company now run an AU/NZ internship program at all? |
 
@@ -40,7 +40,8 @@ company straight into `listings.yml`.
 ### 1. Build the checklist
 
 List each company with what to open and what it last showed:
-- Current: `careers_page`, `source`, `apply_link` and `interest_link` if set, plus `status`, `expected_open` and `last_checked`.
+- Current: `careers_page`, `source`, `apply_link` and `interest_link` if set, plus `status`, `expected_open`, `last_checked`,
+  `eligibility`, `summary`, `other_requirements`, `locations` and `last_opened`.
 - Coming soon and Hidden: `link`, `check_hint` (how to read that page), `needs_human_check`, and the last `check_log` line.
   Waiting and adding entries always have a `link` and `check_hint` (the data check enforces it).
   - A hidden entry with no `link` (SEEK and Woolworths Group block bots): list it under "No link, not checked" and
@@ -71,6 +72,8 @@ Give each subagent today's date, its companies, the links, what each one last sh
 > - **Current and Coming soon only. Expected opening:** any new date or wording the page gives
 > - **Current and Coming soon only. Register interest:** a form linked from the company's own program page (URL), or none
 > - **Current only. Eligibility:** is the `eligibility` quote still on the `source` page word for word? (If it's a note in brackets, is there still no work-rights wording?) If it changed, copy the new wording exactly.
+> - **Current only. Missing conditions:** read the whole `source` page, including any FAQ or international students section on it or linked from it. Does it state a condition that `summary` and `other_requirements` leave out? Look for: visa types, work rights and when you need them, a path to permanent residency, no sponsorship, living or studying in the country, and teams or offices with stricter rules. Copy each missing sentence exactly, and say if it might be only about graduate jobs. If nothing is missing, say "nothing missing".
+> - **Current only. Other details:** do `locations` and `last_opened` still match the page? Report only what the page contradicts.
 > - **Hidden only. Program:** does the company now run an AU/NZ summer or vacation internship program? yes (URL and the sentence that says so) / no / unclear
 > - **New since last check:** what is different from what it last showed, or "nothing new"
 > - **Proof:** the exact sentence and URL for every change you report.
@@ -118,6 +121,8 @@ repeated here). The table only adds tips, plus extra pages for current listings.
 For every change a subagent reports, open that URL yourself and confirm the proof sentence is there. Use the
 built-in browser when WebFetch can't read the page, and check quotes against the page's exact text: WebFetch
 summarises, so its quotes can be shortened or reworded.
+For a missing condition, also check that it applies to the internship, not only to graduate jobs. If the page doesn't
+make that clear, word the change carefully (e.g. "cities may vary by team") and say so in the results.
 Drop anything you can't confirm and put it under "Couldn't confirm" instead.
 
 ### 4. Show the results
@@ -142,7 +147,9 @@ options **Approve** / **Skip**. Use more calls if needed. Add one last question:
 Follow the repo rules (`.claude/CLAUDE.md`, `data/CLAUDE.md`, `.claude/rules/`):
 - `eligibility` is copied word for word. Never reword it. Only for `international: unknown` is it a note in brackets
   (e.g. "(No work-rights wording in the ad.)"), and only then.
-- `summary` and `other_requirements`: plain, short sentences of 120 characters or fewer that add nothing the quote doesn't say.
+- `summary` and `other_requirements`: plain, short sentences of 120 characters or fewer that add nothing the quote doesn't say
+  and leave out no condition that could stop a student applying. If they don't all fit, keep the strictest ones in
+  `summary` and put the rest in `other_requirements`. Add the matching sentences to `eligibility` too, in page order, with … for each cut.
 - Text shown in the README (company, role, locations, summary, other_requirements, expected_open and so on) can't
   contain `|`, `<` or `>`. A `pending.yml` company name can't contain `[ ] < >`.
 - Dates are quoted `"YYYY-MM-DD"`, never in the future, and `closes` is on or after `posted`.
