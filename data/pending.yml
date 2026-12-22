@@ -475,3 +475,83 @@ pending:
   - '2026-12-20 rechecked in a browser: the 2026 programme page says "APPLICATIONS CLOSED" and shows the eligibility list; Kami''s
     job board lists 6 roles, none an internship.'
   coming_soon: waiting
+- company: Transgrid
+  role: Summer Internship Program
+  category: engineering
+  country:
+  - AU
+  locations:
+  - Not stated
+  expected_open: May 2027
+  international: 'no'
+  eligibility: An Australian or New Zealand citizen, or Australian permanent resident
+  source: 'https://www.transgrid.com.au/careers/summer-internship-program/'
+  link: 'https://www.transgrid.com.au/careers/summer-internship-program/'
+  check_hint: 'Read Key dates; when the round opens, look for an apply button instead of ''Express your interest''.'
+  last_checked: '2026-12-22'
+  notes: 'Paid, 12 weeks, November 2027 to February 2028, for penultimate-year students. Fields include Information Technology
+    and Cyber Security. The ''Express your interest'' button goes to Transgrid''s Prosple page.'
+  needs_human_check: 'Found on ACS Tech Careers on 22 Dec 2026. Transgrid''s page has the rule and the month, but no city; wait for
+    the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: page says "Expressions of interest now open" and "Application open: May 2027".'
+  coming_soon: waiting
+- company: KiwiRail
+  role: Internship Programme
+  category: engineering
+  country:
+  - NZ
+  locations:
+  - Not stated
+  expected_open: July 2027 (the page says "will open in July")
+  international: unknown
+  link: 'https://careers.kiwirail.co.nz/go/Internship/7882110/'
+  check_hint: 'The job list is under the programme text; no positions listed means no ad yet.'
+  last_checked: '2026-12-22'
+  notes: '12-week programme over the summer break. KiwiRail''s own page has no work-rights wording. Its Prosple ad asks for
+    citizens or residents of New Zealand, lists Auckland, Christchurch and Wellington, and accepts any field of study.'
+  needs_human_check: 'Found on ACS Tech Careers on 22 Dec 2026. KiwiRail''s page gives no year of study, city or work-rights
+    rule; wait for the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: page says "Applications for the Internship Programme will open in July"; no open positions.'
+  coming_soon: waiting
+- company: Rheinmetall
+  role: Summer Internship Program
+  category: engineering
+  country:
+  - AU
+  locations:
+  - Not stated
+  expected_open: Not announced
+  international: unknown
+  link: 'https://www.rheinmetall.com/en/career/careers-worldwide/australia/careers-worldwide-australia/graduates-interns'
+  check_hint: 'Read the Summer Internship Program section, then use ''All jobs in Australia'' and look for an internship ad.'
+  last_checked: '2026-12-22'
+  notes: 'Paid, November to February, for penultimate or final-year undergraduates. Fields include Software Engineering and
+    Cyber Security. A Prosple ad says most of its Defence projects need Australian citizenship; the company page has no such wording.'
+  needs_human_check: 'Found on ACS Tech Careers on 22 Dec 2026. The company page gives no dates, cities or work-rights rule; wait
+    for the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: page describes the program but has no dates or apply link.'
+  coming_soon: waiting
+- company: Alcoa
+  role: Vacation Student Program
+  category: engineering
+  country:
+  - AU
+  locations:
+  - Mine sites
+  - Portland
+  expected_open: Not announced
+  international: unknown
+  link: 'https://www.alcoa.com/careers/en/australia-talent-programs'
+  check_hint: 'Program page only, no job list; new ads appear on Alcoa''s Workday board, search ''vacation student'', location Australia.'
+  last_checked: '2026-12-22'
+  notes: '12-week, full-time summer program in Western Australia (Peel and Upper South West regions) and Portland, Victoria.
+    The page lists engineering, health and safety, environmental science, procurement and finance. Prosple also lists Information
+    Technology and Software Engineer roles, and says the ads take students from any year.'
+  needs_human_check: 'Found on ACS Tech Careers on 22 Dec 2026. The company page gives no dates, year of study or work-rights rule;
+    wait for the 2027/28 ads.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: page describes the 12-week program but has no dates or apply link.'
+  coming_soon: waiting
