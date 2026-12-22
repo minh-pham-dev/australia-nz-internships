@@ -589,3 +589,99 @@ pending:
   check_log:
   - '2026-12-22 rechecked in a browser: page describes the 12-week program but has no dates or apply link.'
   coming_soon: waiting
+- company: Boeing Australia
+  role: Summer Internship
+  category: engineering
+  country:
+  - AU
+  expected_open: First 2 weeks of July 2027
+  link: 'https://jobs.boeing.com/internships'
+  check_hint: 'Find Australia under Global Internship Cycle; applications are taken in the first 2 weeks of July.'
+  last_checked: '2026-12-22'
+  notes: 'The page gives the Australian program timeline as Nov/Dec to Aug.'
+  needs_human_check: 'The page gives no year of study or work-rights rule, and the old ads are gone; wait for the July 2027 ads.'
+  check_log:
+  - '2026-12-22 rechecked: Australia application period is "First 2 weeks in July", program timeline "Nov/Dec – Aug"; no intern ad read.'
+  coming_soon: waiting
+- company: CSIRO
+  role: Undergraduate Vacation Studentships
+  category: engineering
+  country:
+  - AU
+  expected_open: Around July 2027 (a 2026 ad was dated 13 Jul)
+  link: 'https://jobs.csiro.au/search/?q=studentship'
+  check_hint: 'Search already set to ''studentship''; no open positions means no ads yet.'
+  last_checked: '2026-12-22'
+  needs_human_check: 'The 2026/27 ads are closed and their text is gone, so the work-rights rule can''t be read; wait for the 2027/28 ads.'
+  check_log:
+  - '2026-12-22 rechecked: no open studentships; the closed ad pages only say "Applications for this role have closed."'
+  coming_soon: waiting
+- company: Origin Energy
+  role: Summer Student Internship Program
+  category: engineering
+  country:
+  - AU
+  expected_open: Around August 2027 (the 2026 ad was dated 24 Aug)
+  link: 'https://careers.originenergy.com.au/search/?q=summer'
+  check_hint: 'Search already set to ''summer''; no open positions means no ad yet.'
+  last_checked: '2026-12-22'
+  needs_human_check: 'The 2026/27 ad is closed and its text is gone, so the work-rights rule can''t be read; wait for the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked: no summer ads open; the 2026/27 ad no longer takes applications.'
+  coming_soon: waiting
+- company: William Buck
+  role: Vacationer Program (some offices)
+  category: consulting
+  country:
+  - AU
+  expected_open: July 2027
+  link: 'https://williambuck.com/careers/faqs/'
+  check_hint: 'The FAQ says vacationer applications typically open in July; the ads are on the careers page.'
+  last_checked: '2026-12-22'
+  notes: 'The FAQ says international candidates are considered in some offices. It is a general answer, not about the vacationer
+    program.'
+  needs_human_check: 'The FAQ doesn''t say which offices run the program or take international students; wait for the July 2027 ads.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: vacationer applications "typically open in July, with the program commencing early the following year"; no length or year of study.'
+  coming_soon: waiting
+- company: AECOM
+  role: Summer Internship Program
+  category: engineering
+  country:
+  - AU
+  - NZ
+  link: 'https://aecom.com/careers/graduates-and-early-careers/australia-new-zealand/'
+  check_hint: 'See Summer Internship Program; it can say ''Applications open'' when no ad is up, so follow Apply here to check.'
+  last_checked: '2026-12-22'
+  notes: '12-week, full-time paid internship, November to February.'
+  needs_human_check: 'The page gives no opening date, year of study or work-rights rule; wait for the 2027/28 ads.'
+  check_log:
+  - '2026-12-22 rechecked: the page says "Applications open" with no date, but no intern ad was found on AECOM''s job board.'
+  coming_soon: waiting
+- company: Barrenjoey
+  role: Corporate Finance Summer Internship Program
+  category: finance
+  country:
+  - AU
+  link: 'https://barrenjoey.com/about-us/careers/early-careers/'
+  check_hint: 'See Corporate Finance Summer Internship Program; it says when applications are closed.'
+  last_checked: '2026-12-22'
+  notes: '10-week program for penultimate year students, from any discipline.'
+  needs_human_check: 'The page gives no opening date, city or work-rights rule; wait for the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: applications are "now closed"; no dates or work-rights wording.'
+  coming_soon: waiting
+- company: Kearney
+  role: Summer Internship
+  category: consulting
+  country:
+  - AU
+  - NZ
+  link: 'https://www.kearney.com/careers/regional/anz'
+  check_hint: 'Program page only; follow the link to current opportunities and look for an Australian or New Zealand intern role.'
+  last_checked: '2026-12-22'
+  notes: 'The page says winter and summer internships are for students in the second and third year of undergraduate study.'
+  needs_human_check: 'The page gives no dates, length or work-rights rule; wait for the 2027/28 ad.'
+  check_log:
+  - '2026-12-22 rechecked in a browser: page offers "both winter and summer internship programmes", with no dates or work-rights wording.'
+  coming_soon: waiting
