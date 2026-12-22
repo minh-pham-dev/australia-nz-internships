@@ -82,7 +82,7 @@ class HeadlineCountTest(unittest.TestCase):
     """Item 20: the headline counts add up to the total, closed programs included."""
 
     def headline(self, listings) -> str:
-        return gen.build_section(listings).splitlines()[0]
+        return next(line for line in gen.build_section(listings).splitlines() if " program" in line and " open now" in line)
 
     @patch.object(gen, "today", return_value=date(2027, 3, 2))
     def test_closed_programs_are_counted(self, _today):
@@ -100,6 +100,36 @@ class HeadlineCountTest(unittest.TestCase):
         headline = self.headline([make_listing(company="A"), make_listing(company="B")])
         self.assertIn("**2 programs**: 0 open now, 2 not open yet.", headline)
         self.assertNotIn("closed", headline)
+
+
+class QuickAnswerTest(unittest.TestCase):
+    """The lines above the tables name who accepts international students and what is open."""
+
+    def test_only_yes_programs_are_named(self):
+        text = gen.build_quick_answer([make_listing(company="B Co", international="yes"),
+                                       make_listing(company="A Co", international="yes"),
+                                       make_listing(company="C Co", international="conditional")])[0]
+        self.assertTrue(text.endswith("[A Co](#program-a-co) · [B Co](#program-b-co)"), text)
+
+    def test_nothing_open_yet(self):
+        self.assertIn("**Open now:** none yet.", "\n".join(gen.build_quick_answer([make_listing(status="not_open")])))
+
+    def test_everything_closed_does_not_say_yet(self):
+        text = "\n".join(gen.build_quick_answer([make_listing(status="closed")]))
+        self.assertIn("**Open now:** none right now.", text)
+        self.assertNotIn("yet", text)
+
+
+class RowLayoutTest(unittest.TestCase):
+    def test_international_and_applications_come_right_after_company(self):
+        cells = make_listing().to_row().split(" | ")
+        self.assertEqual(len(cells), 6)
+        self.assertIn("<b>", cells[1])
+        self.assertIn("Not open yet", cells[2])
+
+    def test_duration_is_under_the_role_only_when_known(self):
+        self.assertIn("<sub>12 weeks</sub>", make_listing(duration="12 weeks").role_cell())
+        self.assertNotIn("Not stated", make_listing(duration="Not stated").role_cell())
 
 
 class PendingValidationTest(unittest.TestCase):

@@ -1,37 +1,12 @@
 # Australia & New Zealand Internships 2027/28: Domestic & International Students
 
-Summer internships and vacation programs in Australia and New Zealand for all students, with a column showing whether international students can apply. Covers tech, finance, consulting, engineering and more.
+Summer internships and vacation programs in Australia and New Zealand, and whether international students can apply. Covers tech, finance, consulting, engineering and more.
 
 <!-- UPDATED:START -->
 > [!NOTE]
 > **Last updated: 22 December 2026**<br>
 > New programs are added as their ads open.
 <!-- UPDATED:END -->
-
-Found a new program or a mistake? [Open an issue](../../issues/new/choose) or see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-- Most 2027/28 programs **haven't opened yet**. Each row shows when it's expected to open. Where there's an arrow, click it to see when last year's round opened.
-- Until then, the **"International students?"** column is based on **each program's most recent ad** (usually 2026/27). Each row says which round its ad was for.
-- Click it for a short explanation and a link to the ad. We update each row as soon as its 2027/28 ad comes out.
-
-## Why I made this
-
-I'm an international student studying computer science at Deakin University in Melbourne. When I started looking at internships, I kept reading through long ads only to find "Australian citizens and permanent residents only" near the bottom. Most job boards don't make this easy to see, so I started writing down which programs actually accept international students, with a link to where each rule is written. This list is the result. I'll keep it updated as the 2027/28 ads come out, and corrections are always welcome.
-
-## Legend
-
-| Applications (2027/28) | Meaning |
-|---|---|
-| 🟢 **Open now** | Applications are open. Shows how long ago the ad went up and when it closes. Open programs are listed first and named at the top of the list |
-| ⏳ Not open yet | Shows when it's expected to open |
-| 🔒 Closed | This year's round has closed |
-
-| International students? (most recent ad) | Meaning |
-|---|---|
-| ✅ Yes | The ad said international students could apply. Click to see any conditions |
-| ❌ No | Citizens and permanent residents only |
-| ⚠️ Depends | The ad didn't mention international students, but its rule depends on work rights, visa, office or role. Click to read |
-| ❓ Not stated | Not mentioned in the ad. Check with the employer before applying |
 
 ## Listings
 
@@ -118,10 +93,23 @@ I'm an international student studying computer science at Deakin University in M
 
 ## Important
 
+- The "International students?" answers come from **each program's most recent ad** (usually 2026/27). I replace them once I've checked the 2027/28 ad. Open an answer to see which round it's from.
 - Not affiliated with any employer or university.
 - Rules change every year. **Always read the official ad before applying.**
 - When a company has taken last year's ad down, the source link goes to an exact copy of it on another job board.
 - Nothing here is migration advice. Check your own visa conditions on [VEVO (Australia)](https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions) or with [Immigration New Zealand](https://www.immigration.govt.nz/).
+
+## How this list is checked
+
+I use Claude, an AI assistant, to open each company's page and compare it with the row. I approve the changes before they go live. Mistakes can still get through, so every answer links to its source and you can check it yourself.
+
+## Why I made this
+
+I'm an international student studying computer science at Deakin University in Melbourne. When I started looking at internships, I kept reading through long ads only to find "Australian citizens and permanent residents only" near the bottom. Most job boards don't make this easy to see, so I started writing down which programs actually accept international students, with a link to where each rule is written. This list is the result. I update it when I recheck the ads, and corrections are always welcome.
+
+## Found a mistake or a new program?
+
+[Open an issue](../../issues/new/choose) or see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 

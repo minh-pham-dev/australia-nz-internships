@@ -328,6 +328,11 @@ class Listing:
             return f"**[Register interest]({self.interest_link})**<br>{careers}"
         return careers
 
+    def role_cell(self) -> str:
+        """The role, with who can apply and how long it runs in small text under it."""
+        details = [self.study_year] + ([] if self.duration == "Not stated" else [self.duration])
+        return f"{self.role}<br>" + "<br>".join(f"<sub>{text}</sub>" for text in details)
+
     def to_row(self) -> str:
         flags = " / ".join(self.country)
         company = f"~~{self.company}~~" if self.effective_status == "closed" else f"**{self.company}**"
@@ -335,13 +340,13 @@ class Listing:
         company = f'<a name="{self.row_anchor}"></a>{company}'
         # study_year_detail (last round's exact dates) stays in the data but isn't shown:
         # it describes last year's cohort and would confuse people applying this year.
+        # The two cells people come for are right after the company: a phone only fits about three columns.
         cells = [
             company,
-            f"{self.role}<br><sub>{self.study_year}</sub>",
-            f"{flags}<br>{', '.join(self.locations)}",
-            self.duration,
-            self.round_cell(),
             self.eligibility_cell(),
+            self.round_cell(),
+            self.role_cell(),
+            f"{flags}<br>{', '.join(self.locations)}",
             self.links_cell(),
         ]
         # The checks reject | in text and links, so no cell can split the row.
@@ -433,35 +438,46 @@ def anchor(heading: str) -> str:
     return text.replace(" ", "-")
 
 
-def build_open_now(listings: list[Listing]) -> list[str]:
-    """One line under the counts naming the open programs, each linking to its row.
+def build_quick_answer(listings: list[Listing]) -> list[str]:
+    """The lines above the tables: who accepts international students, and what is open now.
 
-    Empty when nothing is open (the count line already says "0 open now").
+    Every name links to its row, where the conditions are.
     """
+    def links(items: list[Listing]) -> str:
+        return " · ".join(f"[{l.company}](#{l.row_anchor})" for l in items)
+
+    accepts = sorted((l for l in listings if l.international == "yes"), key=lambda l: l.company.lower())
     live = sorted((l for l in listings if l.effective_status == "open"), key=lambda l: l.posted, reverse=True)
-    if not live:
-        return []
-    links = " · ".join(f"[{l.company}](#{l.row_anchor})" for l in live)
-    return [f"**Open now:** {links}", ""]
+    lines = []
+    if accepts:
+        lines += [f"**Accept international students, with conditions:** {links(accepts)}", ""]
+    if live:
+        now = links(live)
+    elif any(l.effective_status == "not_open" for l in listings):
+        now = "none yet. Each row shows when it is expected to open."
+    else:  # every round has closed, so "yet" would be wrong
+        now = "none right now."
+    lines += [f"**Open now:** {now}", ""]
+    return lines
 
 
 def build_section(listings: list[Listing]) -> str:
     header = (
-        f"| Company | Role | Location | Duration | Applications ({CURRENT_ROUND}) | International students? | Links |\n"
-        "|---|---|---|---|---|---|---|"
+        f"| Company | International students? | Applications ({CURRENT_ROUND}) | Role | Location | Links |\n"
+        "|---|---|---|---|---|---|"
     )
     count = lambda status: sum(l.effective_status == status for l in listings)
     # The parts must add up to the total, so closed programs are counted too (only shown when there are some).
     closed = f", {count('closed')} closed" if count("closed") else ""
     lines = [
+        *build_quick_answer(listings),
         f"**{len(listings)} program{'' if len(listings) == 1 else 's'}**: {count('open')} open now, "
-        f"{count('not_open')} not open yet{closed}. "
-        # Rows can come from different rounds (each row names its own), so this says "latest ad", not a year.
-        f"In each program's latest ad, {sum(l.international == 'yes' for l in listings)} accepted international "
-        f"students and {sum(l.international == 'conditional' for l in listings)} more said it depends on "
-        f"work rights, visa or office.",
+        f"{count('not_open')} not open yet{closed}.",
         "",
-        *build_open_now(listings),
+        "**International students?** ✅ Yes, often with conditions · ❌ No, citizens and permanent residents only · "
+        "⚠️ Depends on your visa or work rights · ❓ Not stated in the ad. "
+        "**Click an answer** to see the rule and its source.",
+        "",
         "| Category | Programs |",
         "|---|---|",
     ]
@@ -577,7 +593,7 @@ def build_coming_soon(items: list[dict]) -> str:
         lines += ["**Waiting for new ads.** There's nothing current to check for these yet. "
                   f"They'll be added when their {CURRENT_ROUND} ads come out:", "", names("waiting"), ""]
     if names("adding"):
-        lines += ["**Adding soon.** We're checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).",
+        lines += ["**Adding soon.** I'm checking these now. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).",
                   "", names("adding")]
     return "\n".join(lines).strip()
 
