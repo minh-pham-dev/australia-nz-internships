@@ -819,3 +819,319 @@ listings:
 
     last_checked: "2026-12-22"
     notes: "Ad 'Expressions of Interest - WSP National Internships 2027', posted 15 Oct 2026: applications 'will open mid year'. Penultimate year is 'typically' expected, 'particularly for the coordinated summer undergraduate intake'. WSP NZ is listed separately."
+
+  - company: Woodside Energy
+    role: Summer Vacation Program
+    category: engineering
+    country: [AU]
+    locations: [Perth, Karratha]
+    careers_page: https://www.woodside.com/careers/graduates-and-students
+    study_year: Penultimate or final year
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2026/27"
+    international: "yes"
+    summary: "Yes, if you study and live in Australia and have unrestricted Australian work rights over the summer break."
+    sponsorship: unknown
+    eligibility: "You are eligible to apply to our Summer Vacation Program if you are: An Australian or New Zealand citizen or an Australian permanent resident. An international student currently studying and residing in Australia with unrestricted Australian working rights over the summer vacation period. Studying an Undergraduate, Honours, Post Graduate, Masters or PHD. In your penultimate (second to last) or final year of university."
+    source: https://www.woodside.com/careers/graduates-and-students
+    source_note: "Woodside careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The program page doesn't name a round; 2026/27 is when it was read. Perth-based, with a possible placement in Karratha. Accommodation and return travel are provided for students from outside Perth. A separate Indigenous program takes any year of study."
+
+  - company: Suncorp
+    role: Internship Program (mostly technology roles)
+    category: software
+    country: [AU]
+    locations: [Not stated]
+    careers_page: https://www.suncorpgroup.com.au/careers/graduates/vacation-program
+    study_year: Penultimate year
+    study_year_detail: "or graduating in 2027 (Summer 2026 round)"
+    duration: "Nov – Feb, with a 2-week break"
+
+    status: not_open
+    expected_open: "Aug 2027"
+
+    last_round: "2026/27"
+    international: conditional
+    summary: "You need full work rights in Australia. No visa sponsorship, and you must manage your own visa expiry."
+    other_requirements: "Studying at an Australian university, with at least a pass grade."
+    sponsorship: "no"
+    eligibility: "Full working rights* in Australia. … *Note: Suncorp does not sponsor visas for entry-level roles. If you are on a student/graduate visa, it is your responsibility to ensure you can continue to work at Suncorp beyond the visa expiry date."
+    source: https://www.suncorpgroup.com.au/careers/graduates/apply
+    source_note: "Suncorp careers site (eligibility for the Summer 2026 internship program)"
+
+    last_checked: "2026-12-22"
+    notes: "Needs a real browser. The note about student and graduate visas covers both the graduate and internship programs. Program page: 'Applications for Summer 2027/2028 will open August 2027.' Disciplines listed: Software Engineering, Computer Science/IT, Cyber Security, Business."
+
+  - company: Goldman Sachs
+    role: Summer Analyst Program
+    category: finance
+    country: [AU]
+    locations: [Sydney, Melbourne]
+    careers_page: https://www.goldmansachs.com/careers/students/programs-and-internships
+    study_year: Not stated
+    duration: "9–10 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2027/28"
+    international: unknown
+    summary: "The ads don't say whether international students can apply."
+    other_requirements: "Studying a bachelor's or graduate degree. You can apply to up to 4 business and location combinations a year."
+    sponsorship: unknown
+    eligibility: "(No citizenship, residency or work-rights wording in the ads. They only say the program is 'for students pursuing a bachelors / graduate degree'.)"
+    source: https://higher.gs.com/roles/189916
+    source_note: "Goldman Sachs careers site (Sydney engineering ad)"
+
+    last_checked: "2026-12-22"
+    notes: "Needs a real browser. The ads are titled '2028 | APEJ | Sydney/Melbourne … Summer Analyst'; reading that as the 2027/28 summer is our inference. An Apply button shows, but the page's own data says status SCHEDULED and applyActive false (22 Dec 2026), so this is listed as not open. Melbourne ad (wealth management): https://higher.gs.com/roles/189533."
+
+  - company: Santos
+    role: Summer Vacation Program
+    category: engineering
+    country: [AU]
+    locations: [Adelaide, Brisbane, Perth]
+    careers_page: https://www.santos.com/careers/early-career-pathways/
+    study_year: Penultimate year
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Apr 2027"
+
+    last_round: "2026/27"
+    international: unknown
+    summary: "The program page doesn't say whether international students can apply."
+    other_requirements: "An undergraduate engineering or geoscience degree in one of the fields Santos lists."
+    sponsorship: unknown
+    eligibility: "(No citizenship, residency or work-rights wording on the program page. It only asks for students 'currently in their penultimate year of undergraduate study' in engineering or geoscience.)"
+    source: https://www.santos.com/careers/early-career-pathways/
+    source_note: "Santos careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The program page doesn't name a round; it says applications 'will open in April'. The ad itself may add a work-rights rule, so read it when it opens. Fields: petroleum, chemical, mechanical, mechatronic, electrical, civil or environmental engineering; geology, geophysics or petrophysics."
+
+  - company: Snowy Hydro
+    role: Vacation Program
+    category: engineering
+    country: [AU]
+    locations: [Not stated]
+    careers_page: https://www.snowyhydro.com.au/entry-level-programs/
+    study_year: Any current university student
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2026/27"
+    international: unknown
+    summary: "The program page doesn't say whether international students can apply."
+    other_requirements: "Studying electrical, mechanical or civil engineering."
+    sponsorship: unknown
+    eligibility: "(No citizenship, residency or work-rights wording on the program page. It only says the program is for 'current university students' and lists 'Electrical, Mechanical & Civil Engineering disciplines'.)"
+    source: https://www.snowyhydro.com.au/entry-level-programs/
+    source_note: "Snowy Hydro careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The program page doesn't name a round. The ad itself may add a work-rights rule, so read it when it opens."
+
+  - company: VivCourt Trading
+    role: Summer Trading Internship
+    category: quant
+    country: [AU]
+    locations: [Sydney]
+    careers_page: https://www.vivcourt.com/careers/trading-internship/
+    study_year: Penultimate year
+    duration: "9 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2026/27"
+    international: "no"
+    summary: "Australian or New Zealand citizens and Australian permanent residents only. Visa holders can't apply."
+    sponsorship: "no"
+    eligibility: "Penultimate students with AU/NZ citizenship or Australian PR. Unfortunately, we cannot accept visa holders at this time."
+    source: https://www.vivcourt.com/careers/trading-internship/
+    source_note: "VivCourt careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The page doesn't name a round; it says applications are currently closed. The FAQ page has the same rule for internships; its 'Yes, for the right candidates' answer on visa sponsorship is about experienced roles."
+
+  - company: Cochlear
+    role: Summer Student Program
+    category: engineering
+    country: [AU]
+    locations: [Sydney]
+    careers_page: https://www.cochlear.com/au/en/corporate/careers/jobs-at-cochlear/graduates-and-students
+    study_year: Penultimate year
+    duration: "Late Nov – mid-Feb"
+
+    status: not_open
+    expected_open: "Mar 2027"
+
+    last_round: "2026/27"
+    international: "no"
+    summary: "Only Australian residents who can work permanently without sponsorship."
+    other_requirements: "Planning to work in industry rather than go on to postgraduate study."
+    sponsorship: "no"
+    eligibility: "Australian residents able to work permanently without sponsorship."
+    source: https://www.cochlear.com/au/en/corporate/careers/jobs-at-cochlear/graduates-and-students
+    source_note: "Cochlear careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The page doesn't name a round: 'Applications open in March for the following November program.' Interns find their own accommodation."
+
+  - company: Qantas
+    role: Engineering Internship Program
+    category: engineering
+    country: [AU]
+    locations: [Not stated]
+    careers_page: https://careers.qantas.com/career-programs/internships/
+    study_year: Third or fourth year
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "A few months before Dec 2027"
+
+    last_round: "2026/27"
+    international: "no"
+    summary: "Australian or New Zealand citizens and permanent residents only."
+    other_requirements: "A credit average in computer science, software or a listed engineering degree, and an ASIC background check."
+    sponsorship: unknown
+    eligibility: "Engineering Interns must: Must be in your third or fourth year of undergraduate study in the below disciplines Computer Science Software Engineering Mechatronic Aeronautical Mechanical Electrical Engineering Have a maintained credit average Have Australian/New Zealand citizenship or Permanent Residency"
+    source: https://careers.qantas.com/career-programs/internships/
+    source_note: "Qantas careers site (FAQ on the internships page)"
+
+    last_checked: "2026-12-22"
+    notes: "Needs a real browser. The FAQ says the program typically runs between December and March and is advertised a few months prior on Hatch and Qantas Careers; the same page also says it 'typically runs biannually'. Corporate interns (via Hatch) have the same citizenship rule."
+
+  - company: Chevron Australia
+    role: Summer Intern Program
+    category: engineering
+    country: [AU]
+    locations: [Not stated]
+    careers_page: https://australia.chevron.com/work-with-us/career-pathways
+    study_year: Any university student
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Mid-2027"
+
+    last_round: "2026/27"
+    last_round_dates: "Program runs November to February"
+    international: "no"
+    summary: "You need the right to live and work in Australia permanently, such as citizenship or permanent residency."
+    sponsorship: unknown
+    eligibility: "To be eligible for this program, you must be a university student with rights to permanently live and work in Australia, such as a permanent resident or citizen."
+    source: https://australia.chevron.com/work-with-us/career-pathways
+    source_note: "Chevron Australia careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The page says the 2026/27 program is closed and to watch for 'the 2027/28 program release mid-2027'. The separate Aboriginal and/or Torres Strait Islander cadetship has its own rules."
+
+  - company: Shell Australia
+    role: Assessed Internship
+    category: engineering
+    country: [AU]
+    locations: [Gladstone, Perth, Brisbane]
+    careers_page: https://www.shell.com.au/about-us/careers/students-and-graduates/assessed-internships.html
+    study_year: Penultimate year
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2026/27"
+    international: "no"
+    summary: "Australian or New Zealand citizens and permanent residents only."
+    other_requirements: "Willing to relocate. Technical roles: studying for a Master's, or a final-year Bachelor's planning one."
+    sponsorship: "no"
+    eligibility: "You must possess current Australian or New Zealand permanent residency (PR) or citizenship at the time of applying."
+    source: https://www.shell.com.au/about-us/careers/students-and-graduates/assessed-internships/who-we-are-looking-for.html
+    source_note: "Shell Australia careers site (who we are looking for)"
+
+    last_checked: "2026-12-22"
+    notes: "Needs a real browser. The page doesn't name a round (last updated 9 Dec 2025). Disciplines: accounting, commerce, finance, economics, all engineering, telecommunications, science and environment, law. The Master's rule for technical roles is in the main page's FAQ."
+
+  - company: Lendlease
+    role: Australia Undergraduate Program
+    category: engineering
+    country: [AU]
+    locations: [Not stated]
+    careers_page: https://www.lendlease.com/careers/graduate-program/undergraduates/
+    study_year: Penultimate year
+    duration: "12 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+    interest_link: https://lendlease.wd3.myworkdayjobs.com/LendleaseCareers/job/Sydney---CBD/Expressions-of-Interest---Graduates---Undergraduates_REQ-7065294
+
+    last_round: "2026/27"
+    last_round_dates: "Program runs November to February"
+    international: "no"
+    summary: "Australian or New Zealand citizens and permanent residents only."
+    other_requirements: "A degree on Lendlease's list (mostly construction and engineering), and full-time work from the program start."
+    sponsorship: unknown
+    eligibility: "At Lendlease we only accept applications if you are: an Australian or New Zealand Citizen or Permanent Resident. in your penultimate year of study and be able to commence full time work from Undergraduate program commencement date."
+    source: https://www.lendlease.com/careers/graduate-program/undergraduates/
+    source_note: "Lendlease careers site (program page)"
+
+    last_checked: "2026-12-22"
+    notes: "The page doesn't name a round; it says applications are closed. The expression-of-interest form (REQ-7065294) shows an end date of 28 Feb 2027: remove interest_link after that if it's gone."
+
+  - company: Sydney Water
+    role: Internship Program
+    category: engineering
+    country: [AU]
+    locations: [Sydney]
+    careers_page: https://www.sydneywater.com.au/about/careers/early-talent-programs.html
+    study_year: Final year
+    study_year_detail: "finishing the degree mid or late 2027"
+    duration: "11 weeks"
+
+    status: not_open
+    expected_open: "Not announced"
+
+    last_round: "2026/27"
+    last_round_dates: "30 Nov 2026 – 12 Feb 2027; interviews were in Oct 2026"
+    international: "no"
+    summary: "Only Australian citizens and permanent residents could apply."
+    other_requirements: "Available to work full time (38 hours a week) at any Sydney Water location."
+    sponsorship: unknown
+    eligibility: "To be eligible, you must: • Be an Australian Citizen or Permanent Resident. • Be in the final year of your university degree in 2027"
+    source: https://www.sydneywater.com.au/content/dam/sydneywater/job-description/Internship-FrequentlyAskedQuestions.pdf
+    source_note: "Sydney Water internship FAQ (PDF, 15 Sep 2026)"
+
+    last_checked: "2026-12-22"
+    notes: "Sydney Water calls this round the '2027 Sydney Water Internship Program'. High-performing interns may be extended for up to 12 months, part-time during semester."
+
+  - company: Pitcher Partners Melbourne
+    role: Spark Intern Program
+    category: consulting
+    country: [AU]
+    locations: [Melbourne]
+    careers_page: https://www.pitcher.com.au/careers/student-careers/melbourne-student-careers/
+    study_year: Penultimate year
+    study_year_detail: "graduating throughout 2028"
+    duration: "7 weeks"
+
+    status: not_open
+    expected_open: "Feb–Mar 2027"
+    interest_link: https://prosper.wd105.myworkdayjobs.com/Pitcher-Partners-Melbourne/job/Melbourne/Expressions-of-Interest--2027-2028-Spark-Intern-Program_JR100123
+
+    last_round: "2027/28"
+    international: "no"
+    summary: "International students can't apply for the Spark Intern Program."
+    sponsorship: unknown
+    eligibility: "Unfortunately international students are not eligible for our Spark Intern Program, or Ignite Graduate Program – Law Stream."
+    source: https://www.pitcher.com.au/careers/student-careers/melbourne-student-careers/
+    source_note: "Pitcher Partners careers site (Melbourne student careers FAQ)"
+
+    last_checked: "2026-12-22"
+    notes: "Runs November 2027 to January 2028 with a 3-week break. Accounting, commerce, finance or business degrees are 'advantageous', not required. Each Pitcher Partners office runs its own program, so this rule is for Melbourne only. The FAQ's conditions for international students are for the graduate program."
