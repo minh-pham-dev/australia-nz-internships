@@ -100,14 +100,14 @@ listings:
     status: not_open
     expected_open: "Not announced"
     interest_link: https://form.typeform.com/to/LwKvXYvQ
-    last_opened: "the ad was already up by mid-May 2026"
+    last_opened: "ad dated 1 Apr 2026, applications closed 1 May 2026"
 
     last_round: "2026/27"
     last_round_dates: "12-week remote-friendly program, early Dec 2026 – late Feb 2027"
     international: conditional
-    summary: "You needed full work rights in Australia or New Zealand. Canva didn't sponsor visas."
+    summary: "You needed to be based in Australia or NZ with full work rights. Canva didn't sponsor visas or relocate interns."
     sponsorship: "no"
-    eligibility: "for Intern roles at Canva, you’ll need full working rights in Australia or New Zealand … Please note that Canva will not be able to sponsor visas and relocate for Early Talent roles."
+    eligibility: "You are based in Australia or New Zealand and have working rights. Please note that Canva will not be able to sponsor visas and relocate for Early Talent roles. … for Intern roles at Canva, you’ll need full working rights in Australia or New Zealand"
     source: https://jobs.blackbird.vc/companies/canva/jobs/73009844-software-engineer-intern-frontend-backend-2026-27
     source_note: "copy on Blackbird's job board"
 
@@ -154,13 +154,13 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "International students could apply to selected teams, at any office except Canberra."
+    summary: "International students could apply to selected teams only, and not in Canberra. Cities may vary by team."
     eligibility: "Deloitte Australia* accepts interest from students who do not yet hold Australian permanent residence into select areas to augment our talent pools. … *All Australian offices except Canberra, where Australian citizenship is required."
     source: https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html
     source_note: "Deloitte careers site"
 
     last_checked: "2026-12-22"
-    notes: "Deloitte's vacation page (26 Nov 2026): 'To stay in touch and be the first to hear about new opportunities and when applications open, drop off your details!' Deloitte says it opens applications twice a year, in February/March and in July. Full-time, paid, in person at national offices. The international student page lists which business areas accept international students. On 7 Dec 2026 the page said: 'While our main application intake has closed, limited opportunities remain in Accounting & Audit.'"
+    notes: "Deloitte's vacation page (26 Nov 2026): 'To stay in touch and be the first to hear about new opportunities and when applications open, drop off your details!' Deloitte says it opens applications twice a year, in February/March and in July. Full-time, paid, in person at national offices. The international student page lists which business areas accept international students. On 22 Dec 2026 it named hiring cities team by team (Adelaide, Brisbane, Canberra, Darwin, Hobart, Perth) and didn't mention Sydney or Melbourne, but it mostly describes the Graduate Program, so check each vacation ad. On 7 Dec 2026 the page said: 'While our main application intake has closed, limited opportunities remain in Accounting & Audit.'"
 
   - company: PwC Australia
     role: Vacation Program
@@ -201,19 +201,19 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "Student (500) and graduate (485) visa holders could apply through an Expression of Interest. Places were limited."
-    eligibility: "Students holding the below visas will be required to submit an application via our Expression of Interest: Student Visa (Subclass 500), Temporary Graduate Visa (Subclass 485) … please note that opportunities for candidates on temporary visas are limited and may vary by office location, service line and business needs."
+    summary: "500/485 visas: by Expression of Interest, with a path to PR or long-term visa. FAQ also asks for full-time work rights."
+    eligibility: "To be eligible to apply, you will need to demonstrate that you have full time working rights within Australia at the time of your application. … Students holding the below visas will be required to submit an application via our Expression of Interest: Student Visa (Subclass 500), Temporary Graduate Visa (Subclass 485) … please note that opportunities for candidates on temporary visas are limited and may vary by office location, service line and business needs. … To be considered for employment, candidates must be able to demonstrate: Ongoing legal working rights in Australia; A pathway to permanent residency or another suitable long-term visa arrangement; The ability to maintain valid work rights throughout their employment. … Grant Thornton Australia does not sponsor students or graduates for residency purposes."
     source: https://www.grantthornton.com.au/careers/student-opportunities/faqs/
     source_note: "Grant Thornton careers FAQ"
 
     last_checked: "2026-12-22"
-    notes: "Working Holiday (417/462) visa holders weren't accepted. Expressions of interest are reviewed on a rolling basis. The 2027/28 expression-of-interest ad (22 Dec 2026) says applications 'will reopen in March 2027' and the program runs 'Over 4 to 8 weeks'. It also says international students must 'demonstrate that you have full time working rights within Australia at the time of your application'; recheck the student visa rule when applications open."
+    notes: "Working Holiday (417/462) visa holders weren't accepted. Expressions of interest are reviewed on a rolling basis. The 2027/28 expression-of-interest ad (22 Dec 2026) says applications 'will reopen in March 2027' and the program runs 'Over 4 to 8 weeks'. Both the ad and the FAQ ask for full time working rights when applying, but the FAQ also lets student visa (500) holders apply through an Expression of Interest; recheck this when applications open."
 
   - company: GHD
     role: Summer Internship Program
     category: engineering
     country: [NZ]
-    locations: [Auckland]
+    locations: [Auckland, Christchurch, Dunedin, Hamilton, Tauranga, Wellington]
     careers_page: https://www.ghd.com/en/careers
     study_year: Penultimate year
     duration: "3 months"
@@ -271,8 +271,8 @@ listings:
 
     last_round: "2026/27"
     international: "no"
-    summary: "Only Australian or New Zealand citizens and Australian or New Zealand permanent residents could apply."
-    eligibility: "You can apply to join the Vacationer Program in the penultimate year of your degree. You need to be an Australian or New Zealand citizen, or an Australian or New Zealand permanent resident."
+    summary: "AU/NZ citizens and permanent residents only. Core Consulting and most Canberra roles: Australian citizens only."
+    eligibility: "You can apply to join the Vacationer Program in the penultimate year of your degree. You need to be an Australian or New Zealand citizen, or an Australian or New Zealand permanent resident. … We only accept applications from Australian citizens for our Core Consulting service line in all locations. We only accept applications from Australian citizens for all service lines in our Canberra office (with the exception of Audit)."
     source: https://www.ey.com/en_au/careers/student-entry-level-programs
     source_note: "EY careers site (Vacationer Program → Requirements)"
 
@@ -437,9 +437,9 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "International students could apply if they'd have 3 years on a NZ Post Study Work visa."
-    other_requirements: "For the visa: at least 30 weeks of full-time study at a level 7 degree at a New Zealand university."
-    eligibility: "To be eligible, you must be a New Zealand Citizen or Australian Citizen, or a New Zealand or Australian Permanent Resident or an international student who meets our criteria. … You must have three years on your Post Study Work visa at the time of joining EY. In order to obtain a post graduate visa, you must have completed at least 30 weeks of fulltime study at a level 7 degree qualification at a New Zealand university."
+    summary: "International students had to live in NZ, study on site at a NZ uni and have a 3-year post-study visa when joining."
+    other_requirements: "International students: a level 7 degree or higher, with at least 30 weeks of full-time study at that level."
+    eligibility: "You must currently reside in New Zealand. You must be enrolled in a level 7-degree qualification or higher. These studies must be completed on site at a New Zealand university. You must have three years on your Post Study Work visa at the time of joining EY. In order to obtain a post graduate visa, you must have completed at least 30 weeks of fulltime study at a level 7 degree qualification at a New Zealand university. … To be eligible, you must be a New Zealand Citizen or Australian Citizen, or a New Zealand or Australian Permanent Resident or an international student who meets our criteria."
     source: https://www.ey.com/en_nz/careers/student-entry-level-programs
     source_note: "EY NZ careers site (International students)"
 
@@ -506,7 +506,7 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "International students could apply if they'd be eligible for a NZ work visa after finishing their studies."
+    summary: "International students needed to be eligible for a NZ work visa after studying, or already have ongoing NZ work rights."
     eligibility: "Yes, KPMG New Zealand welcomes applications from international students. However, you will need to meet the following criteria: You must be eligible to apply for a New Zealand Work Visa once finishing your studies, or already have the right to work ongoing in New Zealand."
     source: https://kpmg.com/nz/en/careers/faqs.html
     source_note: "KPMG NZ careers FAQ (Can I apply if I'm an international student studying in NZ?)"
@@ -528,14 +528,14 @@ listings:
 
     last_round: "2026/27"
     international: conditional
-    summary: "You needed the right to work in Australia or New Zealand."
-    other_requirements: "A Computer Science, Software Engineering or Engineering background with at least a Distinction average (HD preferred)."
+    summary: "The 2026/27 ad asked for the right to work in Australia or NZ. IMC's site now asks for Australian working rights."
+    other_requirements: "A CS, Software Engineering or Engineering background and a Distinction average (IMC's site now asks for HD)."
     eligibility: "Have the right to work in Australia or New Zealand."
     source: https://builtin.com/job/software-engineer-intern-2026-27/8371596
     source_note: "copy on Built In (2026/27 ad)"
 
     last_checked: "2026-12-22"
-    notes: "The 2026/27 ad also said 'An academic background in Computer Science, Software Engineering or Engineering, with a minimum Distinction average required; High Distinction preferred.' (the proof for other_requirements), 'Have commenced your penultimate year of study' and 'Must be able to start the internship in November 2026'. Hybrid, Sydney office. IMC's current internships page (https://www.imc.com/ap/careers/students-graduates/internships, 8 Dec 2026) is stricter: 'Requirements: High Distinction (or equivalent), Australian working rights, penultimate year of study' - probably the next round's rules; use it once a 2027/28 ad confirms them."
+    notes: "The 2026/27 ad also said 'An academic background in Computer Science, Software Engineering or Engineering, with a minimum Distinction average required; High Distinction preferred.' (the proof for other_requirements), 'Have commenced your penultimate year of study' and 'Must be able to start the internship in November 2026'. Hybrid, Sydney office. IMC's current internships page (https://www.imc.com/ap/careers/students-graduates/internships, 22 Dec 2026) is stricter: 'Requirements: High Distinction (or equivalent), Australian working rights, penultimate year of study' - probably the next round's rules; use it once a 2027/28 ad confirms them."
 
   - company: BDO
     role: Vacation Program
@@ -551,7 +551,7 @@ listings:
 
     last_round: "2026/27"
     international: "yes"
-    summary: "International students who can keep working in Australia (e.g. on a 485) could apply."
+    summary: "International students living in Australia, with work rights they can keep (i.e. a 485), could apply. No PR sponsorship."
     eligibility: "BDO welcome applications from international students who: currently reside in and have the right to work in Australia; have the intention and ability to maintain their right to work in Australia i.e., Temporary Graduate (Subclass 485). BDO will not sponsor students for the purposes of permanent residency."
     source: https://www.bdo.com.au/en-au/about/early-careers
     source_note: "BDO careers site (View eligibility criteria → International students)"
@@ -620,7 +620,7 @@ listings:
 
     last_round: "2026/27"
     international: conditional
-    summary: "You needed full working rights in the country you applied in, for the whole internship."
+    summary: "You needed, or had to be able to get, full working rights in that country for the whole internship."
     eligibility: "Full working rights in the country of application for the duration of the internship … Candidates are required to hold and/or eligible to obtain full working rights in the country to which they are applying."
     source: https://www.arup.com/careers/early-careers/internships/asia-pacific/
     source_note: "Arup careers site (Eligibility + FAQ)"
@@ -774,7 +774,7 @@ listings:
     country: [AU]
     locations: [Sydney, Melbourne, Brisbane]
     careers_page: https://careers.microsoft.com/v2/global/en/students
-    study_year: At least 1 semester left after
+    study_year: At least 1 semester left after the internship
     study_year_detail: "graduating Aug 2027 – Jul 2028"
     duration: "12 weeks"
 
@@ -786,7 +786,7 @@ listings:
     last_round_dates: "12 weeks full-time in the office, late Nov 2026 – Feb 2027"
     international: unknown
     summary: "The 2026/27 ads didn't say whether international students could apply."
-    other_requirements: "A Bachelor's or Master's in CS, Software Engineering or similar, and a year of object-oriented programming."
+    other_requirements: "A Bachelor's or Master's in CS, Software Engineering, Engineering or related, and a year of object-oriented programming."
     sponsorship: unknown
     eligibility: "(No citizenship, residency or work-rights wording in the 2026/27 ads. They asked for students 'who will graduate between August 2027 and July 2028' with 'at least 1 semester/term remaining following the completion of the internship'.)"
     source: https://jobs.anitab.org/companies/microsoft-2/jobs/90957764-software-engineering-intern-azure-core
