@@ -264,7 +264,8 @@ listings:
     duration: "Not stated"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "22 Feb 2027"
+    interest_link: https://globaleysurvey.ey.com/jfe/form/SV_d1neIMwRDudxAbA
 
     last_round: "2026/27"
     international: "no"
@@ -273,8 +274,8 @@ listings:
     source: https://www.ey.com/en_au/careers/student-entry-level-programs
     source_note: "EY careers site (Vacationer Program → Requirements)"
 
-    last_checked: "2026-12-14"
-    notes: "EY only accepts Australian citizens for Core Consulting (all locations) and for all service lines in Canberra except Audit."
+    last_checked: "2026-12-22"
+    notes: "EY only accepts Australian citizens for Core Consulting (all locations) and for all service lines in Canberra except Audit. EY's pre-registration form (22 Dec 2026) covers graduate, vacationer/intern and early careers roles and says: 'Applications launch: Australia: 22 February 2027, New Zealand: 1 March 2027'. Prosple shows the program as open since 14 Dec 2026, but EY's own apply page only offers pre-registration."
 
   - company: CommBank
     role: Summer Intern Program
@@ -330,13 +331,14 @@ listings:
     role: Summer Intern Program
     category: finance
     country: [AU]
-    locations: [Not stated]
+    locations: [Melbourne, Sydney, Brisbane]
     careers_page: https://www.anz.com.au/careers/career-programs/summer-internship/
     study_year: Penultimate year
     duration: "8–10 weeks"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "Jun–Jul 2027"
+    interest_link: https://careers.anz.com/job-invite/123497/
 
     last_round: "2026/27"
     international: "no"
@@ -345,8 +347,8 @@ listings:
     source: https://www.anz.com.au/careers/career-programs/summer-internship/
     source_note: "ANZ careers site (Am I eligible?)"
 
-    last_checked: "2026-12-14"
-    notes: "Length and focus depend on the stream. ANZ New Zealand runs a separate intern programme (anz.co.nz), not checked yet."
+    last_checked: "2026-12-22"
+    notes: "Length and focus depend on the stream. ANZ New Zealand has its own entry. ANZ's expression-of-interest ad (22 Dec 2026) gives the cities and says: 'We will be in touch with all candidates to then let you know once we formally open applications June/ July 2027.' It isn't the formal application and has no work-rights wording, so the 2026/27 rule stays."
 
   - company: Westpac
     role: Summer Intern Program (CIB and GTS)
@@ -372,16 +374,17 @@ listings:
     notes: "Corporate & Institutional Banking runs in Sydney and Melbourne; Global Transaction Services in Sydney. Students from all disciplines welcome for CIB."
 
   - company: ANZ New Zealand
-    role: Intern Programme
+    role: Intern Programme (Institutional Banking)
     category: finance
     country: [NZ]
-    locations: [Not stated]
+    locations: [Auckland]
     careers_page: https://www.anz.co.nz/careers/programmes/intern/
     study_year: Penultimate year
     duration: "8 weeks"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "Mar–Apr 2027"
+    interest_link: https://careers.anz.com/job-invite/123757/
 
     last_round: "2026/27"
     international: "no"
@@ -390,7 +393,8 @@ listings:
     source: https://www.anz.co.nz/careers/programmes/intern/
     source_note: "ANZ NZ careers site (Eligibility)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
+    notes: "ANZ's expression-of-interest ad (22 Dec 2026) is for the Institutional (business banking) programme in Auckland, November 2027 to February 2028 with a 3-week break. It says formal applications open in March/April 2027. It isn't the formal application and has no work-rights wording, so the 2026/27 rule stays. ANZ NZ's streams page says Auckland and Wellington, eight weeks."
 
   - company: ASB
     role: Summer Internship
@@ -425,7 +429,8 @@ listings:
     duration: "Not stated"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "1 Mar 2027"
+    interest_link: https://globaleysurvey.ey.com/jfe/form/SV_d1neIMwRDudxAbA
 
     last_round: "2026/27"
     international: "yes"
@@ -435,7 +440,8 @@ listings:
     source: https://www.ey.com/en_nz/careers/student-entry-level-programs
     source_note: "EY NZ careers site (International students)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
+    notes: "EY's pre-registration form (22 Dec 2026) is shared with EY Australia and says: 'Applications launch: Australia: 22 February 2027, New Zealand: 1 March 2027'. The register link on EY NZ's apply page is broken (it starts with ttps://), so we link to the working address."
 
   - company: PwC New Zealand
     role: Summer Internship Programme
