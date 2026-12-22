@@ -20,5 +20,4 @@ Rules for the YAML files in this folder. The field list is in the comment block 
 
 ## New round (once a year)
 
-When most programs' next round starts (e.g. 2028/29), change `CURRENT_ROUND` in `scripts/generate_readme.py`, then the year in the README title and intro, the `-- 2027/28 round --` labels at the top of `listings.yml` and the `coming_soon` description in `pending.yml`, the round named in `.claude/skills/internship-check/SKILL.md`, the `Applications (2027/28)` row in the README's
-legend table, and the `status` description in `mcp-server/server.py` (`search_listings`).
+When most programs' next round starts (e.g. 2028/29), change `CURRENT_ROUND` in `scripts/generate_readme.py`, then the year in the README title and intro, the `-- 2027/28 round --` labels at the top of `listings.yml` and the `coming_soon` description in `pending.yml`, the round named in `.claude/skills/internship-check/SKILL.md`, the round named under Important in the README, and the `status` description in `mcp-server/server.py` (`search_listings`).
