@@ -85,7 +85,7 @@ listings:
     source: https://jobs.accel.com/companies/atlassian/jobs/67873085-software-engineer-intern-2026-summer-australia
     source_note: "copy on Accel's job board"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
 
   - company: Canva
     role: Software Engineer Intern (Frontend / Backend)
@@ -111,7 +111,7 @@ listings:
     source: https://jobs.blackbird.vc/companies/canva/jobs/73009844-software-engineer-intern-frontend-backend-2026-27
     source_note: "copy on Blackbird's job board"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Canva's early-careers page (26 Nov 2026): 'Our roles are now closed ... We're taking expressions of interest for our upcoming programs.' The form is titled 'Early Talent @ Canva Expression of Interest for 2027 Programs'. Student visas give limited work rights during term, so 'full working rights' may rule them out. Ask Canva."
 
   - company: Macquarie Group
@@ -126,6 +126,7 @@ listings:
     status: not_open
     expected_open: "Not announced"
     last_opened: "opened 5 May 2026, closed 21 Jul (Melbourne & Perth) and 4 Aug 2026 (Sydney & Brisbane)"
+    interest_link: https://www.macquarie.com/au/en/careers/graduates-and-interns/talent-community.html
 
     last_round: "2026/27"
     last_round_dates: "Applications 5 May – 21 Jul 2026 (Melbourne & Perth) / 4 Aug 2026 (Sydney & Brisbane); program from Nov 2026"
@@ -136,7 +137,7 @@ listings:
     source: https://www.macquarie.com/au/en/careers/graduates-and-interns.html
     source_note: "Macquarie careers site"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
 
   - company: Deloitte
     role: Vacationer Program
@@ -158,7 +159,7 @@ listings:
     source: https://www.deloitte.com/au/en/careers/students/summer-vacation-program-careers.html
     source_note: "Deloitte careers site"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Deloitte's vacation page (26 Nov 2026): 'To stay in touch and be the first to hear about new opportunities and when applications open, drop off your details!' Deloitte says it opens applications twice a year, in February/March and in July. Full-time, paid, in person at national offices. The international student page lists which business areas accept international students. On 7 Dec 2026 the page said: 'While our main application intake has closed, limited opportunities remain in Accounting & Audit.'"
 
   - company: PwC Australia
@@ -181,7 +182,7 @@ listings:
     source: https://jobs-au.pwc.com/au/en/vacation-program
     source_note: "PwC careers site (FAQ: Who's eligible?)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "The page's document list also asks international students for a visa notice, which doesn't match the eligibility rule. The eligibility rule is clearer, so it's what we show."
 
   - company: Grant Thornton
@@ -191,11 +192,12 @@ listings:
     locations: [Multiple]
     careers_page: https://www.grantthornton.com.au/careers/student-opportunities/vacationer-program/
     study_year: Final or penultimate year
-    duration: "4–6 weeks"
+    duration: "4–8 weeks"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "Mar 2027"
     last_opened: "opened 20 Jul 2026, closed 14 Aug 2026"
+    interest_link: https://grantthorntonaus.wd105.myworkdayjobs.com/GTAEC/job/Melbourne-Victoria/Expression-of-Interest---2027-2028-Vacation-Program_JR100882
 
     last_round: "2026/27"
     international: "yes"
@@ -204,8 +206,8 @@ listings:
     source: https://www.grantthornton.com.au/careers/student-opportunities/faqs/
     source_note: "Grant Thornton careers FAQ"
 
-    last_checked: "2026-12-14"
-    notes: "Working Holiday (417/462) visa holders weren't accepted. Expressions of interest are reviewed on a rolling basis."
+    last_checked: "2026-12-22"
+    notes: "Working Holiday (417/462) visa holders weren't accepted. Expressions of interest are reviewed on a rolling basis. The 2027/28 expression-of-interest ad (22 Dec 2026) says applications 'will reopen in March 2027' and the program runs 'Over 4 to 8 weeks'. It also says international students must 'demonstrate that you have full time working rights within Australia at the time of your application'; recheck the student visa rule when applications open."
 
   - company: GHD
     role: Summer Internship Program
@@ -227,7 +229,7 @@ listings:
     source: https://builtin.com/job/ghd-summer-internship-program-2026-27-new-zealand/9492127
     source_note: "copy on Built In"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "GHD's graduate page says applicants need 'the appropriate work rights for the country', but that's a general rule, not the internship ad. Areas: engineering, science, project management, architecture."
 
   - company: KPMG
@@ -251,7 +253,7 @@ listings:
     source: https://kpmg.com/au/en/careers/graduates/faq.html
     source_note: "KPMG careers FAQ (Do I need to be an Australian resident to apply?)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "KPMG's vacation page (24 Nov 2026): 'Applications for KPMG's 2026/27 programs are now closed. Register your interest for the 2027/28 program.' The link goes to KPMG's early-careers talent community form (SmartRecruiters). The FAQ changed by 4 Dec 2026: it used to welcome international students with full-time work rights into the main intake. Rolling intake begins after the main intake closes, for new or unfilled roles. 14 locations nationally."
 
   - company: EY
@@ -299,7 +301,7 @@ listings:
     source: https://www.commbank.com.au/about-us/careers/graduate-intern-programs.html
     source_note: "CommBank careers site (Summer Intern Program + FAQ)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Roles across metro and regional Australia."
 
   - company: NAB
@@ -324,7 +326,7 @@ listings:
     source: https://www.nab.com.au/about-us/careers/early-careers/summer-intern-program
     source_note: "NAB careers site (Eligibility)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Eight paid weeks plus a two-week unpaid festive break. Cities depend on the stream (some Melbourne only)."
 
   - company: ANZ
@@ -361,6 +363,7 @@ listings:
 
     status: not_open
     expected_open: "Not announced"
+    interest_link: https://pages.westpac.com.au/registration-page
 
     last_round: "2026/27"
     last_round_dates: "early December to mid-February"
@@ -370,7 +373,7 @@ listings:
     source: https://www.westpac.com.au/about-westpac/careers/pathways/grad-program/summer-intern/
     source_note: "Westpac careers site (Eligibility and how to apply)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Corporate & Institutional Banking runs in Sydney and Melbourne; Global Transaction Services in Sydney. Students from all disciplines welcome for CIB."
 
   - company: ANZ New Zealand
@@ -416,7 +419,7 @@ listings:
     source: https://careers.asbgroup.co.nz/early-careers
     source_note: "ASB careers site (ASB Summer Internship)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Streams included Engineering Practice, Corporate Banking and Corporate & Business Banking Risk. Applications ask for a CV, cover letter, transcript and a photo."
 
   - company: EY New Zealand
@@ -463,7 +466,7 @@ listings:
     source: https://www.pwc.co.nz/careers/studentcareers/summer-internship-programme.html
     source_note: "PwC NZ careers site (Eligibility)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "On 18 Nov 2026 the page said 'Applications for our Summer Internship programme are now open', but PwC NZ's student job search showed no intern listings. Still the same on 4 Dec 2026. By 14 Dec 2026 that line was gone and the job search still showed no results."
 
   - company: Deloitte New Zealand
@@ -485,8 +488,8 @@ listings:
     source: https://www.deloitte.com/nz/en/careers/students/frequently-asked-questions.html
     source_note: "Deloitte NZ careers FAQ (I'm an international student…)"
 
-    last_checked: "2026-12-14"
-    notes: "Deloitte NZ's intern job board said internships for summer 2026/2027 are closed."
+    last_checked: "2026-12-22"
+    notes: "Deloitte NZ's intern job board said internships for summer 2026/2027 are closed. The same FAQ also says 'Our summer internships are open to all students who have the right to work in New Zealand' (22 Dec 2026), which doesn't match the eligibility rule. The eligibility rule is clearer, so it's what we show."
 
   - company: KPMG New Zealand
     role: Summer Internship
@@ -498,7 +501,7 @@ listings:
     duration: "12 weeks"
 
     status: not_open
-    expected_open: "Not announced"
+    expected_open: "Mar–Apr or Jul–Aug (KPMG's yearly campaigns)"
     last_opened: "applications closed 27 Mar 2026"
 
     last_round: "2026/27"
@@ -508,8 +511,8 @@ listings:
     source: https://kpmg.com/nz/en/careers/faqs.html
     source_note: "KPMG NZ careers FAQ (Can I apply if I'm an international student studying in NZ?)"
 
-    last_checked: "2026-12-14"
-    notes: "Runs November to February. You need to provide a copy of your visa when applying."
+    last_checked: "2026-12-22"
+    notes: "Runs November to February. You need to provide a copy of your visa when applying. KPMG NZ's careers FAQ (22 Dec 2026): 'We have two main campaigns: March-April and July-August each year'. It doesn't say which one the 2027/28 internships are in; last round's closed on 27 Mar 2026."
 
   - company: IMC Trading
     role: Software Engineer Intern
@@ -531,7 +534,7 @@ listings:
     source: https://builtin.com/job/software-engineer-intern-2026-27/8371596
     source_note: "copy on Built In (2026/27 ad)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "The 2026/27 ad also said 'An academic background in Computer Science, Software Engineering or Engineering, with a minimum Distinction average required; High Distinction preferred.' (the proof for other_requirements), 'Have commenced your penultimate year of study' and 'Must be able to start the internship in November 2026'. Hybrid, Sydney office. IMC's current internships page (https://www.imc.com/ap/careers/students-graduates/internships, 8 Dec 2026) is stricter: 'Requirements: High Distinction (or equivalent), Australian working rights, penultimate year of study' - probably the next round's rules; use it once a 2027/28 ad confirms them."
 
   - company: BDO
@@ -553,7 +556,7 @@ listings:
     source: https://www.bdo.com.au/en-au/about/early-careers
     source_note: "BDO careers site (View eligibility criteria → International students)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Page said 'Applications for our Undergraduate, Graduate and Vacation programs are now open'. The only live vacation ad on 18 Nov 2026 (Workday JR102574) was Canberra, January 2027, 4 weeks, 'An Australian Citizen'. Studying a degree that suits the service line."
 
   - company: Airwallex
@@ -576,7 +579,7 @@ listings:
     source: https://builtin.com/job/2026-27-software-engineering-intern-program/8659546
     source_note: "copy on Built In (2026/27 ad)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Ad: 12 weeks over the summer break (late Nov to mid-Feb), at least 3 days a week in the office; penultimate or final year of a Bachelor's or Master's, or any stage of a PhD, in CS, Software Engineering or equivalent."
 
   - company: Aurecon
@@ -600,7 +603,7 @@ listings:
     source: https://www.aurecongroup.com/careers/early-careers/intern-programme
     source_note: "Aurecon careers site (eligibility + FAQ)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Aurecon's page (26 Nov 2026): 'Applications for our 2026/27 Summer Internship Program are now closed! Register your interest below for our 2027/28 Summer Internship Program.' (The form's own title still says 2026/27.) Runs mid-November to mid-February. You should be studying a Bachelor's or Master's related to the role. A register-your-interest form for 2027/28 is on the page."
 
   - company: Arup
@@ -622,7 +625,7 @@ listings:
     source: https://www.arup.com/careers/early-careers/internships/asia-pacific/
     source_note: "Arup careers site (Eligibility + FAQ)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
 
   - company: Rio Tinto
     role: Intern Program
@@ -644,7 +647,7 @@ listings:
     source: https://www.riotinto.com/en/careers/graduates-interns
     source_note: "Rio Tinto careers site (FAQ)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Rio Tinto's graduate program (not the internship) explicitly accepts citizens, permanent residents, student or postgraduate work visa holders."
 
   - company: Beca
@@ -666,7 +669,7 @@ listings:
     source: https://www.beca.com/join-our-team/internships
     source_note: "Beca careers site (FAQ)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Beca says 'Applications for 2027/2028 Internships will open in mid-2027'. Starts mid-November, finishes mid-February."
 
   - company: BHP
@@ -689,7 +692,7 @@ listings:
     source: https://www.bhp.com/careers/graduate-student-programs/australia
     source_note: "BHP careers site"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Can be FIFO or residential, at sites in WA, Queensland (BMA) and SA, or offices in Perth, Brisbane and Adelaide. Applications open at different times by location and discipline."
 
   - company: McKinsey
@@ -713,7 +716,7 @@ listings:
     source: https://www.mckinsey.com/au/careers/womens-internship-and-scholarship
     source_note: "McKinsey ANZ careers site"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Page still says applications are 'now open' but the deadline given is 15 June 2026. A few interns also get a $20,000 scholarship. Can lead to a business analyst offer."
 
   - company: WSP New Zealand
@@ -737,7 +740,7 @@ listings:
     source: https://www.wsp.com/en-nz/careers/summer-interns
     source_note: "WSP NZ careers site (FAQs)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Applications go through WSP's Early Access Pathway, which 'typically opens mid-March to July'. Only roles not filled through it are advertised. Needs CV and transcripts."
 
   - company: Optiver
@@ -789,7 +792,7 @@ listings:
     source: https://jobs.anitab.org/companies/microsoft-2/jobs/90957764-software-engineering-intern-azure-core
     source_note: "copy on AnitaB.org's job board (Azure Core ad)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "The Clipchamp ad (careers.outforundergrad.org/companies/microsoft-2/jobs/90957765) has the same program text. Microsoft's job search moved to apply.careers.microsoft.com in late 2026; the students page (careers_page) still loads (8 Dec 2026)."
 
   - company: WSP Australia
@@ -814,5 +817,5 @@ listings:
     source: https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/97563
     source_note: "WSP's expression-of-interest ad (WSP careers site)"
 
-    last_checked: "2026-12-14"
+    last_checked: "2026-12-22"
     notes: "Ad 'Expressions of Interest - WSP National Internships 2027', posted 15 Oct 2026: applications 'will open mid year'. Penultimate year is 'typically' expected, 'particularly for the coordinated summer undergraduate intake'. WSP NZ is listed separately."

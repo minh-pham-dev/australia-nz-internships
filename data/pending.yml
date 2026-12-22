@@ -44,7 +44,7 @@ pending:
     you. However, if your visa does not fit the criteria of the role you have applied for, we cannot legally employ you.
   link: https://careers.fonterra.com/careers/Internship-Opportunities
   check_hint: 'Shows register-interest buttons until the new round opens; look for live intern roles with an apply button.'
-  last_checked: '2026-12-14'
+  last_checked: '2026-12-22'
   notes: The eligibility wording is from Fonterra's general careers FAQ, not the internship ad; it was checked word for
     word there (no FAQ URL was saved). Until late 2026 the internships page said internships run mid-November to
     mid-February; that wording was gone by 4 Dec 2026. Register interest on the internships page.
@@ -57,22 +57,29 @@ pending:
     internships, still with no length, year of study or work rights; "mid-November to mid-February" is no longer on it.'
   - '2026-12-04 decided: keep waiting for the 2027 ad rather than publish with ''Not stated'' fields.'
   - '2026-12-14 rechecked in a browser: still register-interest buttons only ("Applications will reopen later this year"); a new Research & Development stream "runs for up to 14 weeks over the summer". Still no year of study or work rights.'
+  - '2026-12-22 rechecked in a browser: no live intern ad; the internships page still has only a register-interest button.'
   coming_soon: waiting
 - company: Xero
   role: Summer Internship (Engineering)
   category: software
   country:
+  - AU
   - NZ
   locations:
-  - Multiple
-  international: unknown
+  - Auckland
+  - Melbourne
+  - Sydney
+  expected_open: Feb–Mar 2027 (applications for its relaunched early-careers program)
+  international: conditional
   sponsorship: unknown
+  eligibility: We'll need you to be located in the region you apply with relevant working rights.
+  source: 'https://docs.google.com/forms/d/1w45g6pnGqAIH2NRh4f1RzGAxcjea0JgEZ3ZOmoMmSfc/viewform'
   link: https://careers.xero.com/early-careers/
   check_hint: 'Early careers page; look for a Summer Internship (Engineering) ad with an apply button.'
-  last_checked: '2026-12-14'
-  notes: 3-month full-time fixed-term contract for penultimate-year students. No eligibility quote yet - Xero's early
-    careers page doesn't state work rights, and Prosple's work-rights tags on past ads are Prosple's, not Xero's words
-    (details in check_log).
+  last_checked: '2026-12-22'
+  notes: 3-month full-time fixed-term contract for penultimate-year students. The eligibility wording is from Xero's
+    expression-of-interest form (linked from its early careers page), not an ad; the page itself doesn't state work rights.
+    Prosple's work-rights tags on past ads are Prosple's, not Xero's words (details in check_log).
   needs_human_check: 'Checked by hand 18 Nov 2026: careers.xero.com/early-careers describes a 3-month full-time fixed-term summer
     internship (engineering) for penultimate-year students, but states no work-rights rules anywhere on the page. Skipped for
     now; could be added as ❓ Not stated.'
@@ -83,6 +90,7 @@ pending:
   - '2026-12-04 rechecked: same page, no work-rights wording, no live ad.'
   - '2026-12-04 decided: moved from adding to waiting; add it once a 2027/28 ad states work rights.'
   - '2026-12-14 rechecked: no live ad; the page still describes the 3-month penultimate-year internship with no work-rights wording.'
+  - '2026-12-22 rechecked in a browser: no live ad. New: the page says "We''re opening applications in February/March 2027, so check back in January", and links a Google Form covering the summer internship in Auckland, Melbourne and Sydney ("located in the region you apply with relevant working rights").'
   coming_soon: waiting
 - company: Google
   role: Software Engineering Intern (Sydney)
@@ -96,6 +104,7 @@ pending:
   - '2026-12-01 rechecked: Google Careers shows no intern ads in Australia. 2027 intern ads found are for other countries.'
   - '2026-12-04 rechecked in a browser: Google Careers search (intern, Australia) shows "No results".'
   - '2026-12-14 rechecked in a browser: Google Careers search (intern, Australia) shows "No results".'
+  - '2026-12-22 rechecked in a browser: Google Careers search (intern, Australia) shows "0 jobs matched".'
   coming_soon: waiting
 - company: Amazon
   role: Software Dev Engineer Intern (Sydney)
@@ -109,6 +118,7 @@ pending:
   - '2026-12-01 rechecked: no Sydney SDE intern ad on amazon.jobs. Two live 2027 Applied Science Intern ads in Melbourne are
     PhD-only (not this program).'
   - '2026-12-14 rechecked in a browser: amazon.jobs now redirects to atoz.amazon; 358 Australian jobs, Student Programs "Internship (0)".'
+  - '2026-12-22 rechecked in a browser: the saved search (intern, Australia) shows "0 results".'
   coming_soon: waiting
 - company: SafetyCulture
   role: Software Engineering Internship (Sydney)
@@ -125,6 +135,7 @@ pending:
   - '2026-12-07 rechecked: safetyculture.com/careers now redirects to mitti.com/careers ("Mitti (by SafetyCulture)"), which
     mentions no internship.'
   - '2026-12-14 rechecked: the Mitti job board (Ashby) lists 19 jobs, 3 in Australia, no internship.'
+  - '2026-12-22 rechecked: Mitti''s Ashby board lists 16 jobs, 5 in Sydney, no internship.'
   source: https://jobs.blackbird.vc/companies/safetyculture-2-d0ff86a5-3d05-4aa1-a51f-a3a13f7b2cf7/jobs/47059375-software-engineering-internship-summer-2025-2026-expression-of-interest
   coming_soon: waiting
 - company: Telstra
@@ -166,6 +177,7 @@ pending:
   - '2026-12-01 rechecked: careers site blocks automated checks; no 2027/28 ad found by search.'
   - '2026-12-04 rechecked in a browser: nab.eightfold.ai shows 0 jobs for "intern" or "summer" in New Zealand.'
   - '2026-12-14 rechecked in a browser: nab.eightfold.ai shows 0 jobs for "intern" and for "summer".'
+  - '2026-12-22 rechecked in a browser: nab.eightfold.ai shows 0 jobs for "intern" and for "summer".'
   coming_soon: waiting
 - company: Culture Amp
   category: software
@@ -176,6 +188,7 @@ pending:
   check_log:
   - '2026-12-01 rechecked: no ANZ intern ads on its Greenhouse board.'
   - '2026-12-14 rechecked: its Greenhouse board lists 18 jobs, no intern roles.'
+  - '2026-12-22 rechecked: its Greenhouse board lists 21 jobs, no intern roles.'
 - company: REA Group
   category: software
   link: 'https://www.rea-group.com/careers/jobs/'
@@ -216,6 +229,7 @@ pending:
   check_log:
   - '2026-12-01 rechecked: no ANZ intern ads on its Greenhouse board.'
   - '2026-12-14 rechecked: its Greenhouse board lists 186 jobs (43 in Australia), no Australian intern roles.'
+  - '2026-12-22 rechecked: its Greenhouse board lists 174 jobs; the only intern roles are in Canada and the US.'
 - company: Rokt
   category: software
   link: 'https://www.rokt.com/company/careers'
@@ -247,6 +261,7 @@ pending:
   check_log:
   - '2026-12-01 rechecked: careers site blocks automated checks; nothing found by search.'
   - '2026-12-14 rechecked in a browser: the careers site lists 6 openings, none for students.'
+  - '2026-12-22 rechecked in a browser: the careers site lists 1 opening, not for students.'
 - company: Akuna Capital
   category: quant
   link: 'https://akunacapital.com/careers/?experience=Internships'
@@ -257,6 +272,7 @@ pending:
   check_log:
   - '2026-12-01 rechecked: no ANZ intern ads on its Greenhouse board.'
   - '2026-12-14 rechecked: its Greenhouse board lists 32 jobs (4 in Australia); the intern roles are in Chicago only.'
+  - '2026-12-22 rechecked: its Greenhouse board lists 32 jobs; the only intern role is in Chicago.'
 - company: Citadel Securities
   category: quant
   link: 'https://www.citadelsecurities.com/careers/internships/'
@@ -269,6 +285,7 @@ pending:
     has no work-rights wording. GradConnection links now redirect to SEEK.'
   - '2026-12-04 rechecked in a browser: EOI page still 404; the Internships page doesn''t mention Sydney or Australia.'
   - '2026-12-14 rechecked in a browser: page 2 of the internship job list shows "Quantitative Research Analyst Intern – BS/MS (Australia)" and "Quantitative Research - PhD Intern (Australia)" in Sydney. The BS/MS ad''s page data says posted 2026-02-10; it gives no dates or work-rights wording.'
+  - '2026-12-22 rechecked in a browser: the "Quantitative Research Analyst Intern – BS/MS (Australia)" ad is still up in Sydney, still posted 2026-02-10. Only the first page of the job list could be read.'
 - company: Jane Street
   category: quant
   link: 'https://www.janestreet.com/join-jane-street/internships/'
@@ -291,6 +308,7 @@ pending:
   - '2026-12-04 rechecked in a browser: the Workday board (rsmaus.wd105.myworkdayjobs.com/RSMCareers) had 85 roles, none intern,
     vacation or student.'
   - '2026-12-14 rechecked in a browser: the Workday board had 88 roles, none intern, vacation or student (two Sydney graduate roles).'
+  - '2026-12-22 rechecked: the Workday board has 91 roles, none intern, vacation or student (three Sydney graduate roles and one Wagga Wagga cadet/undergraduate/graduate role).'
 - company: BCG
   category: consulting
   coming_soon: waiting
@@ -302,6 +320,7 @@ pending:
     must be of Aboriginal, Torres Strait Islands, Māori or Pacific Island origin and an Australian citizen or PR, or an NZ citizen).
     Page says applications "will open soon". Moved from hidden to waiting on 4 Dec 2026.'
   - '2026-12-14 rechecked: the page still says applications "will open soon"; no apply link.'
+  - '2026-12-22 rechecked: the page still says applications "will open soon"; no apply link.'
 - company: Bain
   category: consulting
   link: 'https://www.bain.com/careers/'
@@ -320,6 +339,7 @@ pending:
   - '2026-12-01 rechecked: nothing new found.'
   - '2026-12-04 rechecked in a browser: the careers.jacobs.com intern search lists about 60 ads, none in Australia or New Zealand.'
   - '2026-12-14 rechecked in a browser: the intern search lists about 176 intern ads, none in Australia or New Zealand.'
+  - '2026-12-22 rechecked in a browser: all 961 results for "intern" read; the few in Australia or New Zealand are experienced roles, none an internship.'
 - company: Fisher & Paykel Healthcare
   category: engineering
   coming_soon: waiting
@@ -333,6 +353,7 @@ pending:
   - '2026-12-04 rechecked: the interns page says "Internship applications for this summer have closed, and will be opened again
     in July 2027." The 2026/27 programme ran 23 Nov 2026 – 26 Feb 2027. No work-rights wording.'
   - '2026-12-14 rechecked: no new ad; the interns page still says applications "will be opened again in July 2027".'
+  - '2026-12-22 rechecked: no new ad; the interns page still says applications "will be opened again in July 2027".'
 - company: Spark NZ
   category: business
   link: 'https://careers.sparknz.co.nz/careers/SearchJobs'
@@ -363,6 +384,7 @@ pending:
   check_log:
   - '2026-12-01 rechecked: only the 2025/26 Prosple copy (work rights there are Prosple tags, not Fletcher''s words).'
   - '2026-12-14 rechecked in a browser: 41 vacancies across 7 pages, none for interns or students.'
+  - '2026-12-22 rechecked in a browser: 7 pages of vacancies, none for interns or students.'
 - company: Rocket Lab
   role: Engineering Intern (e.g. Ground Systems, Supplier Quality)
   category: engineering
@@ -375,12 +397,13 @@ pending:
   eligibility: 'FOR CANDIDATES SEEKING TO WORK IN NEW ZEALAND OFFICES ONLY: For security reasons, background checks will be undertaken prior to any employment offers being made to an applicant. These checks will include nationality checks as it is a requirement of this position that you be eligible to access equipment and data regulated by the United States'' International Traffic in Arms Regulations. Under these Regulations, you may be ineligible for this role if you do not hold citizenship of Australia, Japan, New Zealand, Switzerland, the European Union, or a country that is part of NATO, or if you hold ineligible dual citizenship or nationality.'
   link: 'https://job-boards.greenhouse.io/rocketlab?keyword=intern'
   check_hint: 'Greenhouse board; scan intern titles for Auckland or New Zealand (most intern roles are in the US or Canada).'
-  last_checked: '2026-12-14'
+  last_checked: '2026-12-22'
   notes: 'The rule is about nationality (US ITAR export rules), not visa type; the eligibility wording was copied word for word from the 2026/27 Ground Systems Engineering Intern ad before it closed. The ads also asked for a cover letter and an engineering or related degree. Started November 2026.'
   needs_human_check: 'Moved from listings.yml on 14 Dec 2026: both 2026/27 NZ intern ads (Supplier Quality, Ground Systems) are taken down, so the eligibility quote can no longer be read. Re-add when a 2027/28 NZ intern ad appears.'
   check_log:
   - '2026-12-14 rechecked in a browser: the Ground Systems Engineering Intern ad now says "The job you are looking for is no longer open."; the board''s 40 intern roles are all in the US or Canada.'
   - '2026-12-14 decided: moved from listings.yml to Coming soon (waiting) because the source ad is gone.'
+  - '2026-12-22 rechecked: its Greenhouse board lists 570 jobs, 35 with "intern" in the title, none in New Zealand.'
   coming_soon: waiting
 - company: AEMO
   role: Internship Program (Engineering, Analytics, IT and Digital)
@@ -395,7 +418,7 @@ pending:
   source: 'https://www.aemo.com.au/about/careers/internships'
   link: 'https://www.aemo.com.au/about/careers/internships'
   check_hint: 'Read the Eligibility list; the ''Apply here'' button leads to the 2027/28 expression-of-interest form on Greenhouse.'
-  last_checked: '2026-12-16'
+  last_checked: '2026-12-22'
   notes: 'Paid part-time (1-3 days a week) and full-time summer internships, filled from a 12-month talent pool. Open to
     2nd year to final year students, undergraduate and postgraduate. Offices in Brisbane, Sydney, Melbourne, Adelaide,
     Hobart and Perth. The EOI ad (https://job-boards.greenhouse.io/australianenergymarketoperator/jobs/4414221009) has
@@ -405,6 +428,7 @@ pending:
   check_log:
   - '2026-12-16 rechecked in a browser: internships page shows the eligibility list and an ''AEMO Internships 2027/28 Apply here''
     link to the Greenhouse EOI form. The Greenhouse link Duet saved (jobs/4224163009) now redirects to an error page.'
+  - '2026-12-22 rechecked in a browser: same eligibility list, and the ''AEMO Internships 2027/28 Apply here'' link still goes to the Greenhouse EOI form.'
   coming_soon: adding
 - company: nbn
   role: Summer Internship Program
@@ -441,7 +465,7 @@ pending:
   source: 'https://builtin.com/job/2026-2027-serato-internships-software-engineers/9425194'
   link: 'https://serato-limited.breezy.hr/'
   check_hint: 'Serato''s own job board (linked from serato.com/careers); look for an internship or software engineering opening.'
-  last_checked: '2026-12-16'
+  last_checked: '2026-12-22'
   notes: 'The eligibility wording is from a copy of the 2026/27 ad on Built In, which says the job was removed on 18 Jun 2026.
     Summer internship (Dec to Feb), in-office at the Auckland CBD head office.'
   needs_human_check: 'Found by the weekly Duet leads search on 16 Dec 2026. The only readable ad is a removed 2026/27 copy on
@@ -449,6 +473,7 @@ pending:
   check_log:
   - '2026-12-16 rechecked in a browser: Serato''s board lists only expressions of interest (Design, Insights, Marketing, Product,
     Support); no engineering or internship opening.'
+  - '2026-12-22 rechecked: Serato''s board still lists only expressions of interest (Design, Insights, Marketing, Product, Support).'
   coming_soon: waiting
 - company: Kami
   role: Internship Programme (Auckland)
@@ -463,7 +488,7 @@ pending:
   source: 'https://www.kamiapp.com/careers/student-talent/2026-summer-intership-programme/'
   link: 'https://ats.rippling.com/kami/jobs'
   check_hint: 'Kami''s own job board (also shown on kamiapp.com/careers); look for a 2027 internship role.'
-  last_checked: '2026-12-20'
+  last_checked: '2026-12-22'
   notes: '13 weeks, full-time and paid; the 2026 round ran 9 Nov 2026 to 12 Feb 2027. Also needs: availability full-time
     November to February, and studying a relevant degree or graduated in the last 12 months. Hybrid at the Auckland office.
     The 2026 page says a 2027 programme will follow and points to Kami''s Student Talent Community
@@ -474,6 +499,7 @@ pending:
   check_log:
   - '2026-12-20 rechecked in a browser: the 2026 programme page says "APPLICATIONS CLOSED" and shows the eligibility list; Kami''s
     job board lists 6 roles, none an internship.'
+  - '2026-12-22 rechecked in a browser: Kami''s job board lists 6 roles, none an internship.'
   coming_soon: waiting
 - company: Transgrid
   role: Summer Internship Program
