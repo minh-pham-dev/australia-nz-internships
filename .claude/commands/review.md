@@ -11,6 +11,7 @@ in `.claude/CLAUDE.md`.
    - the `eligibility` quote and `source`: you can't open web pages here, so write
      "Source not opened: check by hand" for this item. Never mark it as passed.
    - `summary` is 120 characters or fewer and adds nothing the quote doesn't say
+   - every condition in the `eligibility` quote that could stop a student applying is in `summary` or `other_requirements`
    - `international` matches the quote, using the definitions at the top of `data/listings.yml`
    - `last_checked` is today's date
 3. For each added or changed entry in `data/pending.yml`, check:
