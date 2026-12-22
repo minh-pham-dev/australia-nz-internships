@@ -153,6 +153,7 @@ pending:
     Program.'
   - '2026-12-14 rechecked: students page still lists only the Graduate Program and First Nations program; the career-start-internship
     page still covers only the 2025 Edge Program.'
+  - '2026-12-22 rechecked: students page still lists only the Graduate Program and First Nations program; the career-start-internship page still covers only the 2025 Edge Program.'
   coming_soon: hidden
 - company: Accenture
   category: consulting
@@ -166,6 +167,7 @@ pending:
     Virtual Internship; no summer internship.'
   - '2026-12-07 rechecked: internships page unchanged.'
   - '2026-12-14 rechecked: internships page unchanged (Technology Bootcamp and Virtual Internship only).'
+  - '2026-12-22 rechecked: internships page still offers only the Technology Bootcamp and Virtual Internship.'
   coming_soon: hidden
 - company: BNZ
   category: finance
@@ -220,6 +222,7 @@ pending:
     appears only in a 2023 news item.'
   - '2026-12-07 rechecked: students page lists Earn & Learn and the Rotation Program only; no internship.'
   - '2026-12-14 rechecked: students page still describes only Earn & Learn; no internship.'
+  - '2026-12-22 rechecked: students page still describes only Earn & Learn; no internship.'
 - company: Block (Afterpay)
   category: software
   link: 'https://block.xyz/careers/jobs'
@@ -240,6 +243,7 @@ pending:
   - '2026-12-04 rechecked: rokt.com/internships shows only the Rokt Residency, an 18-week program in New York.'
   - '2026-12-07 rechecked: unchanged.'
   - '2026-12-14 rechecked: careers page still shows only the Rokt Residency in New York; no AU/NZ intern role.'
+  - '2026-12-22 rechecked: careers page still shows only the Rokt Residency in New York; its role list needs JavaScript and was not read.'
 - company: Employment Hero
   category: software
   link: 'https://employmenthero.com/careers/'
@@ -252,6 +256,7 @@ pending:
   - '2026-12-07 rechecked in a browser: the ad still returns 404; the careers page shows no student or intern roles.'
   - '2026-12-14 rechecked in a browser: 60 open roles, none for interns or students; one "AI Fluent Product Graduates" expression
     of interest.'
+  - '2026-12-22 rechecked in a browser: 62 open roles, none for interns or students; still one "AI Fluent Product Graduates" expression of interest.'
 - company: Trade Me
   category: software
   link: 'https://trademe.csod.com/ux/ats/careersite/1/home?c=trademe'
@@ -296,6 +301,7 @@ pending:
   - '2026-12-04 rechecked: janestreet.com internships page lists New York, London and Hong Kong offices only.'
   - '2026-12-07 rechecked: unchanged.'
   - '2026-12-14 rechecked: internships page still names New York, London and Hong Kong only.'
+  - '2026-12-22 rechecked: no AU/NZ office on the internships page, and none of the 214 roles in its job feed is in Australia or New Zealand.'
 - company: RSM
   category: consulting
   link: 'https://rsmaus.wd105.myworkdayjobs.com/RSMCareers'
@@ -366,6 +372,7 @@ pending:
     listed 19 jobs, none for students in the 15 shown.'
   - '2026-12-07 rechecked in a browser: job board listed 16 jobs, none for students.'
   - '2026-12-14 rechecked in a browser: job board listed 16 jobs, none for students.'
+  - '2026-12-22 rechecked: job board lists 17 jobs, none for students.'
 - company: Woolworths Group
   category: business
   coming_soon: hidden
