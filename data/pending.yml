@@ -315,7 +315,7 @@ pending:
     vacation or student.'
   - '2026-12-14 rechecked in a browser: the Workday board had 88 roles, none intern, vacation or student (two Sydney graduate roles).'
   - '2026-12-22 rechecked: the Workday board has 91 roles, none intern, vacation or student (three Sydney graduate roles and one Wagga Wagga cadet/undergraduate/graduate role).'
-- company: BCG
+- company: BCG (First Nations program)
   category: consulting
   coming_soon: waiting
   link: https://careers.bcg.com/global/en/locations/australia-and-new-zealand/first-nations-internship-scholarship-program
@@ -327,6 +327,7 @@ pending:
     Page says applications "will open soon". Moved from hidden to waiting on 4 Dec 2026.'
   - '2026-12-14 rechecked: the page still says applications "will open soon"; no apply link.'
   - '2026-12-22 rechecked: the page still says applications "will open soon"; no apply link.'
+  - '2026-12-22 decided: renamed from BCG so readers can see it is only the First Nations program.'
 - company: Bain
   category: consulting
   link: 'https://www.bain.com/careers/'
