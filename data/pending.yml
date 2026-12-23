@@ -685,3 +685,23 @@ pending:
   check_log:
   - '2026-12-22 rechecked in a browser: page offers "both winter and summer internship programmes", with no dates or work-rights wording.'
   coming_soon: waiting
+- company: Partly
+  role: Software Engineering Internship (Christchurch)
+  category: software
+  country:
+  - NZ
+  locations:
+  - Christchurch
+  expected_open: Not announced
+  international: unknown
+  link: 'https://jobs.ashbyhq.com/partly.com'
+  check_hint: 'Partly''s own job board; look for an intern role in Christchurch or Auckland (intern roles in Austin are US only).'
+  last_checked: '2026-12-23'
+  notes: 'The last ad (Intern/ Graduate Software Engineer, NZ) asks for students working toward a BS in Computer Science or a
+    related field who can be based in Christchurch for the internship. It has no work-rights wording.'
+  needs_human_check: 'Found by the weekly Duet leads search on 23 Dec 2026. The only NZ ad is a closed copy on Blackbird''s job board
+    (https://jobs.blackbird.vc/companies/partly-2/jobs/70585210-intern-software-engineer) with no dates, length or round. It
+    mentions last year''s interns and "their summer at Partly", but the summer timing isn''t confirmed. Wait for a new NZ ad.'
+  check_log:
+  - '2026-12-23 rechecked in a browser: Partly''s job board lists 29 roles; the only internship is in Austin, US.'
+  coming_soon: waiting
