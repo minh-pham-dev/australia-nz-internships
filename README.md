@@ -141,6 +141,10 @@ pip install pyyaml
 python3 scripts/generate_readme.py --check
 ```
 
+The code is covered by over 100 automated tests, which run on every pull request that changes the code or data.
+
+There is also a small [MCP server](mcp-server/), so AI assistants such as Claude can search the list directly.
+
 ## Acknowledgements
 
 Inspired by the US internship lists from [Simplify and Pitt CSC](https://github.com/SimplifyJobs/Summer2027-Internships), which showed how useful a free, community-run list can be. This project is independent and not affiliated with them.
