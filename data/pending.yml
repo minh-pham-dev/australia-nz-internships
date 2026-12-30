@@ -745,3 +745,62 @@ pending:
   - '2026-12-23 rechecked in a browser: Partly''s job board lists 29 roles; the only internship is in Austin, US.'
   - '2026-12-25 rechecked: Partly''s job board lists 26 roles; the only internship is in Austin, US.'
   coming_soon: waiting
+- company: Heidi Health
+  role: Software Engineering Intern Program (Heidi Launch Lab)
+  category: software
+  country:
+  - AU
+  locations:
+  - Melbourne
+  - Sydney
+  - Remote
+  link: https://jobs.ashbyhq.com/heidihealth.com.au
+  check_hint: 'Its own job board; look for a Software Engineering Intern Program (Heidi Launch Lab) ad.'
+  last_checked: '2026-12-30'
+  needs_human_check: 'The 2026/27 ad is gone: the copies left online show only the title and that it closed, so its work-rights wording can''t be read.'
+  check_log:
+  - '2026-12-30 rechecked in a browser: no software intern ad; the 2026/27 one closed 23 Oct 2026. The only intern ad is a 3-month Growth Intern role in Melbourne.'
+  coming_soon: waiting
+- company: Orion Health
+  role: Summer Internship Programme (Software Engineer Intern)
+  category: software
+  country:
+  - NZ
+  locations:
+  - Auckland
+  - Christchurch
+  link: https://apply.workable.com/orion-health/
+  check_hint: 'Its own job board; look for a Summer Internship ad (the 2026/27 pre-registration ad was posted 17 Aug 2026).'
+  last_checked: '2026-12-30'
+  needs_human_check: 'The 2026/27 pre-registration ad (copy at https://jobspace.co.nz/jobs/88084) says nothing about work rights, and Orion''s own ads are gone.'
+  check_log:
+  - '2026-12-30 rechecked: no intern ad on its job board.'
+  coming_soon: waiting
+- company: Endace
+  role: Summer Internship Programme (Engineering)
+  category: software
+  country:
+  - NZ
+  locations:
+  - Hamilton
+  link: https://www.endace.com/about-us/careers/internships
+  check_hint: 'Internships page; look for 2027/2028 projects in place of "Applications for the 2026/2027 Internship Programme are now closed."'
+  last_checked: '2026-12-30'
+  needs_human_check: 'The page asks for "current New Zealand students" but doesn''t say if that includes international students in NZ, and gives no work-rights rule.'
+  check_log:
+  - '2026-12-30 rechecked in a browser: 2026/2027 applications are closed; the page offers a contact link to be told when 2027/2028 projects are posted.'
+  coming_soon: waiting
+- company: Tait Communications
+  role: Summer Internship
+  category: engineering
+  country:
+  - NZ
+  locations:
+  - Christchurch
+  link: https://taitcommunications.wd105.myworkdayjobs.com/Tait_External_Career_Site
+  check_hint: 'Its own job board; look for Summer Intern ads in Christchurch (the 2026 ones were posted 23 Aug and closed 6 Sep).'
+  last_checked: '2026-12-30'
+  needs_human_check: 'The 2026 ads (copies on jobspace.co.nz, e.g. https://jobspace.co.nz/jobs/90161) say nothing about work rights.'
+  check_log:
+  - '2026-12-30 rechecked: no intern ad among the 10 jobs on its job board.'
+  coming_soon: waiting
